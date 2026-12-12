@@ -1,5 +1,8 @@
+import { ReactElement, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 
+import { InputText } from '../InputText';
+import { ScrollArea } from '../ScrollArea';
 import {
   InputPanel,
   InputPanelContentProps,
@@ -122,6 +125,77 @@ export const TallContent_: Story = {
       renderValue={(v) => v}
       renderContent={(props) => <TallContent {...props} />}
     />
+  ),
+};
+
+const GrowToFullHeightStory = (args: InputPanelProps<string>): ReactElement => {
+  const [query, setQuery] = useState<string>('');
+  const matches = ITEMS.filter((item) => item.toLowerCase().includes(query.toLowerCase()));
+  return (
+    <InputPanel<string>
+      {...args}
+      disableScroll
+      fullHeight={query.length > 0}
+      renderValue={(v) => v}
+      renderContent={({ onChange }) => (
+        <div style={{ display: 'flex', flex: '1 1 auto', flexDirection: 'column', gap: '0.5rem', minHeight: 0 }}>
+          <InputText
+            data-initial-focus
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Type to filter..."
+            value={query}
+          />
+          {query && (
+            <ScrollArea style={{ flex: '1 1 0', minHeight: 0 }}>
+              {matches.map((item) => (
+                <button
+                  key={item}
+                  onClick={() => onChange(item)}
+                  style={{
+                    display: 'block',
+                    width: '100%',
+                    padding: '0.5rem 0.75rem',
+                    textAlign: 'left',
+                    background: 'transparent',
+                    border: 'none',
+                    cursor: 'pointer',
+                    color: 'inherit',
+                    font: 'inherit',
+                  }}
+                >
+                  {item}
+                </button>
+              ))}
+            </ScrollArea>
+          )}
+        </div>
+      )}
+    />
+  );
+};
+
+export const GrowToFullHeight: Story = {
+  name: 'Grow to Full Height',
+  parameters: {
+    docs: {
+      description: {
+        story: 'The panel opens at the size of its content. Typing in it sets `fullHeight`, which animates the panel to the full usable height. Use this for search-style panels that start as a single input and grow once results appear.',
+      },
+    },
+  },
+  argTypes: {
+    fullHeight: { table: { disable: true } },
+  },
+  args: {
+    disabled: false,
+    readOnly: false,
+    mobile: false,
+    fullWidth: true,
+    maxWidth: '32rem',
+    placeholder: 'Open, then type to grow the panel',
+  },
+  render: (args) => (
+    <GrowToFullHeightStory {...(args as InputPanelProps<string>)} />
   ),
 };
 
