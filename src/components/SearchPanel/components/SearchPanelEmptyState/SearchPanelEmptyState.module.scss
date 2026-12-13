@@ -1,0 +1,10 @@
+@use "../../../../style/layers";
+@use "../../../../style/flex";
+
+@layer components {
+  .search-panel-empty-state {
+    @include flex.centered;
+
+    flex: 1;
+  }
+}

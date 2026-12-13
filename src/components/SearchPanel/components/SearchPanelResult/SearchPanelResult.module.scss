@@ -1,0 +1,62 @@
+@use "../../../../style/layers";
+@use "../../../../style/flex";
+@use "../../../../style/text";
+
+@layer components {
+  .search-panel-result {
+    @include text.ui;
+    @include flex.column($gap: 0.25rem);
+
+    margin: -0.625rem -0.75rem;
+    padding: 0.625rem 0.75rem;
+
+    &[data-loading] {
+      gap: 0.5rem;
+    }
+
+    &-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-text-header);
+    }
+
+    &-description {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--color-text-body);
+    }
+
+    &-title-skeleton,
+    &-description-skeleton {
+      border-radius: var(--border-radius-tight);
+      background-color: var(--color-shaded-secondary-bg);
+      animation: search-panel-result-pulse 1.5s ease-in-out infinite;
+    }
+
+    &-title-skeleton {
+      width: 40%;
+      height: 1rem;
+    }
+
+    &-description-skeleton {
+      width: 80%;
+      height: 0.875rem;
+    }
+
+    mark {
+      margin: 0 -2px -2px;
+      padding: 0 2px 2px;
+      border-radius: var(--border-radius-tight);
+
+      color: var(--color-shaded-primary-text);
+
+      background-color: var(--color-shaded-primary-bg);
+    }
+  }
+
+  @keyframes search-panel-result-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}

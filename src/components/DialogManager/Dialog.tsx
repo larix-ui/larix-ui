@@ -8,6 +8,7 @@ import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import clsx from 'clsx';
 import { X } from 'lucide-react';
 
+import { ModalProps } from '../../types';
 import { getCssValue } from '../../utils/getCssValue';
 import { getStyleClassNames } from '../../utils/getStyleClassNames';
 import { Button, ButtonProps } from '../Button';
@@ -21,21 +22,14 @@ export type DialogAction = Omit<ButtonProps, 'onClick'> & {
   onClick?: (id?: string) => void;
 };
 
-export type DialogProps = {
+export interface DialogProps extends ModalProps {
   actions?: DialogAction[];
   cancelText?: string;
   confirmText?: string;
   content?: ReactNode;
   dirty: boolean;
   disabled: boolean;
-  disablePadding?: boolean;
-  disableScroll?: boolean;
-  fullHeight?: boolean;
-  fullWidth?: boolean;
-  glass?: boolean;
   id: string;
-  maxHeight?: CSSProperties['maxHeight'];
-  maxWidth?: CSSProperties['maxWidth'];
   onCancel?: (dirty: boolean) => void;
   open: boolean;
   preventCancel?: boolean;
