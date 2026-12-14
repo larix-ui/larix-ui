@@ -41,6 +41,7 @@ export * from './components/Radio';
 export * from './components/RadioCards';
 export * from './components/RatioBar';
 export * from './components/ScrollArea';
+export * from './components/SearchPanel';
 export * from './components/Select';
 export * from './components/Spinner';
 export * from './components/StatBlock';

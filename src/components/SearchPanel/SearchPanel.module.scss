@@ -1,0 +1,149 @@
+@use "../../style/layers";
+@use "../../style/flex";
+@use "../../style/text";
+@use "../../style/shadows";
+
+@layer components {
+  .search-panel {
+    &-backdrop {
+      position: fixed;
+      inset: 0;
+
+      min-height: 100dvh;
+
+      background-color: var(--modal-backdrop-bg);
+      backdrop-filter: blur(1.5px);
+
+      transition: opacity 150ms;
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        opacity: 0;
+      }
+
+      /* iOS 26+: Ensure the backdrop covers the entire visible viewport. */
+      @supports (-webkit-touch-callout: none) {
+        position: absolute;
+      }
+    }
+
+    &-popup {
+      --search-panel-offset-top: calc(var(--page-padding) + env(safe-area-inset-top));
+      --search-panel-offset-bottom: calc(var(--page-padding) + env(safe-area-inset-bottom));
+      --search-panel-offset-left: calc(var(--page-padding) + env(safe-area-inset-left));
+      --search-panel-offset-right: calc(var(--page-padding) + env(safe-area-inset-right));
+      --search-panel-usable-height: calc(100dvh - (var(--search-panel-offset-top) + var(--search-panel-offset-bottom)));
+      --search-panel-usable-width: calc(100dvw - (var(--search-panel-offset-left) + var(--search-panel-offset-right)));
+      --search-panel-max-height: min(var(--search-panel-user-max-height, 100dvh), var(--search-panel-usable-height));
+      --search-panel-max-width: min(var(--search-panel-user-max-width, 40rem), var(--search-panel-usable-width));
+
+      @include shadows.elevated;
+      @include flex.column;
+
+      will-change: transform;
+
+      position: fixed;
+      top: calc((var(--search-panel-usable-height) / 2) + var(--search-panel-offset-top));
+      left: calc((var(--search-panel-usable-width) / 2) + var(--search-panel-offset-left));
+      transform: translate(-50%, -50%);
+
+      overflow: hidden;
+
+      box-sizing: border-box;
+      width: var(--search-panel-max-width);
+      min-height: 0;
+      max-height: var(--search-panel-max-height);
+      border-radius: var(--border-radius-wide);
+
+      outline: none;
+
+      transition:
+        transform 150ms cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 150ms,
+        min-height 150ms cubic-bezier(0.32, 0.72, 0, 1);
+
+      &[data-expanded] {
+        min-height: var(--search-panel-max-height);
+      }
+
+      &[data-full-width] {
+        --search-panel-max-width: min(var(--search-panel-user-max-width, 100dvw), var(--search-panel-usable-width));
+      }
+
+      &[data-starting-style],
+      &[data-ending-style] {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    &-input,
+    &-input[data-has-icon] {
+      --input-padding-start: calc(var(--modal-padding) + var(--size-normal) - 0.75rem);
+      --input-padding-end: var(--modal-padding);
+    }
+
+    &-input {
+      flex: none;
+      height: calc(var(--size-normal) + var(--modal-padding));
+
+      > div:first-child {
+        top: 50%;
+        left: calc(var(--modal-padding) - 0.75rem);
+        translate: 0 -50%;
+      }
+
+      input {
+        border: none;
+      }
+
+      input:focus-visible {
+        box-shadow: none;
+      }
+    }
+
+    &-loading {
+      @include flex.column;
+
+      flex: 1;
+      padding: var(--modal-padding);
+    }
+
+    &-status {
+      position: absolute;
+
+      overflow: hidden;
+
+      width: 1px;
+      height: 1px;
+
+      white-space: nowrap;
+
+      clip-path: inset(50%);
+    }
+
+    &-empty {
+      @include text.ui($muted: true);
+      @include flex.column;
+
+      flex: 1;
+      padding: var(--modal-padding);
+    }
+
+    &-scroll-area {
+      flex: 1 1 0;
+      min-height: 0;
+
+      /* Lets the loading and empty states fill the viewport, so their content can be centered. */
+      > div:first-child > div {
+        @include flex.column;
+
+        min-height: 100%;
+      }
+    }
+
+    &-list {
+      @include flex.column($gap: 1.25rem);
+    }
+  }
+}

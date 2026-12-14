@@ -66,6 +66,11 @@ const meta: Meta<typeof InputPanel> = {
       description: 'Expand the panel to the full usable viewport width.',
       table: { category: 'Appearance' },
     },
+    glass: {
+      control: 'boolean',
+      description: 'Whether the panel background is translucent and blurred.',
+      table: { category: 'Appearance' },
+    },
     maxHeight: {
       control: 'text',
       description: 'Maximum height of the panel.',

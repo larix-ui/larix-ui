@@ -1,3 +1,5 @@
+import { CSSProperties } from 'react';
+
 export type DeepPartial<T> = {
   [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K]
 };
@@ -22,6 +24,16 @@ export type ElementOrientation = 'horizontal' | 'vertical';
 export type ElementSize = 'small' | 'normal' | 'large';
 
 export type ElementVariant = 'solid' | 'shaded' | 'ghost' | 'surface';
+
+export interface ModalProps {
+  disablePadding?: boolean;
+  disableScroll?: boolean;
+  fullHeight?: boolean;
+  fullWidth?: boolean;
+  glass?: boolean;
+  maxHeight?: CSSProperties['maxHeight'];
+  maxWidth?: CSSProperties['maxWidth'];
+}
 
 export type Side = 'top' | 'bottom' | 'left' | 'right';
 

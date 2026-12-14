@@ -13,6 +13,7 @@ import {
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import clsx from 'clsx';
 
+import { ModalProps } from '../../types';
 import { getCssValue } from '../../utils/getCssValue';
 import { sx } from '../../utils/getStyleClassNames';
 import { ScrollArea } from '../ScrollArea';
@@ -27,21 +28,15 @@ export interface InputPanelContentProps<T> {
   value: T | undefined;
 }
 
-export interface InputPanelProps<T = string> {
+export interface InputPanelProps<T = string> extends ModalProps {
   className?: string;
   closeOnChange?: boolean;
   defaultValue?: T;
   disabled?: boolean;
-  disablePadding?: boolean;
-  disableScroll?: boolean;
   renderValue?: (value: T | undefined) => ReactNode;
   renderTrigger?: (value: T | undefined, triggerProps: ButtonHTMLAttributes<HTMLButtonElement>) => ReactElement;
-  fullHeight?: boolean;
-  fullWidth?: boolean;
   icon?: ReactElement;
   id?: string;
-  maxHeight?: CSSProperties['maxHeight'];
-  maxWidth?: CSSProperties['maxWidth'];
   mobile?: boolean;
   name?: string;
   onChange?: (value: T) => void;
@@ -63,6 +58,7 @@ export const InputPanel = forwardRef(<T,>({
   renderTrigger,
   fullHeight = false,
   fullWidth = false,
+  glass = false,
   icon,
   id,
   maxHeight,
@@ -176,7 +172,7 @@ export const InputPanel = forwardRef(<T,>({
         <BaseDrawer.Backdrop className={drawerStyles.drawerBackdrop} />
         <BaseDrawer.Viewport className={mobile ? drawerStyles.drawerViewport : styles.inputPanelViewport}>
           <BaseDrawer.Popup
-            className={sx({ variant: 'surface', border: true }, mobile ? drawerStyles.drawerPopup : styles.inputPanelPopup)}
+            className={sx({ variant: 'surface', border: true, glass }, mobile ? drawerStyles.drawerPopup : styles.inputPanelPopup)}
             ref={popupRef}
             initialFocus={() => popupRef.current?.querySelector<HTMLElement>('[data-initial-focus]') ?? true}
             data-full-height={fullHeight || undefined}

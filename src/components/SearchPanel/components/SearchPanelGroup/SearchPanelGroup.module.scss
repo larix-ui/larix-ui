@@ -1,0 +1,44 @@
+@use "../../../../style/layers";
+@use "../../../../style/flex";
+@use "../../../../style/text";
+
+@layer components {
+  .search-panel-group {
+    @include flex.column($gap: var(--search-panel-gap, 1.5rem));
+
+    padding: var(--modal-padding);
+
+    &-label {
+      @include text.small($bold: true);
+
+      margin-bottom: 0.25rem;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+
+      /* Matches the label's 1rem line and its 0.25rem bottom margin. */
+      &-skeleton {
+        width: 4rem;
+        height: 0.75rem;
+        margin: 0.125rem 0 0.375rem;
+        border-radius: var(--border-radius-tight);
+
+        background-color: var(--color-shaded-secondary-bg);
+
+        animation: search-panel-group-label-pulse 1.5s ease-in-out infinite;
+      }
+    }
+
+    &-row {
+      display: grid;
+      grid-template-columns: repeat(var(--search-panel-columns), minmax(0, 1fr));
+      gap: var(--search-panel-gap, 1.5rem);
+    }
+  }
+
+  @keyframes search-panel-group-label-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+}

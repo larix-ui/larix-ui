@@ -10,7 +10,7 @@ import { Drawer as BaseDrawer, DrawerRootProps } from '@base-ui/react/drawer';
 import clsx from 'clsx';
 import { X } from 'lucide-react';
 
-import { Side } from '../../types';
+import { ModalProps, Side } from '../../types';
 import { getCssValue, sx } from '../../utils';
 import { Button } from '../Button';
 import { ScrollArea } from '../ScrollArea';
@@ -25,13 +25,13 @@ const SIDE_TO_SWIPE_DIRECTION: Record<Side, DrawerRootProps['swipeDirection']> =
   right: 'right',
 };
 
-export interface DrawerProps {
+// TODO: Next breaking change, include these on drawers:
+type SingleSideModalProps = Omit<ModalProps, 'fullHeight' | 'fullWidth' | 'maxHeight' | 'maxWidth'>;
+
+export interface DrawerProps extends SingleSideModalProps {
   children: ReactNode;
   className?: string;
-  disablePadding?: boolean;
-  disableScroll?: boolean;
   fullSize?: boolean;
-  glass?: boolean;
   maxSize?: CSSProperties['maxWidth'];
   onClose?: (dirty: boolean) => void;
   onOpenChangeComplete?: (open: boolean) => void;
