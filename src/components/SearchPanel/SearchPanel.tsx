@@ -137,7 +137,7 @@ export const SearchPanel = <T extends SearchPanelItem>({
           />
           <div className={styles.searchPanelStatus} role="status">
             {hasQuery && !loading && (
-              hasResults ? `${itemCount} results` : emptyState
+              hasResults ? `${itemCount} ${itemCount === 1 ? 'result' : 'results'}` : 'No results found.'
             )}
           </div>
           {(showLoadingState || showEmptyState || hasResults) && (

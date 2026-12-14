@@ -148,6 +148,15 @@ describe('SearchPanel', () => {
       expect(screen.queryByRole('dialog')).toBeNull();
       expect(onQueryChange).toHaveBeenLastCalledWith('');
     });
+
+    it('closes and resets the query on Escape.', async () => {
+      const onQueryChange = vi.fn();
+      render(<TestSearchPanel initialQuery="item" onQueryChange={onQueryChange} />);
+      await openPanel();
+      await pressKey('Escape');
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(onQueryChange).toHaveBeenLastCalledWith('');
+    });
   });
 
   describe('selecting', () => {
@@ -285,7 +294,7 @@ describe('SearchPanel', () => {
     it('renders the empty state for a query without results.', async () => {
       render(<TestSearchPanel groups={[]} initialQuery="item" emptyState="Nothing here." />);
       await openPanel();
-      expect(screen.getAllByText('Nothing here.').length).toBeGreaterThan(0);
+      expect(screen.getByText('Nothing here.')).toBeTruthy();
     });
 
     it('renders neither state without a query.', async () => {
