@@ -121,6 +121,20 @@ describe('SearchPanel', () => {
     });
   });
 
+  describe('labeling', () => {
+    it('names the dialog "Search" by default.', async () => {
+      render(<TestSearchPanel />);
+      await openPanel();
+      expect(screen.getByRole('dialog', { name: 'Search' })).toBeTruthy();
+    });
+
+    it('names the dialog with the label.', async () => {
+      render(<TestSearchPanel label="Search photos" />);
+      await openPanel();
+      expect(screen.getByRole('dialog', { name: 'Search photos' })).toBeTruthy();
+    });
+  });
+
   describe('closing', () => {
     it('resets the query after closing.', async () => {
       const onQueryChange = vi.fn();
@@ -184,6 +198,16 @@ describe('SearchPanel', () => {
   });
 
   describe('columns', () => {
+    it.each([
+      0,
+      -2,
+      1.5,
+    ])('treats %s columns as one column.', async (columns) => {
+      render(<TestSearchPanel columns={columns} initialQuery="item" />);
+      await openPanel();
+      expect(screen.getAllByRole('row')).toHaveLength(ITEMS.length);
+    });
+
     it('chunks each group into rows of the column count.', async () => {
       render(<TestSearchPanel columns={3} initialQuery="item" />);
       await openPanel();

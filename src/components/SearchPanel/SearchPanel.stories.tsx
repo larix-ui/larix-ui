@@ -305,7 +305,7 @@ export const CustomItems: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`renderItem` can return any content. Here each result is a photo card, laid out in three columns. Use the arrow keys to move across and between rows, and Enter to select a photo.',
+        story: '`renderItem` can return any content, as long as it is a DOM element or a component that spreads its props onto one. The item should style itself when `highlighted` is true. Here each result is a photo card, laid out in three columns. Use the arrow keys to move across and between rows, and Enter to select a photo.',
       },
     },
   },

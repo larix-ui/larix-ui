@@ -39,6 +39,7 @@ export interface SearchPanelProps<T extends SearchPanelItem> extends Omit<ModalP
   gap?: CSSProperties['gap'];
   groups: SearchPanelGroupData<T>[];
   icon?: ReactElement<{ className?: string }>;
+  label?: string;
   loading?: boolean;
   loadingState?: ReactNode;
   onQueryChange: (query: string) => void;
@@ -50,7 +51,7 @@ export interface SearchPanelProps<T extends SearchPanelItem> extends Omit<ModalP
 
 export const SearchPanel = <T extends SearchPanelItem>({
   className,
-  columns = 1,
+  columns: columnsProp = 1,
   emptyState = <SearchPanelEmptyState />,
   fullHeight = false,
   fullWidth = false,
@@ -58,6 +59,7 @@ export const SearchPanel = <T extends SearchPanelItem>({
   glass = false,
   groups,
   icon = <Search />,
+  label = 'Search',
   loading = false,
   loadingState,
   maxHeight,
@@ -68,6 +70,7 @@ export const SearchPanel = <T extends SearchPanelItem>({
   query,
   renderItem,
 }: SearchPanelProps<T>): ReactElement => {
+  const columns = Math.max(1, Math.floor(columnsProp) || 1);
   const inputRef = useRef<HTMLInputElement>(null);
   const {
     dialogProps,
@@ -105,6 +108,7 @@ export const SearchPanel = <T extends SearchPanelItem>({
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.searchPanelBackdrop} />
         <BaseDialog.Popup
+          aria-label={label}
           className={sx({ variant: 'surface', border: true, glass }, styles.searchPanelPopup)}
           initialFocus={inputRef}
           onKeyDown={(e) => e.key === 'Escape' && e.preventDefault()}
