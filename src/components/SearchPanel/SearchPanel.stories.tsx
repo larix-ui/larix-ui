@@ -1,4 +1,5 @@
 import {
+  CSSProperties,
   ReactElement,
   ReactNode,
   useEffect,
@@ -15,7 +16,6 @@ import {
   SearchPanelProps,
   SearchPanelRenderItemArgs,
 } from './SearchPanel';
-import { renderSearchPanelResult } from './SearchPanel.utils';
 
 interface StoryItemData {
   description: string;
@@ -66,15 +66,62 @@ const searchUngrouped = (query: string): SearchPanelGroupData<StoryItem>[] => {
   return matches.length > 0 ? [{ items: matches }] : [];
 };
 
-const renderCompactItem = (args: SearchPanelRenderItemArgs<StoryItem>): ReactElement => (args.loading ? (
-  <div style={{ height: '1rem', margin: '0.5rem 0.75rem', borderRadius: 4, background: 'rgba(128, 128, 128, 0.2)' }} />
+interface StoryPhoto {
+  author: string;
+  id: string;
+  picsumId: number;
+  title: string;
+  type: 'Nature' | 'City';
+}
+
+const PHOTOS: StoryPhoto[] = [
+  { id: 'forest-above-the-bay', type: 'Nature', title: 'Forest Above the Bay', author: 'Paul Jarvis', picsumId: 10 },
+  { id: 'misty-river-valley', type: 'Nature', title: 'Misty River Valley', author: 'Paul Jarvis', picsumId: 11 },
+  { id: 'waterfall-gorge', type: 'Nature', title: 'Waterfall Gorge', author: 'Paul Jarvis', picsumId: 15 },
+  { id: 'driftwood-shore', type: 'Nature', title: 'Driftwood Shore', author: 'Paul Jarvis', picsumId: 16 },
+  { id: 'park-path', type: 'Nature', title: 'Park Path', author: 'Paul Jarvis', picsumId: 17 },
+  { id: 'rocky-creek', type: 'Nature', title: 'Rocky Creek', author: 'Jerry Adney', picsumId: 28 },
+  { id: 'snowy-peaks', type: 'Nature', title: 'Snowy Peaks', author: 'Go Wild', picsumId: 29 },
+  { id: 'coastal-headland', type: 'Nature', title: 'Coastal Headland', author: 'Austin Neill', picsumId: 37 },
+  { id: 'summit-hikers', type: 'Nature', title: 'Summit Hikers', author: 'Nicholas Swanson', picsumId: 54 },
+  { id: 'cafe-table', type: 'City', title: 'Café Table', author: 'Luke Chesser', picsumId: 42 },
+  { id: 'laptop-on-a-desk', type: 'City', title: 'Laptop on a Desk', author: 'Luke Chesser', picsumId: 48 },
+  { id: 'cobblestone-street', type: 'City', title: 'Cobblestone Street', author: 'Nicholas Swanson', picsumId: 57 },
+  { id: 'green-bicycle', type: 'City', title: 'Green Bicycle', author: 'Alexander Shustov', picsumId: 76 },
+  { id: 'bridge-at-night', type: 'City', title: 'Bridge at Night', author: 'Johnny Lam', picsumId: 84 },
+];
+
+const searchPhotos = (query: string): SearchPanelGroupData<StoryPhoto>[] => {
+  const q = query.trim().toLowerCase();
+  const matches = PHOTOS.filter((photo) => (
+    photo.title.toLowerCase().includes(q) || photo.author.toLowerCase().includes(q)
+  ));
+  return (['Nature', 'City'] as const)
+    .map((type) => ({ label: type, items: matches.filter((photo) => photo.type === type) }))
+    .filter((group) => group.items.length > 0);
+};
+
+const renderPhotoCard = (args: SearchPanelRenderItemArgs<StoryPhoto>): ReactElement => (args.loading ? (
+  <div style={{ aspectRatio: '4 / 3', borderRadius: 8, background: 'rgba(128, 128, 128, 0.2)' }} />
 ) : (
   <div
-    className={sx({ variant: 'ghost', intent: 'secondary', corners: 'normal' })}
-    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', padding: '0.5rem 0.75rem' }}
+    className={sx({ variant: 'ghost', intent: 'secondary', corners: 'wide' })}
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: '0.25rem',
+      padding: '0.5rem',
+      cursor: 'pointer',
+      '--variant-bg': args.highlighted ? 'var(--color-ghost-secondary-bg-hover)' : undefined,
+    } as CSSProperties}
   >
-    <span>{args.item.title}</span>
-    <small style={{ opacity: 0.6 }}>{args.item.type}</small>
+    <img
+      alt=""
+      src={`https://picsum.photos/id/${args.item.picsumId}/400/300`}
+      style={{ display: 'block', width: '100%', aspectRatio: '4 / 3', marginBottom: '0.25rem', borderRadius: 8, objectFit: 'cover' }}
+    />
+    <strong>{args.item.title}</strong>
+    <small style={{ opacity: 0.6 }}>{args.item.author}</small>
   </div>
 ));
 
@@ -82,12 +129,10 @@ type StoryArgs = Pick<SearchPanelProps<StoryItem>, 'columns' | 'emptyState' | 'g
 
 interface StaticDataStoryProps extends StoryArgs {
   getGroups?: (query: string) => SearchPanelGroupData<StoryItem>[];
-  renderResult?: SearchPanelProps<StoryItem>['renderItem'];
 }
 
 const StaticDataStory = ({
   getGroups = search,
-  renderResult = renderSearchPanelResult,
   ...args
 }: StaticDataStoryProps): ReactElement => {
   const [query, setQuery] = useState<string>('');
@@ -95,11 +140,23 @@ const StaticDataStory = ({
     <SearchPanel<StoryItem>
       {...args}
       groups={getGroups(query)}
-      itemToKey={(item) => item.id}
       onQueryChange={setQuery}
       onSelect={(item) => alert(`Selected ${item.title}`)}
       query={query}
-      renderItem={renderResult}
+    />
+  );
+};
+
+const PhotoStory = (args: StoryArgs): ReactElement => {
+  const [query, setQuery] = useState<string>('');
+  return (
+    <SearchPanel<StoryPhoto>
+      {...args}
+      groups={searchPhotos(query)}
+      onQueryChange={setQuery}
+      onSelect={(photo) => alert(`Selected ${photo.title}`)}
+      query={query}
+      renderItem={renderPhotoCard}
     />
   );
 };
@@ -127,12 +184,10 @@ const SimulatedBackendStory = (args: StoryArgs): ReactElement => {
     <SearchPanel<StoryItem>
       {...args}
       groups={groups}
-      itemToKey={(item) => item.id}
       loading={loading}
       onQueryChange={setQuery}
       onSelect={(item) => alert(`Selected ${item.title}`)}
       query={query}
-      renderItem={renderSearchPanelResult}
     />
   );
 };
@@ -250,14 +305,15 @@ export const CustomItems: Story = {
   parameters: {
     docs: {
       description: {
-        story: '`renderItem` can return any content. Here each result is a single row with the title and its type.',
+        story: '`renderItem` can return any content. Here each result is a photo card, laid out in three columns. Use the arrow keys to move across and between rows, and Enter to select a photo.',
       },
     },
   },
   args: {
-    placeholder: 'Search docs and blog',
+    columns: 3,
+    placeholder: 'Search photos',
   },
-  render: (args) => <StaticDataStory {...args} getGroups={searchUngrouped} renderResult={renderCompactItem} />,
+  render: (args) => <PhotoStory {...args} />,
 };
 
 export const CustomEmptyState: Story = {

@@ -1,12 +1,9 @@
 import {
   CSSProperties,
-  KeyboardEvent,
   ReactElement,
   ReactNode,
   useRef,
-  useState,
 } from 'react';
-import { Autocomplete } from '@base-ui/react/autocomplete';
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import { Search } from 'lucide-react';
 
@@ -18,6 +15,7 @@ import { sx } from '../../utils/getStyleClassNames';
 import { InputText } from '../InputText';
 import { ScrollArea } from '../ScrollArea';
 import { Spinner } from '../Spinner';
+import { useSearchPanel } from './SearchPanel.hooks';
 
 import styles from './SearchPanel.module.scss';
 
@@ -28,29 +26,29 @@ export interface SearchPanelGroupData<T> {
 
 export interface SearchPanelItem {
   description?: ReactNode;
+  id: string;
   title: ReactNode;
 }
 
-export type SearchPanelRenderItemArgs<T> = { loading: true } | { item: T; loading: false };
+export type SearchPanelRenderItemArgs<T> = { loading: true } | { highlighted: boolean; item: T; loading: false };
 
-export interface SearchPanelProps<T> extends Omit<ModalProps, 'disablePadding' | 'disableScroll'> {
+export interface SearchPanelProps<T extends SearchPanelItem> extends Omit<ModalProps, 'disablePadding' | 'disableScroll'> {
   className?: string;
   columns?: number;
   emptyState?: ReactNode;
   gap?: CSSProperties['gap'];
   groups: SearchPanelGroupData<T>[];
   icon?: ReactElement<{ className?: string }>;
-  itemToKey: (item: T) => string;
   loading?: boolean;
   loadingState?: ReactNode;
   onQueryChange: (query: string) => void;
   onSelect: (item: T) => void;
   placeholder?: string;
   query: string;
-  renderItem: (args: SearchPanelRenderItemArgs<T>) => ReactElement;
+  renderItem?: (args: SearchPanelRenderItemArgs<T>) => ReactElement;
 }
 
-export const SearchPanel = <T,>({
+export const SearchPanel = <T extends SearchPanelItem>({
   className,
   columns = 1,
   emptyState = <SearchPanelEmptyState />,
@@ -60,7 +58,6 @@ export const SearchPanel = <T,>({
   glass = false,
   groups,
   icon = <Search />,
-  itemToKey,
   loading = false,
   loadingState,
   maxHeight,
@@ -71,47 +68,35 @@ export const SearchPanel = <T,>({
   query,
   renderItem,
 }: SearchPanelProps<T>): ReactElement => {
-  const [open, setOpen] = useState<boolean>(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const {
+    dialogProps,
+    groupProps,
+    inputProps,
+    itemCount,
+    listProps,
+    triggerProps,
+  } = useSearchPanel({
+    columns,
+    groups,
+    onQueryChange,
+    onSelect,
+  });
 
   const hasQuery = query.trim().length > 0;
   const hasResults = groups.some((group) => group.items.length > 0);
   const showLoadingState = loading && !hasResults;
   const showEmptyState = hasQuery && !hasResults && !loading;
 
-  const handleSelect = (item: T): void => {
-    setOpen(false);
-    onSelect(item);
-  };
-
-  const handleOpenChangeComplete = (isOpen: boolean): void => {
-    if (!isOpen) {
-      onQueryChange('');
-    }
-  };
-
-  const handleTriggerKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
-    if (e.key.trim().length !== 1 || e.ctrlKey || e.metaKey || e.altKey) {
-      return;
-    }
-    e.preventDefault();
-    onQueryChange(e.key);
-    setOpen(true);
-  };
-
   return (
-    <BaseDialog.Root
-      open={open}
-      onOpenChange={setOpen}
-      onOpenChangeComplete={handleOpenChangeComplete}
-    >
+    <BaseDialog.Root {...dialogProps}>
       <BaseDialog.Trigger
         nativeButton={false}
         render={(
           <InputText
+            {...triggerProps}
             className={className}
             icon={icon}
-            onKeyDown={handleTriggerKeyDown}
             placeholder={placeholder}
             readOnly
           />
@@ -132,74 +117,58 @@ export const SearchPanel = <T,>({
             '--search-panel-user-max-width': getCssValue(maxWidth),
           } as CSSProperties}
         >
-          <Autocomplete.Root
-            inline
-            filter={null}
-            grid={columns > 1}
-            items={groups}
-            itemToStringValue={itemToKey}
-            mode="none"
-            onValueChange={(value) => onQueryChange(value)}
+          <InputText
+            {...inputProps}
+            ref={inputRef}
+            className={styles.searchPanelInput}
+            corners={false}
+            icon={loading ? (
+              <span>
+                <Spinner size={16} />
+              </span>
+            ) : icon}
+            placeholder={placeholder}
+            type="search"
             value={query}
-          >
-            <Autocomplete.Input
-              ref={inputRef}
-              render={(
-                <InputText
-                  className={styles.searchPanelInput}
-                  corners={false}
-                  icon={loading ? (
-                    <span>
-                      <Spinner size={16} />
-                    </span>
-                  ) : icon}
-                  placeholder={placeholder}
-                  type="search"
-                />
-              )}
-            />
-            <Autocomplete.Status className={styles.searchPanelStatus}>
-              {hasQuery && !loading && (
-                hasResults ? `${groups.reduce((n, group) => n + group.items.length, 0)} results` : emptyState
-              )}
-            </Autocomplete.Status>
-            {(showLoadingState || showEmptyState || hasResults) && (
-              <ScrollArea className={sx({ border: 'top' }, styles.searchPanelScrollArea)}>
-                {showLoadingState && (loadingState ? (
-                  <div className={styles.searchPanelLoading}>
-                    {loadingState}
-                  </div>
-                ) : (
-                  <SearchPanelGroup
-                    columns={columns}
-                    itemToKey={itemToKey}
-                    loading
-                    onSelect={handleSelect}
-                    renderItem={renderItem}
-                  />
-                ))}
-                {showEmptyState && (
-                  <div className={styles.searchPanelEmpty}>
-                    {emptyState}
-                  </div>
-                )}
-                {hasResults && (
-                  <Autocomplete.List className={styles.searchPanelList}>
-                    {(group: SearchPanelGroupData<T>, i: number) => (
-                      <SearchPanelGroup
-                        key={group.label ?? i}
-                        columns={columns}
-                        group={group}
-                        itemToKey={itemToKey}
-                        onSelect={handleSelect}
-                        renderItem={renderItem}
-                      />
-                    )}
-                  </Autocomplete.List>
-                )}
-              </ScrollArea>
+          />
+          <div className={styles.searchPanelStatus} role="status">
+            {hasQuery && !loading && (
+              hasResults ? `${itemCount} results` : emptyState
             )}
-          </Autocomplete.Root>
+          </div>
+          {(showLoadingState || showEmptyState || hasResults) && (
+            <ScrollArea className={sx({ border: 'top' }, styles.searchPanelScrollArea)}>
+              {showLoadingState && (loadingState ? (
+                <div className={styles.searchPanelLoading}>
+                  {loadingState}
+                </div>
+              ) : (
+                <SearchPanelGroup
+                  columns={columns}
+                  loading
+                  renderItem={renderItem}
+                />
+              ))}
+              {showEmptyState && (
+                <div className={styles.searchPanelEmpty}>
+                  {emptyState}
+                </div>
+              )}
+              {hasResults && (
+                <div {...listProps} className={styles.searchPanelList}>
+                  {groups.map((group, i) => (
+                    <SearchPanelGroup
+                      {...groupProps}
+                      key={group.label ?? i}
+                      columns={columns}
+                      group={group}
+                      renderItem={renderItem}
+                    />
+                  ))}
+                </div>
+              )}
+            </ScrollArea>
+          )}
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>

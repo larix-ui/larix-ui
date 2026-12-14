@@ -1,27 +1,45 @@
-import { Fragment, ReactElement } from 'react';
-import { Autocomplete } from '@base-ui/react/autocomplete';
+import {
+  cloneElement,
+  Fragment,
+  HTMLAttributes,
+  ReactElement,
+  useId,
+} from 'react';
+import { mergeProps } from '@base-ui/react/merge-props';
 
-import type { SearchPanelGroupData, SearchPanelRenderItemArgs } from '../../SearchPanel';
+import type {
+  SearchPanelGroupData,
+  SearchPanelItem,
+  SearchPanelRenderItemArgs,
+} from '../../SearchPanel';
+import { getSearchPanelRows } from '../../SearchPanel.utils';
+import { SearchPanelResult } from '../SearchPanelResult';
 
 import styles from './SearchPanelGroup.module.scss';
 
-export interface SearchPanelGroupProps<T> {
+export interface SearchPanelGroupProps<T extends SearchPanelItem> {
   columns: number;
+  getItemId?: (id: string) => string;
   group?: SearchPanelGroupData<T>;
-  itemToKey: (item: T) => string;
+  highlightedId?: string | null;
   loading?: boolean;
-  onSelect: (item: T) => void;
-  renderItem: (args: SearchPanelRenderItemArgs<T>) => ReactElement;
+  onHighlight?: (id: string) => void;
+  onSelect?: (item: T) => void;
+  renderItem?: (args: SearchPanelRenderItemArgs<T>) => ReactElement;
 }
 
-export const SearchPanelGroup = <T,>({
+export const SearchPanelGroup = <T extends SearchPanelItem>({
   columns,
+  getItemId,
   group,
-  itemToKey,
+  highlightedId,
   loading = false,
+  onHighlight,
   onSelect,
   renderItem,
 }: SearchPanelGroupProps<T>): ReactElement => {
+  const labelId = useId();
+
   if (loading || !group) {
     return (
       <div className={styles.searchPanelGroup}>
@@ -29,7 +47,9 @@ export const SearchPanelGroup = <T,>({
         <div className={styles.searchPanelGroupRow}>
           {Array.from({ length: 3 * columns }, (_, i) => (
             <Fragment key={i}>
-              {renderItem({ loading: true })}
+              {renderItem ? renderItem({ loading: true }) : (
+                <SearchPanelResult loading />
+              )}
             </Fragment>
           ))}
         </div>
@@ -37,34 +57,42 @@ export const SearchPanelGroup = <T,>({
     );
   }
 
-  const renderResult = (item: T): ReactElement => (
-    <Autocomplete.Item
-      key={itemToKey(item)}
-      onClick={() => onSelect(item)}
-      render={renderItem({ item, loading: false })}
-      value={item}
-    />
-  );
-
   return (
-    <Autocomplete.Group className={styles.searchPanelGroup} items={group.items}>
+    <div
+      aria-labelledby={group.label ? labelId : undefined}
+      className={styles.searchPanelGroup}
+      role="rowgroup"
+    >
       {group.label && (
-        <Autocomplete.GroupLabel className={styles.searchPanelGroupLabel}>
+        <div id={labelId} className={styles.searchPanelGroupLabel}>
           {group.label}
-        </Autocomplete.GroupLabel>
+        </div>
       )}
-      {columns > 1 ? (
-        Array.from({ length: Math.ceil(group.items.length / columns) }, (_, row) => (
-          <Autocomplete.Row key={row} className={styles.searchPanelGroupRow}>
-            {group.items.slice(row * columns, (row + 1) * columns).map(renderResult)}
-          </Autocomplete.Row>
-        ))
-      ) : (
-        <Autocomplete.Collection>
-          {renderResult}
-        </Autocomplete.Collection>
-      )}
-    </Autocomplete.Group>
+      {getSearchPanelRows(group.items, columns).map((row, i) => (
+        <div key={i} className={styles.searchPanelGroupRow} role="row">
+          {row.map((item) => {
+            const highlighted = item.id === highlightedId;
+            const element = (renderItem ? renderItem({ highlighted, item, loading: false }) : (
+              <SearchPanelResult
+                description={item.description}
+                highlighted={highlighted}
+                title={item.title}
+              />
+            )) as ReactElement<HTMLAttributes<HTMLElement>>;
+            return cloneElement(element, {
+              key: item.id,
+              ...mergeProps<'div'>(element.props, {
+                'aria-selected': highlighted,
+                id: getItemId?.(item.id),
+                onClick: () => onSelect?.(item),
+                onMouseMove: () => !highlighted && onHighlight?.(item.id),
+                role: 'gridcell',
+              }),
+            });
+          })}
+        </div>
+      ))}
+    </div>
   );
 };
 

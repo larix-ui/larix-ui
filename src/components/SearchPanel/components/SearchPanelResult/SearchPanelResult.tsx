@@ -11,6 +11,7 @@ import styles from './SearchPanelResult.module.scss';
 
 export interface SearchPanelResultProps extends Omit<ComponentPropsWithoutRef<'div'>, 'title'> {
   description?: ReactNode;
+  highlighted?: boolean;
   loading?: boolean;
   title?: ReactNode;
 }
@@ -18,6 +19,7 @@ export interface SearchPanelResultProps extends Omit<ComponentPropsWithoutRef<'d
 export const SearchPanelResult = forwardRef<HTMLDivElement, SearchPanelResultProps>(({
   className,
   description,
+  highlighted = false,
   loading = false,
   title,
   ...props
@@ -29,6 +31,8 @@ export const SearchPanelResult = forwardRef<HTMLDivElement, SearchPanelResultPro
     ) : (
       sx({ variant: 'ghost', intent: 'secondary', corners: 'normal' }, styles.searchPanelResult, className)
     )}
+    data-highlighted={highlighted || undefined}
+    data-interactive={!loading || undefined}
     data-loading={loading || undefined}
     {...props}
   >
