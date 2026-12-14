@@ -128,6 +128,12 @@ describe('SearchPanel', () => {
       expect(screen.getByRole('dialog', { name: 'Search' })).toBeTruthy();
     });
 
+    it('marks the search box as opening a grid.', async () => {
+      render(<TestSearchPanel initialQuery="item" />);
+      await openPanel();
+      expect(getSearchInput().getAttribute('aria-haspopup')).toBe('grid');
+    });
+
     it('names the dialog with the label.', async () => {
       render(<TestSearchPanel label="Search photos" />);
       await openPanel();

@@ -43,6 +43,7 @@ export interface UseSearchPanelResult<T extends SearchPanelItem> {
     'aria-autocomplete': 'list';
     'aria-controls': string | undefined;
     'aria-expanded': boolean;
+    'aria-haspopup': 'grid';
     onChange: (e: ChangeEvent<HTMLInputElement>) => void;
     onKeyDown: (e: KeyboardEvent<HTMLInputElement>) => void;
     role: 'combobox';
@@ -153,6 +154,7 @@ export const useSearchPanel = <T extends SearchPanelItem>({
       'aria-autocomplete': 'list',
       'aria-controls': ids.length > 0 ? listId : undefined,
       'aria-expanded': ids.length > 0,
+      'aria-haspopup': 'grid',
       onChange: handleInputChange,
       onKeyDown: handleInputKeyDown,
       role: 'combobox',
