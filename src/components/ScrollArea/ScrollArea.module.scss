@@ -30,6 +30,7 @@
         --scroll-area-overflow-x-end: inherit;
         --scroll-area-overflow-y-start: inherit;
         --scroll-area-overflow-y-end: inherit;
+        --shadow-size: var(--scroll-indicator-shadow-size);
 
         pointer-events: none;
         content: "";
@@ -53,8 +54,8 @@
           linear-gradient(to right, var(--scroll-indicator-shadow), transparent);
         background-position: top, left;
         background-size:
-          100% min(16px, var(--scroll-area-overflow-y-start, 16px)),
-          min(16px, var(--scroll-area-overflow-x-start, 16px)) 100%;
+          100% min(var(--shadow-size), var(--scroll-area-overflow-y-start, var(--shadow-size))),
+          min(var(--shadow-size), var(--scroll-area-overflow-x-start, var(--shadow-size))) 100%;
       }
 
       &::after {
@@ -63,8 +64,51 @@
           linear-gradient(to left, var(--scroll-indicator-shadow), transparent);
         background-position: bottom, right;
         background-size:
-          100% min(16px, var(--scroll-area-overflow-y-end, 16px)),
-          min(16px, var(--scroll-area-overflow-x-end, 16px)) 100%;
+          100% min(var(--shadow-size), var(--scroll-area-overflow-y-end, var(--shadow-size))),
+          min(var(--shadow-size), var(--scroll-area-overflow-x-end, var(--shadow-size))) 100%;
+      }
+
+      .scroll-area:not([data-overflow-style="shadow"]) > & {
+        &::before,
+        &::after {
+          display: none;
+        }
+      }
+
+      /* Fades the content out toward each edge it overflows, by as much as it overflows there. Like
+       * the shadows, each fade starts inside the offsets, and the content within them stays opaque.
+       * It masks the content's alpha, so it works on any background.
+       */
+      .scroll-area[data-overflow-style="fade"] > & {
+        --fade-offset-top: var(--scroll-area-offset-top, 0px);
+        --fade-offset-right: var(--scroll-area-offset-right, 0px);
+        --fade-offset-bottom: var(--scroll-area-offset-bottom, 0px);
+        --fade-offset-left: var(--scroll-area-offset-left, 0px);
+        --fade-length-top: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-y-start, 0px));
+        --fade-length-right: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-x-end, 0px));
+        --fade-length-bottom: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-y-end, 0px));
+        --fade-length-left: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-x-start, 0px));
+
+        mask-composite: intersect;
+        mask-image:
+          linear-gradient(
+            to right,
+            #000000 var(--fade-offset-left),
+            transparent var(--fade-offset-left),
+            #000000 calc(var(--fade-offset-left) + var(--fade-length-left)),
+            #000000 calc(100% - var(--fade-offset-right) - var(--fade-length-right)),
+            transparent calc(100% - var(--fade-offset-right)),
+            #000000 calc(100% - var(--fade-offset-right))
+          ),
+          linear-gradient(
+            to bottom,
+            #000000 var(--fade-offset-top),
+            transparent var(--fade-offset-top),
+            #000000 calc(var(--fade-offset-top) + var(--fade-length-top)),
+            #000000 calc(100% - var(--fade-offset-bottom) - var(--fade-length-bottom)),
+            transparent calc(100% - var(--fade-offset-bottom)),
+            #000000 calc(100% - var(--fade-offset-bottom))
+          );
       }
     }
 
