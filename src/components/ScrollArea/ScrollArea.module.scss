@@ -77,7 +77,8 @@
 
       /* Fades the content out toward each edge it overflows, by as much as it overflows there. Like
        * the shadows, each fade starts inside the offsets, and the content within them stays opaque.
-       * It masks the content's alpha, so it works on any background.
+       * It masks the content's alpha, so it works on any background. The opaque stops for the offsets
+       * sit 1px outside them, because some browsers draw a stop placed exactly on the box's edge.
        */
       .scroll-area[data-overflow-style="fade"] > & {
         --fade-offset-top: var(--scroll-area-offset-top, 0px);
@@ -93,21 +94,21 @@
         mask-image:
           linear-gradient(
             to right,
-            #000000 var(--fade-offset-left),
+            #000000 calc(var(--fade-offset-left) - 1px),
             transparent var(--fade-offset-left),
             #000000 calc(var(--fade-offset-left) + var(--fade-length-left)),
             #000000 calc(100% - var(--fade-offset-right) - var(--fade-length-right)),
             transparent calc(100% - var(--fade-offset-right)),
-            #000000 calc(100% - var(--fade-offset-right))
+            #000000 calc(100% - var(--fade-offset-right) + 1px)
           ),
           linear-gradient(
             to bottom,
-            #000000 var(--fade-offset-top),
+            #000000 calc(var(--fade-offset-top) - 1px),
             transparent var(--fade-offset-top),
             #000000 calc(var(--fade-offset-top) + var(--fade-length-top)),
             #000000 calc(100% - var(--fade-offset-bottom) - var(--fade-length-bottom)),
             transparent calc(100% - var(--fade-offset-bottom)),
-            #000000 calc(100% - var(--fade-offset-bottom))
+            #000000 calc(100% - var(--fade-offset-bottom) + 1px)
           );
       }
 

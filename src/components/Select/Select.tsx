@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 
 import {
+  ElementCorners,
   ElementIntent,
   ElementSize,
   ElementVariant,
@@ -46,6 +47,7 @@ export interface SelectProps extends Omit<
   'value'
 > {
   border?: boolean;
+  corners?: boolean | ElementCorners;
   defaultValue?: SelectValue | null;
   disabled?: boolean;
   intent?: ElementIntent;
@@ -54,6 +56,7 @@ export interface SelectProps extends Omit<
   options: SelectOption[];
   placeholder?: ReactNode;
   renderValue?: (option: SelectOption | null) => ReactNode;
+  rounded?: boolean;
   size?: ElementSize;
   value?: SelectValue | null;
   variant?: ElementVariant;
@@ -63,6 +66,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(({
   autoComplete,
   border = true,
   className,
+  corners = 'normal',
   defaultValue,
   disabled,
   form,
@@ -75,6 +79,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(({
   readOnly,
   renderValue,
   required,
+  rounded,
   size = 'normal',
   type: _type,
   value,
@@ -100,11 +105,12 @@ export const Select = forwardRef<SelectRef, SelectProps>(({
         id={id}
         {...(triggerProps as ButtonHTMLAttributes<HTMLButtonElement>)}
         className={clsx(styles.selectTrigger, getStyleClassNames({
-          corners: 'normal',
+          corners,
           intent,
           variant,
           border,
           size,
+          rounded,
         }), className)}
       >
         <BaseSelect.Value className={styles.selectTriggerValue}>
@@ -133,7 +139,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(({
           <BaseSelect.Popup
             className={sx({
               border: true,
-              corners: 'normal',
+              corners: rounded ? 'wide' : corners,
               elevation: 5,
               intent: 'secondary',
               variant: 'surface',

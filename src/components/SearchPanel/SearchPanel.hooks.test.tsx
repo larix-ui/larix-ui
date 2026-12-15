@@ -15,6 +15,7 @@ import {
   vi,
 } from 'vitest';
 
+import type { FilterState } from '../FilterBar';
 import { useSearchPanel } from './SearchPanel.hooks';
 
 /* With two columns: [a b] [c d] [e] in the first group, then [f g]. */
@@ -27,16 +28,16 @@ const GROUPS = [
 
 interface TestComponentProps {
   columns?: number;
-  onQueryChange?: (query: string) => void;
+  onChange?: (value: FilterState) => void;
   onSelect?: (id: string) => void;
 }
 
 const TestComponent = ({
   columns = 2,
-  onQueryChange,
+  onChange,
   onSelect,
 }: TestComponentProps): ReactElement => {
-  const [query, setQuery] = useState('query');
+  const [value, setValue] = useState<FilterState>({ query: 'query', filters: { type: ['docs'] } });
   const {
     dialogProps,
     groupProps,
@@ -45,16 +46,17 @@ const TestComponent = ({
   } = useSearchPanel({
     columns,
     groups: GROUPS,
-    onQueryChange: (value) => {
-      setQuery(value);
-      onQueryChange?.(value);
+    onChange: (next) => {
+      setValue(next);
+      onChange?.(next);
     },
     onSelect: (item) => onSelect?.(item.id),
+    value,
   });
   return (
     <>
       <input {...triggerProps} data-testid="trigger" readOnly />
-      <input {...inputProps} data-testid="search" value={query} />
+      <input {...inputProps} data-testid="search" value={value.query} />
       <button onClick={() => dialogProps.onOpenChangeComplete(false)} type="button">close</button>
       <span data-testid="active">{groupProps.highlightedId}</span>
       <span data-testid="open">{String(dialogProps.open)}</span>
@@ -138,11 +140,11 @@ describe('useSearchPanel', () => {
   });
 
   describe('trigger', () => {
-    it('opens with the typed character as the query.', () => {
-      const onQueryChange = vi.fn();
-      render(<TestComponent onQueryChange={onQueryChange} />);
+    it('opens with the typed character as the query, keeping the filters.', () => {
+      const onChange = vi.fn();
+      render(<TestComponent onChange={onChange} />);
       pressKey('a', {}, 'trigger');
-      expect(onQueryChange).toHaveBeenCalledWith('a');
+      expect(onChange).toHaveBeenCalledWith({ query: 'a', filters: { type: ['docs'] } });
       expect(getOpen()).toBe('true');
     });
 
@@ -151,10 +153,10 @@ describe('useSearchPanel', () => {
       'metaKey',
       'altKey',
     ])('ignores a character typed with %s held.', (modifier) => {
-      const onQueryChange = vi.fn();
-      render(<TestComponent onQueryChange={onQueryChange} />);
+      const onChange = vi.fn();
+      render(<TestComponent onChange={onChange} />);
       pressKey('a', { [modifier]: true }, 'trigger');
-      expect(onQueryChange).not.toHaveBeenCalled();
+      expect(onChange).not.toHaveBeenCalled();
       expect(getOpen()).toBe('false');
     });
 
@@ -162,22 +164,22 @@ describe('useSearchPanel', () => {
       'Enter',
       ' ',
     ])('ignores %j.', (key) => {
-      const onQueryChange = vi.fn();
-      render(<TestComponent onQueryChange={onQueryChange} />);
+      const onChange = vi.fn();
+      render(<TestComponent onChange={onChange} />);
       pressKey(key, {}, 'trigger');
-      expect(onQueryChange).not.toHaveBeenCalled();
+      expect(onChange).not.toHaveBeenCalled();
     });
   });
 
   describe('closing', () => {
-    it('clears the query and the highlight once closed.', () => {
-      const onQueryChange = vi.fn();
-      render(<TestComponent onQueryChange={onQueryChange} />);
+    it('clears the query and the highlight once closed, keeping the filters.', () => {
+      const onChange = vi.fn();
+      render(<TestComponent onChange={onChange} />);
       pressKey('ArrowDown');
       act(() => {
         fireEvent.click(screen.getByText('close'));
       });
-      expect(onQueryChange).toHaveBeenLastCalledWith('');
+      expect(onChange).toHaveBeenLastCalledWith({ query: '', filters: { type: ['docs'] } });
       expect(getActive()).toBe('a');
     });
   });

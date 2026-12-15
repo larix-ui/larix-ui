@@ -1,0 +1,42 @@
+@use "../../style/layers";
+@use "../../style/flex";
+
+@layer components {
+  .filter-bar {
+    // User can override these with a CSS class in order to adjust spacing:
+    --user-filter-bar-padding: var(--filter-bar-padding, 0px);
+    --user-filter-bar-padding-x: var(--filter-bar-padding-x, var(--user-filter-bar-padding));
+    --user-filter-bar-padding-y: var(--filter-bar-padding-y, var(--user-filter-bar-padding));
+
+    flex: none;
+    height: auto;
+
+    @include flex.row($gap: 1rem, $yAlign: center);
+
+    &-content {
+      @include flex.row($gap: 0.75rem, $yAlign: center);
+
+      box-sizing: border-box;
+      width: max-content;
+      min-width: 100%;
+      padding: var(--user-filter-bar-padding-y) var(--user-filter-bar-padding-x);
+    }
+
+    &:has(.filter-bar-sort) .filter-bar-content {
+      padding-right: 0;
+    }
+
+    &-filter,
+    &-sort {
+      @include flex.row($gap: 0.25rem, $yAlign: center);
+
+      flex: none;
+    }
+
+    &-sort {
+      margin-left: auto;
+      padding: var(--user-filter-bar-padding-y) var(--user-filter-bar-padding-x);
+      padding-left: 0;
+    }
+  }
+}

@@ -12,6 +12,7 @@ import { SearchPanelGroup } from './components/SearchPanelGroup';
 import { ModalProps } from '../../types';
 import { getCssValue } from '../../utils/getCssValue';
 import { sx } from '../../utils/getStyleClassNames';
+import { FilterBar, FilterBarProps } from '../FilterBar';
 import { InputText } from '../InputText';
 import { ScrollArea } from '../ScrollArea';
 import { Spinner } from '../Spinner';
@@ -32,7 +33,19 @@ export interface SearchPanelItem {
 
 export type SearchPanelRenderItemArgs<T> = { loading: true } | { highlighted: boolean; item: T; loading: false };
 
-export interface SearchPanelProps<T extends SearchPanelItem> extends Omit<ModalProps, 'disablePadding' | 'disableScroll'> {
+export interface SearchPanelProps<T extends SearchPanelItem> extends Omit<ModalProps, 'disablePadding' | 'disableScroll'>, Pick<FilterBarProps,
+  'activeVariant' |
+  'border' |
+  'corners' |
+  'filters' |
+  'intent' |
+  'onChange' |
+  'rounded' |
+  'size' |
+  'sortFields' |
+  'value' |
+  'variant'
+> {
   className?: string;
   columns?: number;
   emptyState?: ReactNode;
@@ -42,36 +55,45 @@ export interface SearchPanelProps<T extends SearchPanelItem> extends Omit<ModalP
   label?: string;
   loading?: boolean;
   loadingState?: ReactNode;
-  onQueryChange: (query: string) => void;
   onSelect: (item: T) => void;
   placeholder?: string;
-  query: string;
   renderItem?: (args: SearchPanelRenderItemArgs<T>) => ReactElement;
 }
 
 export const SearchPanel = <T extends SearchPanelItem>({
+  activeVariant,
+  border,
   className,
   columns: columnsProp = 1,
+  corners,
   emptyState = <SearchPanelEmptyState />,
+  filters = [],
   fullHeight = false,
   fullWidth = false,
   gap,
   glass = false,
   groups,
   icon = <Search />,
+  intent,
   label = 'Search',
   loading = false,
   loadingState,
   maxHeight,
   maxWidth,
-  onQueryChange,
+  onChange,
   onSelect,
   placeholder = 'Search...',
-  query,
   renderItem,
+  rounded,
+  size,
+  sortFields = [],
+  value,
+  variant,
 }: SearchPanelProps<T>): ReactElement => {
   const columns = Math.max(1, Math.floor(columnsProp) || 1);
   const inputRef = useRef<HTMLInputElement>(null);
+  const hasQuery = value.query.trim().length > 0;
+  const visibleGroups = hasQuery ? groups : [];
   const {
     dialogProps,
     groupProps,
@@ -81,13 +103,14 @@ export const SearchPanel = <T extends SearchPanelItem>({
     triggerProps,
   } = useSearchPanel({
     columns,
-    groups,
-    onQueryChange,
+    groups: visibleGroups,
+    onChange,
     onSelect,
+    value,
   });
 
-  const hasQuery = query.trim().length > 0;
-  const hasResults = groups.some((group) => group.items.length > 0);
+  const hasResults = visibleGroups.some((group) => group.items.length > 0);
+  const hasFilterBar = filters.length > 0 || sortFields.length > 0;
   const showLoadingState = loading && !hasResults;
   const showEmptyState = hasQuery && !hasResults && !loading;
 
@@ -133,8 +156,24 @@ export const SearchPanel = <T extends SearchPanelItem>({
             ) : icon}
             placeholder={placeholder}
             type="search"
-            value={query}
+            value={value.query}
           />
+          {hasFilterBar && (
+            <FilterBar
+              activeVariant={activeVariant}
+              border={border}
+              className={sx({ border: 'top' }, styles.searchPanelFilterBar)}
+              corners={corners}
+              filters={filters}
+              intent={intent}
+              onChange={onChange}
+              rounded={rounded}
+              size={size}
+              sortFields={sortFields}
+              value={value}
+              variant={variant}
+            />
+          )}
           <div className={styles.searchPanelStatus} role="status">
             {hasQuery && !loading && (
               hasResults ? `${itemCount} ${itemCount === 1 ? 'result' : 'results'}` : 'No results found.'
@@ -160,7 +199,7 @@ export const SearchPanel = <T extends SearchPanelItem>({
               )}
               {hasResults && (
                 <div {...listProps} className={styles.searchPanelList}>
-                  {groups.map((group, i) => (
+                  {visibleGroups.map((group, i) => (
                     <SearchPanelGroup
                       {...groupProps}
                       key={group.label ?? i}
