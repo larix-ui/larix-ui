@@ -110,6 +110,33 @@
             #000000 calc(100% - var(--fade-offset-bottom))
           );
       }
+
+      /* Base UI still reports overflow on an axis that doesn't scroll, so its indicators are
+       * removed here.
+       */
+      .scroll-area[data-orientation="horizontal"] > &,
+      .scroll-area[data-disabled] > & {
+        --fade-length-top: 0px;
+        --fade-length-bottom: 0px;
+
+        &::before,
+        &::after {
+          --scroll-area-overflow-y-start: 0px;
+          --scroll-area-overflow-y-end: 0px;
+        }
+      }
+
+      .scroll-area[data-orientation="vertical"] > &,
+      .scroll-area[data-disabled] > & {
+        --fade-length-left: 0px;
+        --fade-length-right: 0px;
+
+        &::before,
+        &::after {
+          --scroll-area-overflow-x-start: 0px;
+          --scroll-area-overflow-x-end: 0px;
+        }
+      }
     }
 
     &-scrollbar {

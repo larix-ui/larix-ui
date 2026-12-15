@@ -51,6 +51,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(({
       '--scroll-area-offset-right': getCssValue(offset?.right),
     } as CSSProperties}
     data-disabled={disabled || undefined}
+    data-orientation={orientation}
     data-overflow-style={overflowStyle}
     {...props}
   >
@@ -66,7 +67,7 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(({
           overflowY: orientation === 'horizontal' ? 'hidden' : 'scroll',
         }
       )}
-      {...(!focusable && { tabIndex: -1 })}
+      {...((disabled || !focusable) && { tabIndex: -1 })}
     >
       <BaseScrollArea.Content>
         {children}
