@@ -12,10 +12,15 @@ import { getCssValue } from '../../utils/getCssValue';
 
 import styles from './ScrollArea.module.scss';
 
-type ScrollAreaProps = ComponentPropsWithoutRef<'div'> & {
+export type ScrollAreaProps = ComponentPropsWithoutRef<'div'> & {
   disabled?: boolean;
   focusable?: boolean;
+  hideScrollbars?: boolean;
+
+  // TODO: Rename to 'inset' before a major version
   offset?: Partial<Record<'top' | 'bottom' | 'left' | 'right', string | number | undefined>>;
+  orientation?: 'horizontal' | 'vertical';
+  overflowStyle?: 'none' | 'shadow' | 'fade';
 
   /** A ref to the element which scrolls, to read or set its scroll position. */
   viewportRef?: Ref<HTMLDivElement>;
@@ -26,8 +31,11 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(({
   children,
   disabled = false,
   focusable = true,
+  hideScrollbars = false,
   onScroll,
   offset,
+  orientation,
+  overflowStyle = 'shadow',
   style,
   viewportRef,
   ...props
@@ -43,45 +51,61 @@ export const ScrollArea = forwardRef<HTMLDivElement, ScrollAreaProps>(({
       '--scroll-area-offset-right': getCssValue(offset?.right),
     } as CSSProperties}
     data-disabled={disabled || undefined}
+    data-orientation={orientation}
+    data-overflow-style={overflowStyle}
     {...props}
   >
     <BaseScrollArea.Viewport
       className={styles.scrollAreaViewport}
       onScroll={onScroll}
       ref={viewportRef}
-      {...(!focusable && { tabIndex: -1 })}
+      style={disabled ? (
+        { overflow: 'hidden' }
+      ) : (
+        {
+          overflowX: orientation === 'vertical' ? 'hidden' : 'scroll',
+          overflowY: orientation === 'horizontal' ? 'hidden' : 'scroll',
+        }
+      )}
+      {...((disabled || !focusable) && { tabIndex: -1 })}
     >
       <BaseScrollArea.Content>
         {children}
       </BaseScrollArea.Content>
     </BaseScrollArea.Viewport>
-    {!disabled && (
+    {!disabled && !hideScrollbars && (
       <>
-        <BaseScrollArea.Scrollbar
-          className={styles.scrollAreaScrollbar}
-          orientation="vertical"
-        >
-          <BaseScrollArea.Thumb
-            className={sx({
-              variant: 'shaded',
-              intent: 'secondary',
-            }, styles.scrollAreaThumb)}
-            data-interactive
-          />
-        </BaseScrollArea.Scrollbar>
-        <BaseScrollArea.Scrollbar
-          className={styles.scrollAreaScrollbar}
-          orientation="horizontal"
-        >
-          <BaseScrollArea.Thumb
-            className={sx({
-              variant: 'shaded',
-              intent: 'secondary',
-            }, styles.scrollAreaThumb)}
-            data-interactive
-          />
-        </BaseScrollArea.Scrollbar>
-        <BaseScrollArea.Corner />
+        {orientation !== 'horizontal' && (
+          <BaseScrollArea.Scrollbar
+            className={styles.scrollAreaScrollbar}
+            orientation="vertical"
+          >
+            <BaseScrollArea.Thumb
+              className={sx({
+                variant: 'shaded',
+                intent: 'secondary',
+              }, styles.scrollAreaThumb)}
+              data-interactive
+            />
+          </BaseScrollArea.Scrollbar>
+        )}
+        {orientation !== 'vertical' && (
+          <BaseScrollArea.Scrollbar
+            className={styles.scrollAreaScrollbar}
+            orientation="horizontal"
+          >
+            <BaseScrollArea.Thumb
+              className={sx({
+                variant: 'shaded',
+                intent: 'secondary',
+              }, styles.scrollAreaThumb)}
+              data-interactive
+            />
+          </BaseScrollArea.Scrollbar>
+        )}
+        {!orientation && (
+          <BaseScrollArea.Corner />
+        )}
       </>
     )}
   </BaseScrollArea.Root>
