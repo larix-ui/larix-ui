@@ -43,6 +43,19 @@ const click = async (name: string): Promise<void> => {
   });
 };
 
+const selectSortOption = async (name: string): Promise<void> => {
+  await act(async () => {
+    fireEvent.click(screen.getByRole('combobox', { name: 'Sort by' }));
+  });
+  const option = screen.getByRole('option', { name });
+  await act(async () => {
+    fireEvent.mouseMove(option);
+  });
+  await act(async () => {
+    fireEvent.click(option);
+  });
+};
+
 describe('FilterBar', () => {
   afterEach(() => {
     cleanup();
@@ -113,6 +126,20 @@ describe('FilterBar', () => {
       render(<FilterBar onChange={onChange} sortFields={SORT_FIELDS} value={{ ...VALUE, sortBy: 'date' }} />);
       await click('Sort ascending');
       expect(onChange).toHaveBeenCalledWith({ ...VALUE, sortBy: 'date', order: 'desc' });
+    });
+
+    it('sorts by the selected field.', async () => {
+      const onChange = vi.fn();
+      render(<FilterBar onChange={onChange} sortFields={SORT_FIELDS} value={VALUE} />);
+      await selectSortOption('Date');
+      expect(onChange).toHaveBeenCalledWith({ ...VALUE, sortBy: 'date' });
+    });
+
+    it('clears the sort field with the default option.', async () => {
+      const onChange = vi.fn();
+      render(<FilterBar onChange={onChange} sortFields={SORT_FIELDS} value={{ ...VALUE, sortBy: 'date' }} />);
+      await selectSortOption('Default');
+      expect(onChange).toHaveBeenCalledWith({ ...VALUE, sortBy: undefined });
     });
 
     it('shows the descending order.', () => {
