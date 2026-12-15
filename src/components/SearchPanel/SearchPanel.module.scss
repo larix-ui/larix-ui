@@ -102,6 +102,11 @@
       }
     }
 
+    &-filter-bar {
+      --filter-bar-padding-x: var(--modal-padding);
+      --filter-bar-padding-y: 0.5rem;
+    }
+
     &-loading {
       @include flex.column;
 

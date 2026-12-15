@@ -9,6 +9,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { SearchX } from 'lucide-react';
 
 import { sx } from '../../utils';
+import { FilterState } from '../FilterBar';
 import { Spinner } from '../Spinner';
 import {
   SearchPanel,
@@ -27,6 +28,8 @@ interface StoryItemData {
 interface StoryItem extends Omit<StoryItemData, 'description'> {
   description: ReactNode;
 }
+
+const EMPTY_FILTER_STATE: FilterState = { query: '', filters: {} };
 
 const ITEMS: StoryItemData[] = [
   { id: 'creating-pairings', type: 'Docs', title: 'Creating Pairings', description: 'Generate a round automatically or build the pairings by hand.' },
@@ -135,34 +138,35 @@ const StaticDataStory = ({
   getGroups = search,
   ...args
 }: StaticDataStoryProps): ReactElement => {
-  const [query, setQuery] = useState<string>('');
+  const [value, setValue] = useState<FilterState>(EMPTY_FILTER_STATE);
   return (
     <SearchPanel<StoryItem>
       {...args}
-      groups={getGroups(query)}
-      onQueryChange={setQuery}
+      groups={getGroups(value.query)}
+      onChange={setValue}
       onSelect={(item) => alert(`Selected ${item.title}`)}
-      query={query}
+      value={value}
     />
   );
 };
 
 const PhotoStory = (args: StoryArgs): ReactElement => {
-  const [query, setQuery] = useState<string>('');
+  const [value, setValue] = useState<FilterState>(EMPTY_FILTER_STATE);
   return (
     <SearchPanel<StoryPhoto>
       {...args}
-      groups={searchPhotos(query)}
-      onQueryChange={setQuery}
+      groups={searchPhotos(value.query)}
+      onChange={setValue}
       onSelect={(photo) => alert(`Selected ${photo.title}`)}
-      query={query}
       renderItem={renderPhotoCard}
+      value={value}
     />
   );
 };
 
 const SimulatedBackendStory = (args: StoryArgs): ReactElement => {
-  const [query, setQuery] = useState<string>('');
+  const [value, setValue] = useState<FilterState>(EMPTY_FILTER_STATE);
+  const { query } = value;
   const [groups, setGroups] = useState<SearchPanelGroupData<StoryItem>[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -185,9 +189,45 @@ const SimulatedBackendStory = (args: StoryArgs): ReactElement => {
       {...args}
       groups={groups}
       loading={loading}
-      onQueryChange={setQuery}
+      onChange={setValue}
       onSelect={(item) => alert(`Selected ${item.title}`)}
-      query={query}
+      value={value}
+    />
+  );
+};
+
+const FilteredStory = (args: StoryArgs): ReactElement => {
+  const [value, setValue] = useState<FilterState>({ query: '', filters: { type: ['Docs'] } });
+  const types = value.filters.type ?? [];
+  const groups = search(value.query)
+    .filter((group) => types.length === 0 || types.includes(group.label ?? ''))
+    .map((group) => ({
+      ...group,
+      items: value.sortBy === 'title' ? (
+        [...group.items].sort((a, b) => a.title.localeCompare(b.title) * (value.order === 'desc' ? -1 : 1))
+      ) : (
+        group.items
+      ),
+    }));
+  return (
+    <SearchPanel<StoryItem>
+      {...args}
+      filters={[{
+        id: 'type',
+        label: 'Type',
+        multiple: true,
+        options: [
+          { value: 'Docs', label: 'Docs' },
+          { value: 'Blog', label: 'Blog' },
+        ],
+      }]}
+      groups={groups}
+      onChange={setValue}
+      onSelect={(item) => alert(`Selected ${item.title}`)}
+      rounded
+      size="small"
+      sortFields={[{ value: 'title', label: 'Title' }]}
+      value={value}
     />
   );
 };
@@ -298,6 +338,21 @@ export const Ungrouped: Story = {
     placeholder: 'Search docs and blog',
   },
   render: (args) => <StaticDataStory {...args} getGroups={searchUngrouped} />,
+};
+
+export const Filtered: Story = {
+  name: 'Filtered',
+  parameters: {
+    docs: {
+      description: {
+        story: 'Pass `filters` and `sortFields` to render a `FilterBar` under the search input. The search starts scoped to docs; toggle the pills to change which types are searched, and pick a sort field to sort the results. Filtering and sorting are done by the consumer.',
+      },
+    },
+  },
+  args: {
+    placeholder: 'Search docs and blog',
+  },
+  render: (args) => <FilteredStory {...args} />,
 };
 
 export const CustomItems: Story = {

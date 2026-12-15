@@ -5,6 +5,7 @@ import {
   useState,
 } from 'react';
 
+import type { FilterState } from '../FilterBar';
 import type { SearchPanelGroupData, SearchPanelItem } from './SearchPanel';
 import {
   getNextHighlightedKey,
@@ -22,8 +23,9 @@ const ARROW_KEY_DIRECTIONS: Record<string, SearchPanelDirection> = {
 export interface UseSearchPanelArgs<T extends SearchPanelItem> {
   columns: number;
   groups: SearchPanelGroupData<T>[];
-  onQueryChange: (query: string) => void;
+  onChange: (value: FilterState) => void;
   onSelect: (item: T) => void;
+  value: FilterState;
 }
 
 export interface UseSearchPanelResult<T extends SearchPanelItem> {
@@ -61,8 +63,9 @@ export interface UseSearchPanelResult<T extends SearchPanelItem> {
 export const useSearchPanel = <T extends SearchPanelItem>({
   columns,
   groups,
-  onQueryChange,
+  onChange,
   onSelect,
+  value,
 }: UseSearchPanelArgs<T>): UseSearchPanelResult<T> => {
   const [open, setOpen] = useState<boolean>(false);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
@@ -80,6 +83,10 @@ export const useSearchPanel = <T extends SearchPanelItem>({
 
   const getItemId = (id: string): string => `${listId}-${encodeURIComponent(id)}`;
 
+  const handleQueryChange = (query: string): void => {
+    onChange({ ...value, query });
+  };
+
   const handleSelect = (item: T): void => {
     setOpen(false);
     onSelect(item);
@@ -88,13 +95,13 @@ export const useSearchPanel = <T extends SearchPanelItem>({
   const handleOpenChangeComplete = (isOpen: boolean): void => {
     if (!isOpen) {
       setHighlightedId(null);
-      onQueryChange('');
+      handleQueryChange('');
     }
   };
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>): void => {
     setHighlightedId(null);
-    onQueryChange(e.target.value);
+    handleQueryChange(e.target.value);
   };
 
   const handleInputKeyDown = (e: KeyboardEvent<HTMLInputElement>): void => {
@@ -133,7 +140,7 @@ export const useSearchPanel = <T extends SearchPanelItem>({
       return;
     }
     e.preventDefault();
-    onQueryChange(e.key);
+    handleQueryChange(e.key);
     setOpen(true);
   };
 

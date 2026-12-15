@@ -18,6 +18,7 @@ export * from './components/Collapsible';
 export * from './components/CombatCommandLogo';
 export * from './components/DialogManager';
 export * from './components/Drawer';
+export * from './components/FilterBar';
 export * from './components/FooterBar';
 export * from './components/Hero';
 export * from './components/ImageViewer';

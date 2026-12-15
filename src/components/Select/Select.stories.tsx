@@ -25,6 +25,17 @@ const meta: Meta<typeof Select> = {
       description: 'Whether the input has a border.',
       table: { category: 'Appearance' },
     },
+    corners: {
+      control: 'select',
+      options: ['tight', 'normal', 'wide'],
+      description: 'The corner radius of the input and its popup.',
+      table: { category: 'Appearance' },
+    },
+    rounded: {
+      control: 'boolean',
+      description: 'Whether the input has rounded ends. Its popup uses wide corners.',
+      table: { category: 'Appearance' },
+    },
     intent: {
       control: 'select',
       options: ['primary', 'secondary', 'danger', 'warning', 'success', 'info'],
@@ -62,8 +73,10 @@ export const Text: Story = {
   name: 'Text',
   args: {
     border: true,
+    corners: 'normal',
     disabled: false,
     intent: 'secondary',
+    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -81,8 +94,10 @@ export const Numeric: Story = {
   name: 'Numeric',
   args: {
     border: true,
+    corners: 'normal',
     disabled: false,
     intent: 'secondary',
+    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -100,8 +115,10 @@ export const CustomItemComponents: Story = {
   name: 'Custom Item Components',
   args: {
     border: true,
+    corners: 'normal',
     disabled: false,
     intent: 'secondary',
+    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -130,8 +147,10 @@ export const ControlledValue: Story = {
   },
   args: {
     border: true,
+    corners: 'normal',
     disabled: false,
     intent: 'secondary',
+    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -149,8 +168,10 @@ export const ManyItems: Story = {
   name: 'Many (200+) Items',
   args: {
     border: true,
+    corners: 'normal',
     disabled: false,
     intent: 'secondary',
+    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: Array.from({ length: 200 }, (_, i) => ({

@@ -15,6 +15,7 @@ import {
   vi,
 } from 'vitest';
 
+import { FilterDefinition, FilterState } from '../FilterBar';
 import { SearchPanel, SearchPanelProps } from './SearchPanel';
 
 interface Item {
@@ -24,29 +25,46 @@ interface Item {
 
 const ITEMS: Item[] = Array.from({ length: 7 }, (_, i) => ({ id: `item-${i}`, title: `Item ${i}` }));
 
-type TestSearchPanelProps = Partial<Omit<SearchPanelProps<Item>, 'query'>> & {
+type TestSearchPanelProps = Partial<Omit<SearchPanelProps<Item>, 'value'>> & {
+  initialFilters?: FilterState['filters'];
   initialQuery?: string;
+  onQueryChange?: (query: string) => void;
 };
 
 const TestSearchPanel = ({
+  initialFilters = {},
   initialQuery = '',
+  onChange,
   onQueryChange,
   ...props
 }: TestSearchPanelProps): ReactElement => {
-  const [query, setQuery] = useState(initialQuery);
-  const handleQueryChange = (value: string): void => {
-    setQuery(value);
-    onQueryChange?.(value);
+  const [value, setValue] = useState<FilterState>({ query: initialQuery, filters: initialFilters });
+  const handleChange = (next: FilterState): void => {
+    setValue(next);
+    onChange?.(next);
+    if (next.query !== value.query) {
+      onQueryChange?.(next.query);
+    }
   };
   return (
     <SearchPanel<Item>
       groups={[{ items: ITEMS }]}
       onSelect={() => undefined}
       {...props}
-      onQueryChange={handleQueryChange}
-      query={query}
+      onChange={handleChange}
+      value={value}
     />
   );
+};
+
+const TYPE_FILTER: FilterDefinition = {
+  id: 'type',
+  label: 'Type',
+  multiple: true,
+  options: [
+    { value: 'docs', label: 'Docs' },
+    { value: 'blog', label: 'Blog' },
+  ],
 };
 
 const getTrigger = (): HTMLElement => screen.getByPlaceholderText('Search...');
@@ -308,6 +326,36 @@ describe('SearchPanel', () => {
       await openPanel();
       expect(screen.queryByText('No results found.')).toBeNull();
       expect(document.querySelectorAll('[data-loading]')).toHaveLength(0);
+    });
+  });
+
+  describe('filters', () => {
+    it('renders no filter bar without filters or sort fields.', async () => {
+      render(<TestSearchPanel />);
+      await openPanel();
+      expect(screen.queryByRole('group', { name: 'Type' })).toBeNull();
+    });
+
+    it('renders a filter bar for the filters.', async () => {
+      render(<TestSearchPanel filters={[TYPE_FILTER]} />);
+      await openPanel();
+      expect(screen.getByRole('group', { name: 'Type' })).toBeTruthy();
+    });
+
+    it('changes the filters and keeps the query.', async () => {
+      const onChange = vi.fn();
+      render(<TestSearchPanel filters={[TYPE_FILTER]} initialQuery="item" onChange={onChange} />);
+      await openPanel();
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Blog' }));
+      });
+      expect(onChange).toHaveBeenCalledWith({ query: 'item', filters: { type: ['blog'] } });
+    });
+
+    it('renders no results without a query, whatever the filters.', async () => {
+      render(<TestSearchPanel filters={[TYPE_FILTER]} initialFilters={{ type: ['docs'] }} />);
+      await openPanel();
+      expect(screen.queryAllByRole('gridcell')).toHaveLength(0);
     });
   });
 });

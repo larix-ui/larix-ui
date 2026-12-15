@@ -30,6 +30,10 @@
     border-radius: calc(var(--size-#{$size}) / 2);
   }
 
+  &.rounded:not(.square) {
+    padding-inline: calc((var(--size-#{$size}) / 2) * 0.75 - var(--border-width));
+  }
+
   .icon {
     pointer-events: none;
 
