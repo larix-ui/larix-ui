@@ -79,7 +79,7 @@ export interface MarkdownEditorToolbarProps extends Pick<ButtonProps,
 > {
   className?: string;
   disabled?: boolean;
-  editor: Editor;
+  editor: Editor | null;
 }
 
 export const MarkdownEditorToolbar = ({
@@ -96,23 +96,23 @@ export const MarkdownEditorToolbar = ({
   const { headingLevel, active } = useEditorState({
     editor,
     selector: ({ editor }) => ({
-      headingLevel: HEADING_LEVELS.find((level) => editor.isActive('heading', { level })) ?? 0,
-      active: FORMATS.filter((format) => format.isActive(editor)).map((format) => format.value),
+      headingLevel: HEADING_LEVELS.find((level) => editor?.isActive('heading', { level })) ?? 0,
+      active: FORMATS.filter((format) => editor && format.isActive(editor)).map((format) => format.value),
     }),
-  });
+  }) ?? { headingLevel: 0, active: [] };
 
   // Like "Regular text" in other editors, this turns the selected blocks into plain ones, lists included
   const handleBlockChange = (value: SelectValue | null): void => {
     const level = HEADING_LEVELS.find((level) => level === value);
     if (level) {
-      editor.chain().focus().clearNodes().setHeading({ level }).run();
+      editor?.chain().focus().clearNodes().setHeading({ level }).run();
     } else {
-      editor.chain().focus().clearNodes().run();
+      editor?.chain().focus().clearNodes().run();
     }
   };
 
   const handleClearFormatting = (): void => {
-    editor.chain().focus().clearNodes().unsetAllMarks().run();
+    editor?.chain().focus().clearNodes().unsetAllMarks().run();
   };
 
   // The controls share the bar's size class for their padding; the toolbar's styles set their height
@@ -130,7 +130,7 @@ export const MarkdownEditorToolbar = ({
             activeVariant="shaded"
             className={styles.markdownEditorToolbarItem}
             icon={format.icon}
-            onPressedChange={() => format.toggle(editor)}
+            onPressedChange={() => editor && format.toggle(editor)}
             pressed={pressed}
             variant="ghost"
           />
@@ -151,9 +151,10 @@ export const MarkdownEditorToolbar = ({
       data-corners={corners === true ? 'normal' : corners || undefined}
       data-rounded={rounded}
       data-size={size}
-      disabled={disabled}
+      disabled={disabled || !editor}
     >
       <BaseToolbar.Button
+        aria-label="Text style"
         render={(
           <Select
             {...itemStyle}

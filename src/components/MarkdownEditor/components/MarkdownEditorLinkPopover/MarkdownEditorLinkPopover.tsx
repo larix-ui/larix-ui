@@ -13,6 +13,7 @@ import { sx } from '../../../../utils/getStyleClassNames';
 import { Button } from '../../../Button';
 import { InputText } from '../../../InputText';
 import { Toggle, ToggleProps } from '../../../Toggle';
+import { normalizeUrl } from './MarkdownEditorLinkPopover.utils';
 
 import styles from './MarkdownEditorLinkPopover.module.scss';
 
@@ -23,7 +24,7 @@ export interface MarkdownEditorLinkPopoverProps extends Pick<ToggleProps,
   'size'
 > {
   className?: string;
-  editor: Editor;
+  editor: Editor | null;
 }
 
 type LinkRange = {
@@ -48,10 +49,15 @@ export const MarkdownEditorLinkPopover = ({
 
   const isLink = useEditorState({
     editor,
-    selector: ({ editor }) => editor.isActive('link'),
-  });
+    selector: ({ editor }) => editor?.isActive('link'),
+  }) ?? false;
+
+  const href = normalizeUrl(url);
 
   const handleOpenChange = (nextOpen: boolean): void => {
+    if (!editor) {
+      return;
+    }
     if (nextOpen) {
       const linked = editor.isActive('link');
       if (linked) {
@@ -75,8 +81,7 @@ export const MarkdownEditorLinkPopover = ({
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>): void => {
     e.preventDefault();
-    const href = url.trim();
-    if (!href) {
+    if (!editor || !href) {
       return;
     }
     const { from, to, text: originalText } = rangeRef.current;
@@ -95,7 +100,7 @@ export const MarkdownEditorLinkPopover = ({
 
   const handleRemove = (): void => {
     const { from, to } = rangeRef.current;
-    editor.chain().focus().setTextSelection({ from, to }).unsetLink().run();
+    editor?.chain().focus().setTextSelection({ from, to }).unsetLink().run();
     close();
   };
 
@@ -128,7 +133,7 @@ export const MarkdownEditorLinkPopover = ({
               intent: 'secondary',
               variant: 'surface',
             }, styles.markdownEditorLinkPopoverPopup)}
-            finalFocus={() => (appliedRef.current ? editor.view.dom : true)}
+            finalFocus={() => (appliedRef.current && editor ? editor.view.dom : true)}
             initialFocus={() => (editing ? textRef.current : urlRef.current)}
           >
             <form className={styles.markdownEditorLinkPopoverForm} onSubmit={handleSubmit}>
@@ -160,7 +165,7 @@ export const MarkdownEditorLinkPopover = ({
                   />
                 )}
                 <Button
-                  disabled={!url.trim()}
+                  disabled={!href}
                   intent="primary"
                   text="Apply"
                   type="submit"

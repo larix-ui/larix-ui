@@ -1,4 +1,8 @@
-import { ReactElement, useEffect } from 'react';
+import {
+  HTMLAttributes,
+  ReactElement,
+  useEffect,
+} from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import clsx from 'clsx';
 
@@ -9,7 +13,11 @@ import { MARKDOWN_EDITOR_EXTENSIONS } from './MarkdownEditor.constants';
 
 import styles from './MarkdownEditor.module.scss';
 
-export interface MarkdownEditorProps {
+export interface MarkdownEditorProps extends Pick<HTMLAttributes<HTMLDivElement>,
+  'aria-label' |
+  'aria-labelledby' |
+  'id'
+> {
   className?: string;
   disabled?: boolean;
 
@@ -28,9 +36,12 @@ export interface MarkdownEditorProps {
 }
 
 export const MarkdownEditor = ({
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
   className,
   defaultValue,
   disabled = false,
+  id,
   onChange,
   value,
 }: MarkdownEditorProps): ReactElement => {
@@ -39,6 +50,14 @@ export const MarkdownEditor = ({
     content: value ?? defaultValue ?? '',
     contentType: 'markdown',
     editable: !disabled,
+    editorProps: {
+      attributes: {
+        ...(ariaLabel && { 'aria-label': ariaLabel }),
+        ...(ariaLabelledBy && { 'aria-labelledby': ariaLabelledBy }),
+        ...(id && { id }),
+      },
+    },
+    immediatelyRender: false,
     onUpdate: ({ editor }) => onChange?.(editor.getMarkdown()),
   });
 
@@ -51,24 +70,22 @@ export const MarkdownEditor = ({
   }, [editor, value]);
 
   useEffect(() => {
-    editor?.setEditable(!disabled);
+    editor?.setEditable(!disabled, false);
   }, [editor, disabled]);
 
   return (
     <div className={clsx(styles.markdownEditor, className)}>
-      {editor && (
-        <MarkdownEditorToolbar
-          border
-          disabled={disabled}
-          editor={editor}
-          variant="ghost"
-        />
-      )}
+      <MarkdownEditorToolbar
+        border
+        disabled={disabled}
+        editor={editor}
+        variant="ghost"
+      />
       <div
         className={sx({
           intent: 'secondary',
           variant: 'ghost',
-          border: true,
+          border: ['left', 'right', 'bottom'],
           corners: 'normal',
         }, styles.markdownEditorBody)}
         data-disabled={disabled || undefined}
