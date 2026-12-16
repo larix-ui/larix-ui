@@ -7,13 +7,13 @@ import {
 import { Popover as BasePopover } from '@base-ui/react/popover';
 import { Toolbar as BaseToolbar } from '@base-ui/react/toolbar';
 import { Editor, useEditorState } from '@tiptap/react';
+import { find } from 'linkifyjs';
 import { Link } from 'lucide-react';
 
 import { sx } from '../../../../utils/getStyleClassNames';
 import { Button } from '../../../Button';
 import { InputText } from '../../../InputText';
 import { Toggle, ToggleProps } from '../../../Toggle';
-import { normalizeUrl } from './MarkdownEditorLinkPopover.utils';
 
 import styles from './MarkdownEditorLinkPopover.module.scss';
 
@@ -52,7 +52,10 @@ export const MarkdownEditorLinkPopover = ({
     selector: ({ editor }) => editor?.isActive('link'),
   }) ?? false;
 
-  const href = normalizeUrl(url);
+  const typedUrl = url.trim();
+  const [foundLink] = find(typedUrl, { defaultProtocol: 'https' });
+  const href = foundLink?.value === typedUrl ? foundLink.href : typedUrl;
+  const valid = !!href && !!editor?.can().setLink({ href });
 
   const handleOpenChange = (nextOpen: boolean): void => {
     if (!editor) {
@@ -81,7 +84,7 @@ export const MarkdownEditorLinkPopover = ({
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>): void => {
     e.preventDefault();
-    if (!editor || !href) {
+    if (!editor || !valid) {
       return;
     }
     const { from, to, text: originalText } = rangeRef.current;
@@ -89,11 +92,13 @@ export const MarkdownEditorLinkPopover = ({
     if (from !== to && displayText === originalText) {
       editor.chain().focus().setTextSelection({ from, to }).setLink({ href }).run();
     } else {
-      editor.chain().focus().insertContentAt({ from, to }, {
-        type: 'text',
-        text: displayText,
-        marks: [{ type: 'link', attrs: { href } }],
-      }).run();
+      const end = from + displayText.length;
+      editor.chain().focus()
+        .insertContentAt({ from, to }, { type: 'text', text: displayText })
+        .setTextSelection({ from, to: end })
+        .setLink({ href })
+        .setTextSelection(end)
+        .run();
     }
     close();
   };
@@ -165,7 +170,7 @@ export const MarkdownEditorLinkPopover = ({
                   />
                 )}
                 <Button
-                  disabled={!href}
+                  disabled={!valid}
                   intent="primary"
                   text="Apply"
                   type="submit"

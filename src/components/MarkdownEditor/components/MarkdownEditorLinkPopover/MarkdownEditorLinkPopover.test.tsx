@@ -91,11 +91,35 @@ describe('MarkdownEditorLinkPopover', () => {
       expect(onChange).toHaveBeenLastCalledWith('[Example](https://example.com)');
     });
 
-    it('disables apply for a URL with another protocol.', async () => {
+    it.each([
+      ['another protocol', 'javascript:alert(1)'],
+      ['a protocol the editor does not allow', 'ftp://example.com'],
+      ['text that is not an address', 'hello'],
+    ])('disables apply for %s.', async (_, url) => {
       render(<MarkdownEditor aria-label="Notes" value="" />);
       await openPopover();
-      type('URL', 'javascript:alert(1)');
+      type('URL', url);
       expect(screen.getByRole('button', { name: 'Apply' }).hasAttribute('disabled')).toBe(true);
+    });
+
+    it('adds mailto: to an email address.', async () => {
+      const onChange = vi.fn();
+      render(<MarkdownEditor aria-label="Notes" onChange={onChange} value="" />);
+      await openPopover();
+      type('Display text', 'Email');
+      type('URL', 'someone@example.com');
+      await click('Apply');
+      expect(onChange).toHaveBeenLastCalledWith('[Email](mailto:someone@example.com)');
+    });
+
+    it('inserts a tel link.', async () => {
+      const onChange = vi.fn();
+      render(<MarkdownEditor aria-label="Notes" onChange={onChange} value="" />);
+      await openPopover();
+      type('Display text', 'Call');
+      type('URL', 'tel:911');
+      await click('Apply');
+      expect(onChange).toHaveBeenLastCalledWith('[Call](tel:911)');
     });
   });
 
