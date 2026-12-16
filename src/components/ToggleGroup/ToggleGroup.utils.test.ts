@@ -79,38 +79,52 @@ describe('getRootStyle', () => {
 
 describe('getSpacerStyle', () => {
   it('resolves both the unpressed and pressed color sets.', () => {
-    expect(getSpacerStyle('shaded', 'solid', 'primary')).toEqual({
+    expect(getSpacerStyle('shaded', 'solid', 'primary', 'primary')).toEqual({
       '--toggle-group-spacer-border-color': 'var(--color-shaded-primary-border)',
       '--toggle-group-spacer-background-color': 'var(--color-shaded-primary-bg)',
       '--toggle-group-spacer-active-border-color': 'var(--color-solid-primary-bg)',
       '--toggle-group-spacer-active-background-color': 'var(--color-solid-primary-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--color-shaded-primary-bg-active)',
+    });
+  });
+
+  it('resolves the pressed color set from the active intent.', () => {
+    expect(getSpacerStyle('ghost', 'solid', 'secondary', 'primary')).toEqual({
+      '--toggle-group-spacer-border-color': 'var(--color-ghost-secondary-border)',
+      '--toggle-group-spacer-background-color': 'var(--color-ghost-secondary-bg)',
+      '--toggle-group-spacer-active-border-color': 'var(--color-solid-primary-bg)',
+      '--toggle-group-spacer-active-background-color': 'var(--color-solid-primary-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--color-ghost-secondary-bg-active)',
     });
   });
 
   it('uses the background color as the border color for the solid variant.', () => {
-    expect(getSpacerStyle('solid', 'solid', 'primary')).toEqual({
+    expect(getSpacerStyle('solid', 'solid', 'primary', 'primary')).toEqual({
       '--toggle-group-spacer-border-color': 'var(--color-solid-primary-bg)',
       '--toggle-group-spacer-background-color': 'var(--color-solid-primary-bg)',
       '--toggle-group-spacer-active-border-color': 'var(--color-solid-primary-bg)',
       '--toggle-group-spacer-active-background-color': 'var(--color-solid-primary-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--color-solid-primary-bg-active)',
     });
   });
 
   it('uses the dedicated border color for the ghost variant.', () => {
-    expect(getSpacerStyle('ghost', 'ghost', 'danger')).toEqual({
+    expect(getSpacerStyle('ghost', 'ghost', 'danger', 'danger')).toEqual({
       '--toggle-group-spacer-border-color': 'var(--color-ghost-danger-border)',
       '--toggle-group-spacer-background-color': 'var(--color-ghost-danger-bg)',
       '--toggle-group-spacer-active-border-color': 'var(--color-ghost-danger-border)',
       '--toggle-group-spacer-active-background-color': 'var(--color-ghost-danger-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--color-ghost-danger-bg-active)',
     });
   });
 
   it('uses the fixed, intent-independent card colors for the surface variant.', () => {
-    expect(getSpacerStyle('surface', 'surface', 'primary')).toEqual({
+    expect(getSpacerStyle('surface', 'surface', 'primary', 'primary')).toEqual({
       '--toggle-group-spacer-border-color': 'var(--color-card-border)',
       '--toggle-group-spacer-background-color': 'var(--color-card-bg)',
       '--toggle-group-spacer-active-border-color': 'var(--color-card-border)',
       '--toggle-group-spacer-active-background-color': 'var(--color-card-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--color-card-bg)',
     });
   });
 });

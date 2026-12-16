@@ -1,0 +1,168 @@
+/**
+ * Joins a row or column of items into one bar: neighboring items share a border, only the outer
+ * corners are rounded, and a spacer sits between items. Include it on the bar, which sets
+ * `data-border` and `data-orientation`. Spacer and pressed colors come from the custom properties
+ * set by `getSpacerStyle` and `getItemPressedStyle` in `ToggleGroup.utils.ts`.
+ */
+@mixin segmented($item, $spacer) {
+  --toggle-group-spacer-size: 0px;
+
+  &[data-border="true"] {
+    --toggle-group-spacer-size: var(--border-width);
+  }
+
+  #{$item} {
+    /* The item's own class names always reflect its unpressed variant;
+     * base-ui sets `data-pressed` natively, and these custom properties
+     * (set inline per-item) are what this rule swaps in - so the
+     * pressed/unpressed variant swap never needs to be decided in JS.
+     */
+    &[data-pressed][aria-pressed] {
+      --variant-border: var(--toggle-group-item-pressed-border-color);
+
+      color: var(--toggle-group-item-pressed-color, inherit);
+      background-color: var(--toggle-group-item-pressed-background-color);
+    }
+  }
+
+  #{$spacer} {
+    flex-shrink: 0;
+    border-color: transparent;
+    background-color: transparent;
+
+    /* The width itself never animates (a 1px change looks stepped/jittery
+     * no matter how it's eased), so it's always a 0s (instant) transition.
+     * The delay is what's doing the work: hiding first sets border-color/
+     * background-color transparent (200ms fade) while the width transition
+     * is delayed by that same 200ms, so the spacer keeps its full width
+     * until the fade finishes, then collapses in a single frame instead of
+     * collapsing immediately and leaving nothing for the fade to render.
+     */
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        border-left-width 0s linear 200ms,
+        border-top-width 0s linear 200ms;
+    }
+  }
+
+  &[data-border="true"] #{$spacer} {
+    border-color: var(--toggle-group-spacer-border-color);
+    background-color: var(--toggle-group-spacer-background-color);
+
+    /* Showing goes the other way: no delay, so the width snaps to its full
+     * size immediately, giving the color something to fade into right away.
+     */
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        border-left-width 0s linear 0s,
+        border-top-width 0s linear 0s;
+    }
+  }
+
+  &[data-orientation="horizontal"] #{$spacer} {
+    width: 0;
+    border-left-style: solid;
+    border-left-width: var(--toggle-group-spacer-size);
+  }
+
+  &[data-orientation="vertical"] #{$spacer} {
+    width: auto;
+    height: 0;
+    border-top-style: solid;
+    border-top-width: var(--toggle-group-spacer-size);
+  }
+
+  /* Higher specificity than the plain `[data-border="true"] &-spacer` rule
+   * above, so this wins whenever either neighboring item is pressed -
+   * `:has()` covers the next item, the adjacent sibling combinator covers
+   * the previous one - without needing to know which one in JS.
+   */
+  &[data-border="true"] {
+    #{$item}[data-pressed][aria-pressed] + #{$spacer},
+    #{$spacer}:has(+ #{$item}[data-pressed][aria-pressed]) {
+      border-color: var(--toggle-group-spacer-active-border-color);
+      background-color: var(--toggle-group-spacer-active-background-color);
+    }
+
+    /* An item with an open popup (e.g. a select) keeps its border but fills with its active
+     * background, so its spacers do the same. A select's hidden input and the popup's focus
+     * guards sit between it and the next spacer, so `~` finds that spacer instead of `+`.
+     */
+    #{$item}[data-popup-open] ~ #{$spacer}:not(#{$item}[data-popup-open] ~ #{$item} ~ #{$spacer}),
+    #{$spacer}:has(+ #{$item}[data-popup-open]) {
+      background-color: var(--toggle-group-spacer-open-background-color);
+    }
+
+    /* Items change at once while hovered, held down or open (see `variants.module.scss`), so
+     * their spacers do too.
+     */
+    #{$item}:is(:hover, :active, [data-popup-open]) ~ #{$spacer}:not(
+    #{$item}:is(:hover, :active, [data-popup-open]) ~ #{$item} ~ #{$spacer}
+  ),
+    #{$spacer}:has(+ #{$item}:is(:hover, :active, [data-popup-open])) {
+      transition-duration: 0s;
+    }
+  }
+
+  &[data-orientation="horizontal"] {
+    #{$item}:first-child:not(:only-child) {
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    #{$item}:last-child:not(:only-child) {
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    /* stylelint-disable-next-line no-descending-specificity */
+    #{$item}:not(:first-child, :last-child) {
+      border-radius: 0;
+    }
+
+    #{$item} {
+      /* stylelint-disable-next-line no-descending-specificity */
+      &:not(:first-child) {
+        border-left-width: 0;
+      }
+
+      /* stylelint-disable-next-line no-descending-specificity */
+      &:not(:last-child) {
+        border-right-width: 0;
+      }
+    }
+  }
+
+  &[data-orientation="vertical"] {
+    #{$item}:first-child:not(:only-child) {
+      border-bottom-right-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    #{$item}:last-child:not(:only-child) {
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    /* stylelint-disable-next-line no-descending-specificity */
+    #{$item}:not(:first-child, :last-child) {
+      border-radius: 0;
+    }
+
+    #{$item} {
+      /* stylelint-disable-next-line no-descending-specificity */
+      &:not(:first-child) {
+        border-top-width: 0;
+      }
+
+      /* stylelint-disable-next-line no-descending-specificity */
+      &:not(:last-child) {
+        border-bottom-width: 0;
+      }
+    }
+  }
+}

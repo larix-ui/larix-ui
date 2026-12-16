@@ -78,6 +78,12 @@ const meta: Meta<StoryArgs> = {
   },
   tags: ['autodocs'],
   argTypes: {
+    activeIntent: {
+      control: 'select',
+      options: ['primary', 'secondary', 'danger', 'warning', 'success', 'info'],
+      description: 'The color of selected pills. Defaults to `primary`.',
+      table: { category: 'Appearance' },
+    },
     activeVariant: {
       control: 'select',
       options: ['solid', 'shaded', 'ghost', 'surface'],

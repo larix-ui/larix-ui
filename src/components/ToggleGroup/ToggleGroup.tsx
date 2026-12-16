@@ -43,6 +43,7 @@ interface ToggleGroupBaseProps extends Omit<HTMLAttributes<HTMLDivElement>,
   'onChange' |
   'value'
 > {
+  activeIntent?: ElementIntent;
   activeVariant?: ElementVariant;
   border?: boolean;
   corners?: boolean | ElementCorners;
@@ -78,6 +79,7 @@ export type ToggleGroupProps = ToggleGroupBaseProps & (
 );
 
 export const ToggleGroup = forwardRef<ElementRef<typeof BaseToggleGroup>, ToggleGroupProps>(({
+  activeIntent = 'primary',
   activeVariant = 'solid',
   border = false,
   className,
@@ -117,7 +119,7 @@ export const ToggleGroup = forwardRef<ElementRef<typeof BaseToggleGroup>, Toggle
         {index > 0 && (
           <div
             className={styles.toggleGroupSpacer}
-            style={getSpacerStyle(variant, activeVariant, intent)}
+            style={getSpacerStyle(variant, activeVariant, intent, activeIntent)}
           />
         )}
         <BaseToggle
@@ -134,7 +136,7 @@ export const ToggleGroup = forwardRef<ElementRef<typeof BaseToggleGroup>, Toggle
             rounded,
             square: !!option.icon && !option.text,
           }), styles.toggleGroupItem)}
-          style={getItemPressedStyle(activeVariant, intent)}
+          style={getItemPressedStyle(activeVariant, activeIntent)}
         >
           {option.icon && (
             <span className={sizes.icon}>{option.icon}</span>

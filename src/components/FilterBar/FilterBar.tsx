@@ -2,10 +2,11 @@ import { ReactElement } from 'react';
 import clsx from 'clsx';
 import { ArrowDownWideNarrow, ArrowUpNarrowWide } from 'lucide-react';
 
-import { ElementVariant } from '../../types';
+import { ElementIntent, ElementVariant } from '../../types';
 import { Button, ButtonProps } from '../Button';
 import { ScrollArea } from '../ScrollArea';
 import { Select } from '../Select';
+import { Toggle } from '../Toggle';
 import { ToggleGroup } from '../ToggleGroup';
 import {
   FilterDefinition,
@@ -24,6 +25,7 @@ export interface FilterBarProps extends Pick<ButtonProps,
   'size' |
   'variant'
 > {
+  activeIntent?: ElementIntent;
   activeVariant?: ElementVariant;
   className?: string;
   filters?: FilterDefinition[];
@@ -38,6 +40,7 @@ export interface FilterBarProps extends Pick<ButtonProps,
 const NO_SELECTION = '';
 
 export const FilterBar = ({
+  activeIntent = 'primary',
   activeVariant = 'shaded',
   border = true,
   className,
@@ -78,18 +81,21 @@ export const FilterBar = ({
                 }) : filter.multiple ? filter.options.map((option) => {
                   const selected = values.includes(option.value);
                   return (
-                    <Button
+                    <Toggle
                       key={option.value}
                       {...buttonProps}
-                      aria-pressed={selected}
-                      onClick={() => handleFilterChange(filter.id, getToggledValues(values, option.value))}
+                      activeIntent={activeIntent}
+                      activeVariant={activeVariant}
+                      onPressedChange={() => handleFilterChange(filter.id, getToggledValues(values, option.value))}
+                      pressed={selected}
                       text={option.label}
-                      variant={selected ? activeVariant : variant}
+                      variant={variant}
                     />
                   );
                 }) : (
                   <ToggleGroup
                     {...buttonProps}
+                    activeIntent={activeIntent}
                     activeVariant={activeVariant}
                     onChange={(next) => handleFilterChange(filter.id, next === undefined ? [] : [next])}
                     options={filter.options.map((option) => ({ value: option.value, text: option.label }))}

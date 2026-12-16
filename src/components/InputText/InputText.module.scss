@@ -4,8 +4,8 @@
 
 @layer components {
   .input-text {
-    --input-padding-start: var(--size-normal-padding);
-    --input-padding-end: var(--size-normal-padding);
+    --input-padding-start: calc((var(--size-normal) - 1em) / 2);
+    --input-padding-end: calc((var(--size-normal) - 1em) / 2);
 
     position: relative;
     width: 100%;
