@@ -1,0 +1,28 @@
+@use "../../../../../core/style/layers";
+@use "../../../../../core/style/flex";
+@use "../../../../../core/style/text";
+
+@layer components {
+  .pdf-viewer-controls {
+    @include flex.row($gap: 0.5rem, $xAlign: center, $yAlign: center);
+
+    user-select: none;
+    flex-shrink: 0;
+    padding: 0.5rem 1rem;
+
+    &-page-info,
+    &-zoom-info {
+      @include text.ui;
+
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    &-separator {
+      width: var(--border-width);
+      height: 1.25rem;
+      margin: 0 0.25rem;
+      background-color: var(--color-card-border);
+    }
+  }
+}

@@ -1,0 +1,42 @@
+@use "../../../core/style/layers";
+@use "../../../core/style/flex";
+@use "../../../core/style/markdown";
+
+@layer components {
+  .markdown-editor {
+    @include flex.column($gap: 0.5rem);
+
+    height: 100%;
+
+    &-body {
+      @include flex.column;
+
+      overflow: hidden;
+      flex: 1 auto;
+      min-height: 0;
+    }
+
+    /* The ring stays on the text while anything in the editor has focus, so it doesn't jump between
+     * the toolbar and the text. The heading menu renders outside the editor, so it counts too.
+     */
+    &:focus-within &-body,
+    &:has([data-popup-open]) &-body {
+      box-shadow: 0 0 0 var(--focus-width) var(--color-ghost-secondary-focus-outline);
+    }
+
+    &-scroll-area {
+      flex: 1 auto;
+      min-height: 0;
+    }
+
+    &-content {
+      > [contenteditable] {
+        @include markdown.content;
+
+        min-height: 7.5rem;
+        padding: calc(0.75rem - var(--border-width));
+        outline: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+@use "../../../core/style/layers";
+@use "../../../core/style/flex";
+@use "../../../core/style/shadows";
+
+@layer components {
+  .app-navigation {
+    /* The bar extends --bleed above the top of the viewport (see top, height
+     * and padding-top below), so the area outside the visible page is also
+     * covered by the bar's background.
+     *
+     * This means `glass` cannot be applied to this element directly:
+     * backdrop-filter on an element that extends off-screen flickers, because
+     * the off-screen part has nothing to sample. With glass, the root therefore
+     * has no background of its own, and .app-navigation-glass (rendered by
+     * <AppNavigation/>) is inset by --bleed so that it covers only the
+     * on-screen part of the bar and carries the glass background and blur.
+     */
+    --indicator-thickness: 0.25rem;
+    --vertical-padding: 0.75rem;
+
+    @include shadows.surface;
+
+    position: fixed;
+    top: calc(-1 * var(--bleed));
+    left: 0;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+    width: 100vw;
+    height: calc(var(--app-bar-height) + var(--bleed) + env(safe-area-inset-top));
+    padding-top: calc(var(--bleed) + env(safe-area-inset-top));
+
+    /* Keeps the backdrop-filter region on-screen; the bleed area above has nothing to sample. */
+    &-glass {
+      position: absolute;
+      inset: var(--bleed) 0 0;
+      box-sizing: border-box;
+    }
+
+    &-content {
+      position: relative;
+
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+
+      box-sizing: border-box;
+      margin: 0 auto;
+      padding-top: calc(var(--vertical-padding) - var(--border-width));
+      padding-right: calc(var(--page-padding) + env(safe-area-inset-right));
+      padding-bottom: var(--vertical-padding);
+      padding-left: calc(var(--page-padding) + env(safe-area-inset-left));
+
+      &[data-layout="mobile"] {
+        grid-template-areas: "navigation logo secondary";
+        grid-template-columns: 1fr auto 1fr;
+        grid-template-rows: 2.5rem;
+      }
+
+      &[data-layout="desktop"] {
+        grid-template-areas: "logo navigation secondary";
+        grid-template-columns: auto 1fr auto;
+        grid-template-rows: 2.5rem;
+      }
+    }
+
+    &-logo {
+      grid-area: logo;
+    }
+
+    &-navigation {
+      grid-area: navigation;
+    }
+
+    &-secondary-controls {
+      display: flex;
+      grid-area: secondary;
+      flex-direction: row;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+}

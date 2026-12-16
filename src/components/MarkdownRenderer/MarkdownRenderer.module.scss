@@ -1,8 +1,0 @@
-@use "../../style/layers";
-@use "../../style/markdown";
-
-@layer components {
-  .markdownRenderer {
-    @include markdown.content;
-  }
-}

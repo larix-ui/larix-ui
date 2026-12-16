@@ -1,0 +1,21 @@
+@use "../../../../../core/style/layers";
+@use "../../../../../core/style/shadows";
+@use "../../../../../core/style/flex";
+@use "../../../../../core/style/variables";
+
+@layer components {
+  .desktop-navigation {
+    display: flex;
+    flex-grow: 1;
+    justify-content: space-between;
+    min-width: max-content;
+
+    &-primary-routes {
+      @include flex.row($gap: 0.5rem);
+    }
+
+    &-secondary-routes {
+      @include flex.row($gap: 0.5rem, $xAlign: right);
+    }
+  }
+}

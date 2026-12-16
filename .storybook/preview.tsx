@@ -1,9 +1,10 @@
 import type { Preview } from '@storybook/react';
 
-import { SYSTEM_THEME_KEY, ThemeProvider } from '../src/components/ThemeProvider';
+import { SYSTEM_THEME_KEY, ThemeProvider } from '../src/core/components/ThemeProvider';
 
 import { DocsContainer } from './DocsContainer';
-import '../src/style/index.scss';
+import '../src/core/style/index.scss';
+import '../src/fonts';
 import './preview.css';
 
 const preview: Preview = {
@@ -49,6 +50,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: 'alphabetical',
+        order: ['Core', '*'],
       },
     },
   },
