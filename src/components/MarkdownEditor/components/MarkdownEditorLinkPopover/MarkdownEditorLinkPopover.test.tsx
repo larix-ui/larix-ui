@@ -95,6 +95,8 @@ describe('MarkdownEditorLinkPopover', () => {
       ['another protocol', 'javascript:alert(1)'],
       ['a protocol the editor does not allow', 'ftp://example.com'],
       ['text that is not an address', 'hello'],
+      ['a URL with whitespace', 'https://example.com/my page'],
+      ['a phone number', 'tel:911'],
     ])('disables apply for %s.', async (_, url) => {
       render(<MarkdownEditor aria-label="Notes" value="" />);
       await openPopover();
@@ -110,16 +112,6 @@ describe('MarkdownEditorLinkPopover', () => {
       type('URL', 'someone@example.com');
       await click('Apply');
       expect(onChange).toHaveBeenLastCalledWith('[Email](mailto:someone@example.com)');
-    });
-
-    it('inserts a tel link.', async () => {
-      const onChange = vi.fn();
-      render(<MarkdownEditor aria-label="Notes" onChange={onChange} value="" />);
-      await openPopover();
-      type('Display text', 'Call');
-      type('URL', 'tel:911');
-      await click('Apply');
-      expect(onChange).toHaveBeenLastCalledWith('[Call](tel:911)');
     });
   });
 

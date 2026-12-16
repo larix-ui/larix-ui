@@ -53,8 +53,14 @@ export const MarkdownEditorLinkPopover = ({
   }) ?? false;
 
   const typedUrl = url.trim();
+
+  /* `find` also matches a link inside the input, like `https://example.com/my`
+   * in `https://example.com/my page`. Only a link that is the whole input
+   * counts, so a partly valid URL disables Apply instead of silently linking to
+   * part of it.
+   */
   const [foundLink] = find(typedUrl, { defaultProtocol: 'https' });
-  const href = foundLink?.value === typedUrl ? foundLink.href : typedUrl;
+  const href = foundLink?.value === typedUrl ? foundLink.href : undefined;
   const valid = !!href && !!editor?.can().setLink({ href });
 
   const handleOpenChange = (nextOpen: boolean): void => {
@@ -84,7 +90,7 @@ export const MarkdownEditorLinkPopover = ({
 
   const handleSubmit = (e: SubmitEvent<HTMLFormElement>): void => {
     e.preventDefault();
-    if (!editor || !valid) {
+    if (!editor || !href || !valid) {
       return;
     }
     const { from, to, text: originalText } = rangeRef.current;
