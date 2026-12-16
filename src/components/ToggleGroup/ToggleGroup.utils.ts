@@ -119,20 +119,27 @@ const getVariantColors = (
  * @param elementVariant - The unpressed variant of the item(s) the divider sits next to.
  * @param activeVariant - The pressed variant of the item(s) the divider sits next to.
  * @param elementIntent - The group's intent.
+ * @param activeIntent - The pressed intent of the item(s) the divider sits next to.
  * @returns CSS custom properties consumed by `ToggleGroup.module.scss`'s `&-spacer` rule.
  */
 export const getSpacerStyle = (
   elementVariant: ElementVariant,
   activeVariant: ElementVariant,
   elementIntent: ElementIntent,
+  activeIntent: ElementIntent,
 ): CSSProperties => {
   const unpressed = getVariantColors(elementVariant, elementIntent);
-  const pressed = getVariantColors(activeVariant, elementIntent);
+  const pressed = getVariantColors(activeVariant, activeIntent);
   return {
     '--toggle-group-spacer-border-color': unpressed.border,
     '--toggle-group-spacer-background-color': unpressed.background,
     '--toggle-group-spacer-active-border-color': pressed.border,
     '--toggle-group-spacer-active-background-color': pressed.background,
+    '--toggle-group-spacer-open-background-color': elementVariant === 'surface' ? (
+      unpressed.background
+    ) : (
+      `var(--color-${elementVariant}-${elementIntent}-bg-active)`
+    ),
   } as CSSProperties;
 };
 

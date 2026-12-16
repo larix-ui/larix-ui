@@ -16,6 +16,12 @@ const meta: Meta<typeof ToggleGroup> = {
   tags: ['autodocs'],
   argTypes: {
     className: { table: { disable: true } },
+    activeIntent: {
+      control: 'select',
+      options: ['primary', 'secondary', 'danger', 'warning', 'success', 'info'],
+      description: 'The color of pressed items.',
+      table: { category: 'Appearance' },
+    },
     activeVariant: {
       control: 'select',
       options: ['solid', 'shaded', 'ghost', 'surface'],

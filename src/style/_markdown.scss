@@ -1,0 +1,36 @@
+/**
+ * Typography for markdown content, shared by `MarkdownRenderer` and `MarkdownEditor` so text looks
+ * the same while it is written and once it is shown.
+ */
+@mixin content {
+  font-size: var(--font-size-normal);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+
+  // The base styles give these a fixed size, so they would not follow the size set here
+  p,
+  li,
+  a {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5rem;
+  }
+
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}

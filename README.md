@@ -138,7 +138,6 @@ To change them, set them on `:root` in any stylesheet. The defaults are in the l
 :root {
   // Denser controls
   --size-small: 1.75rem;
-  --size-small-padding: 0.4375rem;
 
   // Rounder corners
   --border-radius-normal: 0.5rem;
@@ -152,8 +151,7 @@ To change them, set them on `:root` in any stylesheet. The defaults are in the l
 
 | Variables | Default | Used for |
 | --- | --- | --- |
-| `--size-small`, `--size-normal`, `--size-large` | `2rem`, `2.5rem`, `3rem` | Height of controls at each `size`. A checkbox is half of its size. |
-| `--size-small-padding`, `--size-normal-padding`, `--size-large-padding` | `0.5rem`, `0.75rem`, `1rem` | Padding of controls at each `size`. |
+| `--size-small`, `--size-normal`, `--size-large` | `2rem`, `2.5rem`, `3rem` | Height of controls at each `size`. Padding follows from the height and the font size. A checkbox is half of its size. |
 | `--switch-size-small`, `--switch-size-normal`, `--switch-size-large` | `0.75rem`, `1rem`, `1.5rem` | Height of a `Switch` at each `size`. |
 | `--border-radius-tight`, `--border-radius-normal`, `--border-radius-wide` | `0.25rem`, `0.375rem`, `0.5rem` | Corners, chosen with `corners`. |
 | `--font-size-small`, `--font-size-normal`, `--font-size-large` | `0.875rem`, `1rem`, `1.125rem` | Text. Variants use the normal size. |

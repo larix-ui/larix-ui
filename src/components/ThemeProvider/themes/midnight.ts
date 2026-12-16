@@ -25,7 +25,7 @@ export const midnight: Theme = {
     header: brandSecondary(80),
     ui: brandSecondary(55),
     muted: brandSecondary(30),
-    link: 'hsl(220, 65%, 60%)',
+    link: brandPrimary(),
   },
   colors: {
     accent: {

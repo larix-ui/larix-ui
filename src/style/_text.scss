@@ -22,7 +22,7 @@
   }
 
   @if $link == true {
-    color: var(--text-color-blue);
+    color: var(--color-text-link);
   }
 }
 
@@ -41,7 +41,7 @@
   }
 
   @if $link == true {
-    color: var(--text-color-blue);
+    color: var(--color-text-link);
   }
 }
 
@@ -61,7 +61,7 @@
   }
 
   @if $link == true {
-    color: var(--text-color-blue);
+    color: var(--color-text-link);
   }
 }
 
