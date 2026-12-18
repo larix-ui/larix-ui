@@ -119,6 +119,12 @@ import { PdfViewer } from '@ianpaschal/larix-ui/pdf';
 Add `import '@ianpaschal/larix-ui/fonts';` next to your `index.css` import to keep it.
 See [Fonts](#fonts).
 
+### Map No Longer Sets the Worker URL
+
+`Map` no longer calls MapLibre's `setWorkerUrl`.
+Call it once at your app's entry point, or the map renders no tiles and shows no error.
+See [Setting the Worker URL](src/map/README.md#setting-the-worker-url) for how to do this with your bundler.
+
 ### Style Class Helpers
 
 - `getStyleClassNames` - Removed. Use `lx`, which takes the same config and returns a class string, followed by any extra classes as with `clsx`.
