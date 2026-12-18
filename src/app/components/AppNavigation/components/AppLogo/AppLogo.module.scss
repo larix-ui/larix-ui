@@ -1,0 +1,56 @@
+@use "../../../../../core/style/layers";
+
+@layer components {
+  .app-logo {
+    --hover-color: color-mix(in hsl, currentcolor, white 5%);
+
+    cursor: pointer;
+    user-select: none;
+
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+
+    width: max-content;
+    margin: 0 -0.5rem;
+    padding: 0.5rem;
+    border: none;
+
+    background-color: transparent;
+
+    &,
+    svg {
+      color: var(--color-text-header);
+      fill: var(--color-text-header);
+      transition: all 150ms ease;
+    }
+
+    svg {
+      width: var(--logo-size, 2.5rem);
+      height: var(--logo-size, 2.5rem);
+    }
+
+    img {
+      width: var(--logo-size, 2.5rem);
+      height: auto;
+    }
+
+    &-name {
+      font-family: var(--font-family);
+      font-size: 1.0625rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:not(:disabled):hover,
+    &:not(:disabled):hover svg {
+      color: var(--hover-color);
+      fill: var(--hover-color);
+    }
+  }
+}

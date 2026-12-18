@@ -1,0 +1,72 @@
+@use "../../../../../core/style/layers";
+
+@layer components {
+  .chart-plot-axis {
+    --label-offset: 0.5rem;
+
+    /* Every label sits in the same grid cell, so that the axis is as wide or as tall as its largest
+     * label, and each label is moved along the axis from there, to the same place as its value in
+     * the plot.
+     */
+    display: grid;
+    white-space: nowrap;
+
+    &-label {
+      position: relative;
+      grid-area: 1 / 1;
+    }
+
+    &-x {
+      padding-top: var(--label-offset);
+
+      .chart-plot-axis-label {
+        left: calc(var(--padding-start) + var(--fraction) * (100% - var(--padding-start) - var(--padding-end)));
+        transform: translateX(-50%);
+        justify-self: start;
+
+        &[data-edge="start"] {
+          transform: none;
+        }
+
+        &[data-edge="end"] {
+          transform: translateX(-100%);
+        }
+      }
+
+      // The labels face the plot, so an axis above it has its gap below them:
+      &[data-side="top"] {
+        padding-top: 0;
+        padding-bottom: var(--label-offset);
+      }
+    }
+
+    &-y {
+      padding-right: var(--label-offset);
+
+      .chart-plot-axis-label {
+        top: calc(var(--padding-start) + var(--fraction) * (100% - var(--padding-start) - var(--padding-end)));
+        transform: translateY(-50%);
+        align-self: start;
+        justify-self: end;
+
+        &[data-edge="start"] {
+          transform: none;
+        }
+
+        &[data-edge="end"] {
+          transform: translateY(-100%);
+        }
+      }
+
+      // The labels face the plot, so an axis right of it aligns them to the left:
+      &[data-side="right"] {
+        padding-right: 0;
+        padding-left: var(--label-offset);
+
+        .chart-plot-axis-label {
+          justify-self: start;
+        }
+      }
+    }
+  }
+}

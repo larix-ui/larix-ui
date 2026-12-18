@@ -16,31 +16,119 @@ This library requires the following peer dependencies:
 
 - `react` >= 18.0.0
 - `react-dom` >= 18.0.0
-- `react-router-dom` ^7.9.4
 
 ## Usage
 
 ### Importing Components
 
 ```typescript
-import { AppLogo, AppNavigation, Badge } from '@ianpaschal/larix-ui';
+import { Badge, Button } from '@ianpaschal/larix-ui';
 import '@ianpaschal/larix-ui/index.css';
+import '@ianpaschal/larix-ui/fonts';
 ```
+
+Import `index.css` and `fonts` once, at your app's entry point.
+See [Fonts](#fonts) for when to leave out the `fonts` import.
+
+### Importing Add-On Modules
+
+Some components are not part of the main entry point.
+Components with heavy dependencies and app shells each have their own subpath:
+
+| Subpath | Components |
+| --- | --- |
+| `@ianpaschal/larix-ui/app` | `AppNavigation` |
+| `@ianpaschal/larix-ui/charts` | `ChartBar`, `ChartLegend`, `ChartLine`, `ChartPie` and `ChartRatio` |
+| `@ianpaschal/larix-ui/map` | `Map` |
+| `@ianpaschal/larix-ui/markdown` | `MarkdownEditor` and `MarkdownRenderer` |
+| `@ianpaschal/larix-ui/pdf` | `PdfViewer` and `PdfThumbnail` |
+
+```typescript
+import { PdfViewer } from '@ianpaschal/larix-ui/pdf';
+```
+
+Their styles are included in `index.css`.
+Stylesheets from their dependencies, such as MapLibre's and `react-pdf`'s, are imported by the components themselves.
+Your bundler loads them only when you use the component.
+
+#### App Shells
+
+An app shell is the frame around an app's pages, such as its navigation.
+Each shell is a complete frame, and all of them are built on the same `location` / `onNavigate` model.
+They need no router: they show the current `location` and call `onNavigate` when the user picks a route.
 
 ### Importing Styles
 
-The library provides several style exports:
+`@ianpaschal/larix-ui/index.css` is the only stylesheet.
+It contains the design tokens, the reset and the styles of every component, including the add-on modules.
+
+### Fonts
+
+Larix UI is designed around [Figtree](https://fonts.google.com/specimen/Figtree).
+The font is not part of `index.css`, so apps that use their own font never download it.
+
+To use Figtree, import `fonts` once at your app's entry point:
 
 ```typescript
-// Main stylesheet (includes all component styles)
-import '@ianpaschal/larix-ui/index.css';
-
-// CSS variables only
-import '@ianpaschal/larix-ui/styles/variables.css';
-
-// CSS reset only
-import '@ianpaschal/larix-ui/styles/reset.css';
+import '@ianpaschal/larix-ui/fonts';
 ```
+
+It loads weights 300 to 800 from `@fontsource/figtree`, which is installed with Larix UI.
+Your bundler serves the font files as separate assets.
+
+To use your own font, leave out that import and set `--font-family`:
+
+```css
+:root {
+  --font-family: "Inter", system-ui, sans-serif;
+}
+```
+
+Spacing and type sizes are tuned for Figtree, so text in other fonts may look slightly larger or smaller.
+
+## Upgrading From 0.2
+
+This release changes several imports.
+
+### Components Moved to Subpaths
+
+These components are no longer exported from `@ianpaschal/larix-ui`.
+Import them from their subpath instead:
+
+| Components | New Import |
+| --- | --- |
+| `AppNavigation` | `@ianpaschal/larix-ui/app` |
+| `ChartBar`, `ChartLegend`, `ChartLine`, `ChartPie` and `ChartRatio` | `@ianpaschal/larix-ui/charts` |
+| `Map` | `@ianpaschal/larix-ui/map` |
+| `MarkdownEditor` and `MarkdownRenderer` | `@ianpaschal/larix-ui/markdown` |
+| `PdfViewer` and `PdfThumbnail` | `@ianpaschal/larix-ui/pdf` |
+
+```typescript
+// Before
+import { Button, ChartBar, PdfViewer } from '@ianpaschal/larix-ui';
+
+// After
+import { Button } from '@ianpaschal/larix-ui';
+import { ChartBar } from '@ianpaschal/larix-ui/charts';
+import { PdfViewer } from '@ianpaschal/larix-ui/pdf';
+```
+
+### Figtree Is No Longer Bundled
+
+`index.css` no longer includes the Figtree font.
+Add `import '@ianpaschal/larix-ui/fonts';` next to your `index.css` import to keep it.
+See [Fonts](#fonts).
+
+### Map No Longer Sets the Worker URL
+
+`Map` no longer calls MapLibre's `setWorkerUrl`.
+Call it once at your app's entry point, or the map renders no tiles and shows no error.
+See [Setting the Worker URL](src/map/README.md#setting-the-worker-url) for how to do this with your bundler.
+
+### Style Class Helpers
+
+- `getStyleClassNames` - Removed. Use `lx`, which takes the same config and returns a class string, followed by any extra classes as with `clsx`.
+- `sx` - Renamed to `lx`. `sx` still works but is deprecated and will be removed in a later release.
 
 ## Components
 

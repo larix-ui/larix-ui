@@ -16,5 +16,8 @@ const config: StorybookConfig = {
       propFilter: (prop) => (prop.parent ? !/node_modules/.test(prop.parent.fileName) : true),
     },
   },
+  core: {
+    disableWhatsNewNotifications: true,
+  },
 };
 export default config;

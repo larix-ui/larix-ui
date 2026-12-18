@@ -1,0 +1,315 @@
+@use "./layers";
+
+// Defaults sit in the lowest layer, so an app's own values win wherever they load.
+@layer base {
+  :root {
+    --font-family: figtree, system-ui, sans-serif;
+    --color-brand: hsl(5deg 90% 60%);
+    --color-gray-100: hsl(220deg 22.5% 95%);
+    --color-gray-200: hsl(220deg 22.5% 85%);
+    --color-gray-300: hsl(220deg 22.5% 75%);
+    --color-gray-400: hsl(220deg 22.5% 65%);
+    --color-gray-500: hsl(220deg 22.5% 55%);
+    --color-gray-600: hsl(220deg 22.5% 45%);
+    --color-gray-700: hsl(220deg 22.5% 35%);
+    --color-gray-800: hsl(220deg 22.5% 25%);
+    --color-gray-900: hsl(220deg 22.5% 15%);
+
+    // -----------------------------------------------------------------------------------------------
+    // Theme default variables (can be overwritten by <ThemeProvider/>).
+    // Re-generate with: `npm run gen:theme-defaults`
+    // DO NOT EDIT BY HAND!
+    // -----------------------------------------------------------------------------------------------
+
+    // @generated-start
+
+    --color-card-bg: #FFFFFF;
+    --color-card-border: #E8E8E8;
+    --color-glass-bg: #F9F9F9;
+    --color-page-bg: #F9F9F9;
+    --color-text-body: #646464;
+    --color-text-header: #202020;
+    --color-text-link: #0D74CE;
+    --color-text-muted: #CECECE;
+    --color-text-ui: #646464;
+    --overlay-strength: 0.45;
+    --shadow-strength: 0.05;
+    --glass-opacity: 0.6;
+    --glass-blur: 14px;
+    --scroll-indicator-shadow: rgb(0 0 0 / 4%);
+    --modal-backdrop-bg: rgb(0 0 0 / 45%);
+    --modal-backdrop-nested-bg: rgb(0 0 0 / 22.5%);
+    --color-accent-bg: #202020;
+    --color-accent-text: #FFFFFF;
+    --color-neutral-bg: #202020;
+    --color-neutral-text: #FFFFFF;
+    --color-red-bg: #E54D2E;
+    --color-red-text: #FFFFFF;
+    --color-yellow-bg: #FFC53D;
+    --color-yellow-text: #FFFFFF;
+    --color-green-bg: #46A758;
+    --color-green-text: #FFFFFF;
+    --color-blue-bg: #0090FF;
+    --color-blue-text: #FFFFFF;
+    --color-orange-bg: #F76B15;
+    --color-orange-text: #FFFFFF;
+    --color-teal-bg: #12A594;
+    --color-teal-text: #FFFFFF;
+    --color-purple-bg: #8E4EC6;
+    --color-purple-text: #FFFFFF;
+    --color-magenta-bg: #E93D82;
+    --color-magenta-text: #FFFFFF;
+    --color-solid-primary-bg: #202020;
+    --color-solid-primary-bg-hover: #656565;
+    --color-solid-primary-bg-active: #9D9D9D;
+    --color-solid-primary-text: #FFFFFF;
+    --color-solid-primary-text-hover: #FFFFFF;
+    --color-solid-primary-text-active: #FFFFFF;
+    --color-solid-primary-border: #202020;
+    --color-solid-primary-border-hover: #656565;
+    --color-solid-primary-border-active: #9D9D9D;
+    --color-solid-primary-focus-outline: #0090FFA6;
+    --color-shaded-primary-bg: #20202026;
+    --color-shaded-primary-bg-hover: #2020204C;
+    --color-shaded-primary-bg-active: #20202072;
+    --color-shaded-primary-text: #202020;
+    --color-shaded-primary-text-hover: #202020;
+    --color-shaded-primary-text-active: #202020;
+    --color-shaded-primary-border: #20202072;
+    --color-shaded-primary-border-hover: #20202099;
+    --color-shaded-primary-border-active: #202020BF;
+    --color-shaded-primary-focus-outline: #0090FF8C;
+    --color-ghost-primary-bg: transparent;
+    --color-ghost-primary-bg-hover: #2020200C;
+    --color-ghost-primary-bg-active: #20202019;
+    --color-ghost-primary-text: #202020;
+    --color-ghost-primary-text-hover: #202020;
+    --color-ghost-primary-text-active: #202020;
+    --color-ghost-primary-border: #20202019;
+    --color-ghost-primary-border-hover: #20202026;
+    --color-ghost-primary-border-active: #20202033;
+    --color-ghost-primary-focus-outline: #0090FF73;
+    --color-solid-secondary-bg: #202020;
+    --color-solid-secondary-bg-hover: #656565;
+    --color-solid-secondary-bg-active: #9D9D9D;
+    --color-solid-secondary-text: #FFFFFF;
+    --color-solid-secondary-text-hover: #FFFFFF;
+    --color-solid-secondary-text-active: #FFFFFF;
+    --color-solid-secondary-border: #202020;
+    --color-solid-secondary-border-hover: #656565;
+    --color-solid-secondary-border-active: #9D9D9D;
+    --color-solid-secondary-focus-outline: #0090FFA6;
+    --color-shaded-secondary-bg: #20202026;
+    --color-shaded-secondary-bg-hover: #2020204C;
+    --color-shaded-secondary-bg-active: #20202072;
+    --color-shaded-secondary-text: #202020;
+    --color-shaded-secondary-text-hover: #202020;
+    --color-shaded-secondary-text-active: #202020;
+    --color-shaded-secondary-border: #20202072;
+    --color-shaded-secondary-border-hover: #20202099;
+    --color-shaded-secondary-border-active: #202020BF;
+    --color-shaded-secondary-focus-outline: #0090FF8C;
+    --color-ghost-secondary-bg: transparent;
+    --color-ghost-secondary-bg-hover: #2020200C;
+    --color-ghost-secondary-bg-active: #20202019;
+    --color-ghost-secondary-text: #202020;
+    --color-ghost-secondary-text-hover: #202020;
+    --color-ghost-secondary-text-active: #202020;
+    --color-ghost-secondary-border: #20202019;
+    --color-ghost-secondary-border-hover: #20202026;
+    --color-ghost-secondary-border-active: #20202033;
+    --color-ghost-secondary-focus-outline: #0090FF73;
+    --color-solid-danger-bg: #E54D2E;
+    --color-solid-danger-bg-hover: #B61900;
+    --color-solid-danger-bg-active: #920000;
+    --color-solid-danger-text: #FFFFFF;
+    --color-solid-danger-text-hover: #FFFFFF;
+    --color-solid-danger-text-active: #FFFFFF;
+    --color-solid-danger-border: #E54D2E;
+    --color-solid-danger-border-hover: #B61900;
+    --color-solid-danger-border-active: #920000;
+    --color-solid-danger-focus-outline: #0090FFA6;
+    --color-shaded-danger-bg: #E54D2E39;
+    --color-shaded-danger-bg-hover: #E54D2E60;
+    --color-shaded-danger-bg-active: #E54D2E86;
+    --color-shaded-danger-text: #E54D2E;
+    --color-shaded-danger-text-hover: #E54D2E;
+    --color-shaded-danger-text-active: #E54D2E;
+    --color-shaded-danger-border: #E54D2E86;
+    --color-shaded-danger-border-hover: #E54D2EAC;
+    --color-shaded-danger-border-active: #E54D2ED2;
+    --color-shaded-danger-focus-outline: #0090FF8C;
+    --color-ghost-danger-bg: transparent;
+    --color-ghost-danger-bg-hover: #E54D2E20;
+    --color-ghost-danger-bg-active: #E54D2E2D;
+    --color-ghost-danger-text: #E54D2E;
+    --color-ghost-danger-text-hover: #E54D2E;
+    --color-ghost-danger-text-active: #E54D2E;
+    --color-ghost-danger-border: #E54D2E2D;
+    --color-ghost-danger-border-hover: #E54D2E39;
+    --color-ghost-danger-border-active: #E54D2E46;
+    --color-ghost-danger-focus-outline: #0090FF73;
+    --color-solid-warning-bg: #FFC53D;
+    --color-solid-warning-bg-hover: #EEB423;
+    --color-solid-warning-bg-active: #E2A900;
+    --color-solid-warning-text: #FFFFFF;
+    --color-solid-warning-text-hover: #FFFFFF;
+    --color-solid-warning-text-active: #FFFFFF;
+    --color-solid-warning-border: #FFC53D;
+    --color-solid-warning-border-hover: #EEB423;
+    --color-solid-warning-border-active: #E2A900;
+    --color-solid-warning-focus-outline: #0090FFA6;
+    --color-shaded-warning-bg: #FFC53D45;
+    --color-shaded-warning-bg-hover: #FFC53D6B;
+    --color-shaded-warning-bg-active: #FFC53D92;
+    --color-shaded-warning-text: #FFC53D;
+    --color-shaded-warning-text-hover: #FFC53D;
+    --color-shaded-warning-text-active: #FFC53D;
+    --color-shaded-warning-border: #FFC53D92;
+    --color-shaded-warning-border-hover: #FFC53DB8;
+    --color-shaded-warning-border-active: #FFC53DDE;
+    --color-shaded-warning-focus-outline: #0090FF8C;
+    --color-ghost-warning-bg: transparent;
+    --color-ghost-warning-bg-hover: #FFC53D2C;
+    --color-ghost-warning-bg-active: #FFC53D38;
+    --color-ghost-warning-text: #FFC53D;
+    --color-ghost-warning-text-hover: #FFC53D;
+    --color-ghost-warning-text-active: #FFC53D;
+    --color-ghost-warning-border: #FFC53D38;
+    --color-ghost-warning-border-hover: #FFC53D45;
+    --color-ghost-warning-border-active: #FFC53D52;
+    --color-ghost-warning-focus-outline: #0090FF73;
+    --color-solid-success-bg: #46A758;
+    --color-solid-success-bg-hover: #168134;
+    --color-solid-success-bg-active: #006718;
+    --color-solid-success-text: #FFFFFF;
+    --color-solid-success-text-hover: #FFFFFF;
+    --color-solid-success-text-active: #FFFFFF;
+    --color-solid-success-border: #46A758;
+    --color-solid-success-border-hover: #168134;
+    --color-solid-success-border-active: #006718;
+    --color-solid-success-focus-outline: #0090FFA6;
+    --color-shaded-success-bg: #46A7583B;
+    --color-shaded-success-bg-hover: #46A75861;
+    --color-shaded-success-bg-active: #46A75887;
+    --color-shaded-success-text: #46A758;
+    --color-shaded-success-text-hover: #46A758;
+    --color-shaded-success-text-active: #46A758;
+    --color-shaded-success-border: #46A75887;
+    --color-shaded-success-border-hover: #46A758AD;
+    --color-shaded-success-border-active: #46A758D4;
+    --color-shaded-success-focus-outline: #0090FF8C;
+    --color-ghost-success-bg: transparent;
+    --color-ghost-success-bg-hover: #46A75821;
+    --color-ghost-success-bg-active: #46A7582E;
+    --color-ghost-success-text: #46A758;
+    --color-ghost-success-text-hover: #46A758;
+    --color-ghost-success-text-active: #46A758;
+    --color-ghost-success-border: #46A7582E;
+    --color-ghost-success-border-hover: #46A7583B;
+    --color-ghost-success-border-active: #46A75847;
+    --color-ghost-success-focus-outline: #0090FF73;
+    --color-solid-info-bg: #0090FF;
+    --color-solid-info-bg-hover: #0069D4;
+    --color-solid-info-bg-active: #0050AB;
+    --color-solid-info-text: #FFFFFF;
+    --color-solid-info-text-hover: #FFFFFF;
+    --color-solid-info-text-active: #FFFFFF;
+    --color-solid-info-border: #0090FF;
+    --color-solid-info-border-hover: #0069D4;
+    --color-solid-info-border-active: #0050AB;
+    --color-solid-info-focus-outline: #0090FFA6;
+    --color-shaded-info-bg: #0090FF3B;
+    --color-shaded-info-bg-hover: #0090FF61;
+    --color-shaded-info-bg-active: #0090FF87;
+    --color-shaded-info-text: #0090FF;
+    --color-shaded-info-text-hover: #0090FF;
+    --color-shaded-info-text-active: #0090FF;
+    --color-shaded-info-border: #0090FF87;
+    --color-shaded-info-border-hover: #0090FFAD;
+    --color-shaded-info-border-active: #0090FFD4;
+    --color-shaded-info-focus-outline: #0090FF8C;
+    --color-ghost-info-bg: transparent;
+    --color-ghost-info-bg-hover: #0090FF21;
+    --color-ghost-info-bg-active: #0090FF2E;
+    --color-ghost-info-text: #0090FF;
+    --color-ghost-info-text-hover: #0090FF;
+    --color-ghost-info-text-active: #0090FF;
+    --color-ghost-info-border: #0090FF2E;
+    --color-ghost-info-border-hover: #0090FF3B;
+    --color-ghost-info-border-active: #0090FF47;
+    --color-ghost-info-focus-outline: #0090FF73;
+
+    // @generated-end
+
+    // -----------------------------------------------------------------------------------------------
+    // COMPUTED THEME VALUES & NON-CONFIGURABLE VALUES
+    // -----------------------------------------------------------------------------------------------
+
+    // Borders & Focus
+    --border-width: 1px;
+    --focus-width: 3px;
+
+    // App Bar Sizes
+    --app-bar-height: 4rem;
+    --app-bar-logo-size: 2.5rem;
+
+    // Footer Bar Sizes
+    --footer-bar-height: 0;
+
+    // Spacing
+    --modal-padding: calc(1rem - var(--border-width));
+    --page-padding: 0.5rem;
+
+    /* iOS 26 Safari ignores fixed bars 105% of the viewport height or taller when
+     * tinting the status bar area, and draws its own blur over them instead. Keep
+     * the total height below that.
+     */
+    --bleed: 50dvh;
+
+    // Component Sizes
+    --size-small: 2rem;
+    --size-normal: 2.5rem;
+    --size-large: 3rem;
+
+    // Scroll Indicator Sizes
+    --scroll-indicator-shadow-size: 16px;
+    --scroll-indicator-fade-size: 3rem;
+
+    // Switch Sizes
+    --switch-size-small: 0.75rem;
+    --switch-size-normal: 1rem;
+    --switch-size-large: 1.5rem;
+
+    // Corners
+    --border-radius-normal: 0.375rem;
+    --border-radius-tight: 0.25rem;
+    --border-radius-wide: 0.5rem;
+    --border-radius-round: 100%;
+
+    // Typography
+    --font-size-large: 1.125rem;
+    --font-size-normal: 1rem;
+    --font-size-small: 0.875rem;
+    --line-height-large: 1.75rem;
+    --line-height-normal: 1.5rem;
+    --line-height-small: 1.25rem;
+  }
+
+  /* TODO: Remove this media query and make its values the defaults. Consumers
+   * will set their own type sizes instead. This is a breaking change, so save it
+   * for the next major release.
+   */
+  @media (width >= 480px) {
+    :root {
+      --font-size-large: 1rem;
+      --font-size-normal: 0.875rem;
+      --font-size-small: 0.75rem;
+      --line-height-large: 1.5rem;
+      --line-height-normal: 1.25rem;
+      --line-height-small: 1rem;
+      --modal-padding: calc(1.5rem - var(--border-width));
+      --page-padding: 1rem;
+    }
+  }
+}

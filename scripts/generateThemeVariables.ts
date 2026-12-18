@@ -2,14 +2,14 @@ import { readFileSync, writeFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
-import { buildThemeVars } from '../src/components/ThemeProvider/ThemeProvider.utils';
-import { light } from '../src/components/ThemeProvider/themes/light';
+import { buildThemeVars } from '../src/core/components/ThemeProvider/ThemeProvider.utils';
+import { light } from '../src/core/components/ThemeProvider/themes/light';
 
 const generated = Object.entries(buildThemeVars(light)).map(([key, value]) => (
   `    ${key}: ${value};`
 )).join('\n');
 
-const filePath = join(dirname(fileURLToPath(import.meta.url)), '../src/style/variables.scss');
+const filePath = join(dirname(fileURLToPath(import.meta.url)), '../src/core/style/variables.scss');
 const content = readFileSync(filePath, 'utf-8');
 
 const START_MARKER = '    // @generated-start';
