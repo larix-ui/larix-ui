@@ -1,4 +1,6 @@
 import type { Preview } from '@storybook/react';
+import { setWorkerUrl } from 'maplibre-gl';
+import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
 import { SYSTEM_THEME_KEY, ThemeProvider } from '../src/core/components/ThemeProvider';
 
@@ -6,6 +8,8 @@ import { DocsContainer } from './DocsContainer';
 import '../src/core/style/index.scss';
 import '../src/fonts';
 import './preview.css';
+
+setWorkerUrl(maplibreWorkerUrl);
 
 const preview: Preview = {
   globalTypes: {
