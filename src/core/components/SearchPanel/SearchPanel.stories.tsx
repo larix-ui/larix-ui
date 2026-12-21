@@ -115,7 +115,7 @@ const renderPhotoCard = (args: SearchPanelRenderItemArgs<StoryPhoto>): ReactElem
       gap: '0.25rem',
       padding: '0.5rem',
       cursor: 'pointer',
-      '--variant-bg': args.highlighted ? 'var(--color-ghost-secondary-bg-hover)' : undefined,
+      '--variant-bg': args.highlighted ? 'var(--lx-color-ghost-secondary-bg-hover)' : undefined,
     } as CSSProperties}
   >
     <img

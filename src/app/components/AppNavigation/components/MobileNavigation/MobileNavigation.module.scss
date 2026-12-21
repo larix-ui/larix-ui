@@ -10,7 +10,7 @@
       bottom: 0;
       left: 0;
 
-      background-color: var(--modal-backdrop-bg);
+      background-color: var(--lx-modal-backdrop-bg);
 
       transition: opacity 0.3s ease;
 
@@ -32,7 +32,7 @@
       display: grid;
       grid-template-areas: "header" "routes";
       grid-template-columns: 1fr;
-      grid-template-rows: calc(var(--app-bar-height) + env(safe-area-inset-top)) 1fr;
+      grid-template-rows: calc(var(--lx-app-bar-height) + env(safe-area-inset-top)) 1fr;
 
       width: 20rem;
       max-width: calc(100vw - 2rem);

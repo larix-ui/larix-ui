@@ -7,13 +7,13 @@ $sides: "top", "right", "bottom", "left";
   .border {
     border-color: var(--variant-border);
     border-style: solid;
-    border-width: var(--border-width);
+    border-width: var(--lx-border-width);
 
     @each $side in $sides {
       &-#{$side} {
         border-#{$side}-color: var(--variant-border);
         border-#{$side}-style: solid;
-        border-#{$side}-width: var(--border-width);
+        border-#{$side}-width: var(--lx-border-width);
       }
     }
   }

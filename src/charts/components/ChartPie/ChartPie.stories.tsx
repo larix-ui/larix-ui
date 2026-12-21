@@ -55,8 +55,8 @@ const meta: Meta<typeof ChartPie> = {
         height: 360,
         boxSizing: 'border-box',
         padding: 16,
-        border: '1px solid var(--color-card-border)',
-        borderRadius: 'var(--border-radius-wide) var(--border-radius-wide) 0 var(--border-radius-wide)',
+        border: '1px solid var(--lx-color-card-border)',
+        borderRadius: 'var(--lx-border-radius-wide) var(--lx-border-radius-wide) 0 var(--lx-border-radius-wide)',
       }}
     >
       <ChartPie {...args} />
@@ -102,7 +102,7 @@ export const WithRemainder: Story = {
     data: OUTCOMES,
     innerRadius: 0.6,
     fill: 0.7,
-    remainderColor: 'var(--color-card-border)',
+    remainderColor: 'var(--lx-color-card-border)',
   },
 };
 
@@ -112,7 +112,7 @@ export const Gauge: Story = {
     fill: 0.7,
     innerRadius: 0.6,
     origin: 'left',
-    remainderColor: 'var(--color-card-border)',
+    remainderColor: 'var(--lx-color-card-border)',
     sweep: 0.5,
   },
 };

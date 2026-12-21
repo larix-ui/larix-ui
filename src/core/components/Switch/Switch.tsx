@@ -44,8 +44,8 @@ export const Switch = forwardRef<ElementRef<typeof BaseSwitch.Root>, SwitchProps
     }), styles.switchControl, className)}
     style={{
       ...style,
-      '--switch-checked-track': `var(--color-solid-${!disabled ? intent : 'secondary'}-bg)`,
-      '--switch-checked-thumb': `var(--color-solid-${!disabled ? intent : 'secondary'}-text)`,
+      '--switch-checked-track': `var(--lx-color-solid-${!disabled ? intent : 'secondary'}-bg)`,
+      '--switch-checked-thumb': `var(--lx-color-solid-${!disabled ? intent : 'secondary'}-text)`,
     } as CSSProperties}
     checked={value}
     defaultChecked={defaultValue}

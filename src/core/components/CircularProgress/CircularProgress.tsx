@@ -58,7 +58,7 @@ export const CircularProgress = ({
             cx="50"
             cy="50"
             r="50"
-            style={{ fill: 'var(--color-shaded-secondary-bg)' }}
+            style={{ fill: 'var(--lx-color-shaded-secondary-bg)' }}
           />
           <circle
             cx="50"

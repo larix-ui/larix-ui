@@ -19,10 +19,10 @@
     }
 
     &-separator {
-      width: var(--border-width);
+      width: var(--lx-border-width);
       height: 1.25rem;
       margin: 0 0.25rem;
-      background-color: var(--color-card-border);
+      background-color: var(--lx-color-card-border);
     }
   }
 }

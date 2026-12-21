@@ -10,7 +10,7 @@
     display: inline-flex;
     gap: 0.5rem;
     align-items: center;
-    color: var(--color-text-ui);
+    color: var(--lx-color-text-ui);
 
     &[aria-disabled="true"] {
       cursor: not-allowed;
@@ -20,7 +20,7 @@
     &-control {
       @include sizes.min-hit-area(var(--checkbox-size));
 
-      --checkbox-size: calc(var(--size-normal) * 0.5);
+      --checkbox-size: calc(var(--lx-size-normal) * 0.5);
 
       position: relative;
 
@@ -38,11 +38,11 @@
       outline: 0;
 
       &[data-size="small"] {
-        --checkbox-size: calc(var(--size-small) * 0.5);
+        --checkbox-size: calc(var(--lx-size-small) * 0.5);
       }
 
       &[data-size="large"] {
-        --checkbox-size: calc(var(--size-large) * 0.5);
+        --checkbox-size: calc(var(--lx-size-large) * 0.5);
       }
     }
 

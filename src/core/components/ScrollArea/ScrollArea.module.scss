@@ -30,7 +30,7 @@
         --scroll-area-overflow-x-end: inherit;
         --scroll-area-overflow-y-start: inherit;
         --scroll-area-overflow-y-end: inherit;
-        --shadow-size: var(--scroll-indicator-shadow-size);
+        --shadow-size: var(--lx-scroll-indicator-shadow-size);
 
         pointer-events: none;
         content: "";
@@ -50,8 +50,8 @@
 
       &::before {
         background-image:
-          linear-gradient(to bottom, var(--scroll-indicator-shadow), transparent),
-          linear-gradient(to right, var(--scroll-indicator-shadow), transparent);
+          linear-gradient(to bottom, var(--lx-scroll-indicator-shadow), transparent),
+          linear-gradient(to right, var(--lx-scroll-indicator-shadow), transparent);
         background-position: top, left;
         background-size:
           100% min(var(--shadow-size), var(--scroll-area-overflow-y-start, var(--shadow-size))),
@@ -60,8 +60,8 @@
 
       &::after {
         background-image:
-          linear-gradient(to top, var(--scroll-indicator-shadow), transparent),
-          linear-gradient(to left, var(--scroll-indicator-shadow), transparent);
+          linear-gradient(to top, var(--lx-scroll-indicator-shadow), transparent),
+          linear-gradient(to left, var(--lx-scroll-indicator-shadow), transparent);
         background-position: bottom, right;
         background-size:
           100% min(var(--shadow-size), var(--scroll-area-overflow-y-end, var(--shadow-size))),
@@ -85,10 +85,10 @@
         --fade-offset-right: var(--scroll-area-offset-right, 0px);
         --fade-offset-bottom: var(--scroll-area-offset-bottom, 0px);
         --fade-offset-left: var(--scroll-area-offset-left, 0px);
-        --fade-length-top: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-y-start, 0px));
-        --fade-length-right: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-x-end, 0px));
-        --fade-length-bottom: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-y-end, 0px));
-        --fade-length-left: min(var(--scroll-indicator-fade-size), var(--scroll-area-overflow-x-start, 0px));
+        --fade-length-top: min(var(--lx-scroll-indicator-fade-size), var(--scroll-area-overflow-y-start, 0px));
+        --fade-length-right: min(var(--lx-scroll-indicator-fade-size), var(--scroll-area-overflow-x-end, 0px));
+        --fade-length-bottom: min(var(--lx-scroll-indicator-fade-size), var(--scroll-area-overflow-y-end, 0px));
+        --fade-length-left: min(var(--lx-scroll-indicator-fade-size), var(--scroll-area-overflow-x-start, 0px));
 
         mask-composite: intersect;
         mask-image:

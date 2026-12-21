@@ -8,7 +8,7 @@
   --toggle-group-spacer-size: 0px;
 
   &[data-border="true"] {
-    --toggle-group-spacer-size: var(--border-width);
+    --toggle-group-spacer-size: var(--lx-border-width);
   }
 
   #{$item} {

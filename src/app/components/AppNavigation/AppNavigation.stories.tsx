@@ -13,7 +13,7 @@ const meta: Meta<typeof AppNavigation> = {
   component: AppNavigation,
   parameters: {
     layout: 'centered',
-    bodyBackground: 'var(--color-page-bg)',
+    bodyBackground: 'var(--lx-color-page-bg)',
     docs: {
       story: { inline: false, height: '20rem' },
     },

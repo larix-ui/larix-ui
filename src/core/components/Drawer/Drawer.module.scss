@@ -12,7 +12,7 @@
       min-height: 100dvh;
 
       opacity: calc(1 - var(--drawer-swipe-progress));
-      background-color: var(--modal-backdrop-bg);
+      background-color: var(--lx-modal-backdrop-bg);
       backdrop-filter: blur(1.5px);
 
       transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
@@ -50,7 +50,7 @@
       position: absolute;
 
       &::before {
-        --offset: calc((40px - var(--modal-padding)) / -2); // Negative
+        --offset: calc((40px - var(--lx-modal-padding)) / -2); // Negative
 
         content: "";
 
@@ -72,10 +72,10 @@
 
     &-popup {
       --stack-scale: calc(1 - 0.05 * var(--nested-drawers, 0));
-      --drawer-padding-top: calc(var(--modal-padding) + env(safe-area-inset-top));
-      --drawer-padding-right: calc(var(--modal-padding) + env(safe-area-inset-right));
-      --drawer-padding-bottom: calc(var(--modal-padding) + env(safe-area-inset-bottom));
-      --drawer-padding-left: calc(var(--modal-padding) + env(safe-area-inset-left));
+      --drawer-padding-top: calc(var(--lx-modal-padding) + env(safe-area-inset-top));
+      --drawer-padding-right: calc(var(--lx-modal-padding) + env(safe-area-inset-right));
+      --drawer-padding-bottom: calc(var(--lx-modal-padding) + env(safe-area-inset-bottom));
+      --drawer-padding-left: calc(var(--lx-modal-padding) + env(safe-area-inset-left));
 
       @include shadows.elevated;
 
@@ -113,15 +113,18 @@
 
           border-radius: inherit;
 
-          background-color: var(--modal-backdrop-nested-bg);
+          background-color: var(--lx-modal-backdrop-nested-bg);
         }
       }
 
       // Shared (Left & Right)
       &[data-swipe-direction="left"],
       &[data-swipe-direction="right"] {
-        --drawer-usable-width: calc(100dvw - var(--page-padding));
-        --drawer-max-width: calc(min(var(--drawer-user-max-width, 100dvw), var(--drawer-usable-width)) + var(--bleed));
+        --drawer-usable-width: calc(100dvw - var(--lx-page-padding));
+        --drawer-max-width:
+          calc(
+            min(var(--drawer-user-max-width, 100dvw), var(--drawer-usable-width)) + var(--lx-bleed)
+          );
 
         transform: translateX(var(--drawer-swipe-movement-x));
         scale: var(--stack-scale);
@@ -133,7 +136,7 @@
         }
 
         .drawer-handle {
-          width: var(--modal-padding);
+          width: var(--lx-modal-padding);
 
           &-indicator {
             width: 0.25rem;
@@ -145,9 +148,9 @@
       // Left-anchored drawer
       &[data-swipe-direction="left"] {
         inset: 0 auto 0 0;
-        margin-left: calc(-1 * var(--bleed));
-        padding-left: var(--bleed);
-        border-radius: 0 var(--border-radius-wide) var(--border-radius-wide) 0;
+        margin-left: calc(-1 * var(--lx-bleed));
+        padding-left: var(--lx-bleed);
+        border-radius: 0 var(--lx-border-radius-wide) var(--lx-border-radius-wide) 0;
 
         &[data-starting-style],
         &[data-ending-style] {
@@ -162,9 +165,9 @@
       // Right-anchored drawer
       &[data-swipe-direction="right"] {
         inset: 0 0 0 auto;
-        margin-right: calc(-1 * var(--bleed));
-        padding-right: var(--bleed);
-        border-radius: var(--border-radius-wide) 0 0 var(--border-radius-wide);
+        margin-right: calc(-1 * var(--lx-bleed));
+        padding-right: var(--lx-bleed);
+        border-radius: var(--lx-border-radius-wide) 0 0 var(--lx-border-radius-wide);
 
         &[data-starting-style],
         &[data-ending-style] {
@@ -179,9 +182,9 @@
       // Shared (Top & Bottom)
       &[data-swipe-direction="up"],
       &[data-swipe-direction="down"] {
-        --drawer-usable-height: calc(100dvh - var(--page-padding));
+        --drawer-usable-height: calc(100dvh - var(--lx-page-padding));
         /* stylelint-disable-next-line @stylistic/max-line-length */
-        --drawer-max-height: calc(min(var(--drawer-user-max-height, 100dvh), var(--drawer-usable-height)) + var(--bleed));
+        --drawer-max-height: calc(min(var(--drawer-user-max-height, 100dvh), var(--drawer-usable-height)) + var(--lx-bleed));
 
         transform: translateY(var(--drawer-swipe-movement-y));
         scale: var(--stack-scale);
@@ -193,7 +196,7 @@
         }
 
         .drawer-handle {
-          height: var(--modal-padding);
+          height: var(--lx-modal-padding);
 
           &-indicator {
             width: 4rem;
@@ -206,14 +209,14 @@
       &[data-swipe-direction="up"] {
         inset: 0 0 auto;
 
-        margin-top: calc(-1 * var(--bleed));
-        padding-top: var(--bleed);
-        padding-bottom: var(--modal-padding);
-        border-radius: 0 0 var(--border-radius-wide) var(--border-radius-wide);
+        margin-top: calc(-1 * var(--lx-bleed));
+        padding-top: var(--lx-bleed);
+        padding-bottom: var(--lx-modal-padding);
+        border-radius: 0 0 var(--lx-border-radius-wide) var(--lx-border-radius-wide);
 
         &[data-starting-style],
         &[data-ending-style] {
-          transform: translateY(calc(-1 * (100% - var(--bleed))));
+          transform: translateY(calc(-1 * (100% - var(--lx-bleed))));
         }
 
         .drawer-handle {
@@ -224,13 +227,13 @@
       // Bottom
       &[data-swipe-direction="down"] {
         inset: auto 0 0;
-        margin-bottom: calc(-1 * var(--bleed));
-        padding-bottom: var(--bleed);
-        border-radius: var(--border-radius-wide) var(--border-radius-wide) 0 0;
+        margin-bottom: calc(-1 * var(--lx-bleed));
+        padding-bottom: var(--lx-bleed);
+        border-radius: var(--lx-border-radius-wide) var(--lx-border-radius-wide) 0 0;
 
         &[data-starting-style],
         &[data-ending-style] {
-          transform: translateY(calc(100% - var(--bleed)));
+          transform: translateY(calc(100% - var(--lx-bleed)));
         }
 
         .drawer-handle {
@@ -248,7 +251,7 @@
 
       grid-area: header;
       justify-content: space-between;
-      padding: var(--modal-padding) var(--modal-padding) 1rem;
+      padding: var(--lx-modal-padding) var(--lx-modal-padding) 1rem;
 
       // Only inset for the safe area on edges where this drawer's popup actually touches the
       // screen edge for its anchor direction.
@@ -295,7 +298,7 @@
       }
 
       &[data-padding="true"] {
-        padding: 0 var(--modal-padding) var(--modal-padding);
+        padding: 0 var(--lx-modal-padding) var(--lx-modal-padding);
 
         // Only inset for the safe area on edges where this drawer's popup
         // actually touches the screen edge for its anchor direction.

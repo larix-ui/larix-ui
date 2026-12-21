@@ -2,18 +2,18 @@
 
 @layer variants {
   .corners {
-    border-radius: var(--border-radius-normal);
+    border-radius: var(--lx-border-radius-normal);
 
     &-tight {
-      border-radius: var(--border-radius-tight);
+      border-radius: var(--lx-border-radius-tight);
     }
 
     &-normal {
-      border-radius: var(--border-radius-normal);
+      border-radius: var(--lx-border-radius-normal);
     }
 
     &-wide {
-      border-radius: var(--border-radius-wide);
+      border-radius: var(--lx-border-radius-wide);
     }
 
     &-round {

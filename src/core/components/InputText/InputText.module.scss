@@ -4,16 +4,16 @@
 
 @layer components {
   .input-text {
-    --input-padding-start: calc((var(--size-normal) - 1em) / 2);
-    --input-padding-end: calc((var(--size-normal) - 1em) / 2);
+    --input-padding-start: calc((var(--lx-size-normal) - 1em) / 2);
+    --input-padding-end: calc((var(--lx-size-normal) - 1em) / 2);
 
     position: relative;
     width: 100%;
     padding: 0;
-    color: var(--color-text-muted);
+    color: var(--lx-color-text-muted);
 
     &[data-has-icon] {
-      --input-padding-start: var(--size-normal);
+      --input-padding-start: var(--lx-size-normal);
     }
 
     &-icon-wrapper {
@@ -25,10 +25,10 @@
       align-items: center;
       justify-content: center;
 
-      width: var(--size-normal);
-      height: var(--size-normal);
+      width: var(--lx-size-normal);
+      height: var(--lx-size-normal);
 
-      color: var(--color-text-muted);
+      color: var(--lx-color-text-muted);
     }
 
     &:has(input:disabled) .input-text-icon-wrapper {
@@ -40,9 +40,9 @@
       inset: 0;
       padding:
         0
-        calc(var(--input-padding-end) - var(--border-width))
+        calc(var(--input-padding-end) - var(--lx-border-width))
         0
-        calc(var(--input-padding-start) - var(--border-width));
+        calc(var(--input-padding-start) - var(--lx-border-width));
 
       &:not(:disabled) {
         cursor: text;

@@ -6,7 +6,7 @@
 }
 
 // Elevation levels 1–5, interpolated between surface (1) and elevated (5).
-// Shadow geometry is computed at build time; opacity uses --shadow-strength at runtime.
+// Shadow geometry is computed at build time; opacity uses --lx-shadow-strength at runtime.
 @layer components {
   @for $level from 1 through 5 {
     $t: math.div($level - 1, 4);
@@ -25,8 +25,8 @@
 
     .elevation#{$level} {
       box-shadow:
-        0 #{$y1} #{$blur1} #{$spread1} rgb(0 0 0 / min(0.9, calc(var(--shadow-strength) * #{$mul1}))),
-        0 #{$y2} #{$blur2} #{$spread2} rgb(0 0 0 / min(0.75, calc(var(--shadow-strength) * #{$mul2})));
+        0 #{$y1} #{$blur1} #{$spread1} rgb(0 0 0 / min(0.9, calc(var(--lx-shadow-strength) * #{$mul1}))),
+        0 #{$y2} #{$blur2} #{$spread2} rgb(0 0 0 / min(0.75, calc(var(--lx-shadow-strength) * #{$mul2})));
     }
   }
 }

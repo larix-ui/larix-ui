@@ -3,7 +3,7 @@
 
 @layer components {
   .date-time-picker {
-    --date-time-picker-padding: calc(1rem - var(--border-width));
+    --date-time-picker-padding: calc(1rem - var(--lx-border-width));
 
     padding: var(--date-time-picker-padding);
 

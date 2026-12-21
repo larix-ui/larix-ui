@@ -9,7 +9,7 @@ const meta: Meta<typeof Accordion> = {
   component: Accordion,
   parameters: {
     layout: 'centered',
-    bodyBackground: 'var(--color-page-bg)',
+    bodyBackground: 'var(--lx-color-page-bg)',
   },
   decorators: [
     (Story) => (

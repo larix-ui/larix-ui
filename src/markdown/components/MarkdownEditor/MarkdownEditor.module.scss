@@ -21,7 +21,7 @@
      */
     &:focus-within &-body,
     &:has([data-popup-open]) &-body {
-      box-shadow: 0 0 0 var(--focus-width) var(--color-ghost-secondary-focus-outline);
+      box-shadow: 0 0 0 var(--lx-focus-width) var(--lx-color-ghost-secondary-focus-outline);
     }
 
     &-scroll-area {
@@ -34,7 +34,7 @@
         @include markdown.content;
 
         min-height: 7.5rem;
-        padding: calc(0.75rem - var(--border-width));
+        padding: calc(0.75rem - var(--lx-border-width));
         outline: none;
       }
     }

@@ -10,7 +10,7 @@
       min-height: 100dvh;
 
       opacity: calc(1 - var(--drawer-swipe-progress));
-      background-color: var(--modal-backdrop-bg);
+      background-color: var(--lx-modal-backdrop-bg);
       backdrop-filter: blur(1.5px);
 
       transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
@@ -94,7 +94,7 @@
 
         font-size: 0.75rem;
         line-height: 0.75rem;
-        color: var(--color-text-muted);
+        color: var(--lx-color-text-muted);
         text-transform: uppercase;
       }
     }
@@ -111,10 +111,10 @@
       align-items: center;
       justify-items: center;
 
-      padding: calc(0.5rem - var(--border-width)) calc(1rem - var(--border-width));
+      padding: calc(0.5rem - var(--lx-border-width)) calc(1rem - var(--lx-border-width));
 
       &:not(:first-child) {
-        border-top: var(--border-width) solid var(--color-card-border);
+        border-top: var(--lx-border-width) solid var(--lx-color-card-border);
       }
 
       &-icon {

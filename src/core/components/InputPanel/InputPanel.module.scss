@@ -51,10 +51,10 @@
     }
 
     &-popup {
-      --input-panel-offset-top: calc(var(--page-padding) + env(safe-area-inset-top));
-      --input-panel-offset-bottom: calc(var(--page-padding) + env(safe-area-inset-bottom));
-      --input-panel-offset-left: calc(var(--page-padding) + env(safe-area-inset-left));
-      --input-panel-offset-right: calc(var(--page-padding) + env(safe-area-inset-right));
+      --input-panel-offset-top: calc(var(--lx-page-padding) + env(safe-area-inset-top));
+      --input-panel-offset-bottom: calc(var(--lx-page-padding) + env(safe-area-inset-bottom));
+      --input-panel-offset-left: calc(var(--lx-page-padding) + env(safe-area-inset-left));
+      --input-panel-offset-right: calc(var(--lx-page-padding) + env(safe-area-inset-right));
       --input-panel-usable-height: calc(100dvh - (var(--input-panel-offset-top) + var(--input-panel-offset-bottom)));
       --input-panel-usable-width: calc(100dvw - (var(--input-panel-offset-left) + var(--input-panel-offset-right)));
       --input-panel-max-height: min(var(--input-panel-user-max-height, 100dvh), var(--input-panel-usable-height));
@@ -77,7 +77,7 @@
       max-width: var(--input-panel-max-width);
       min-height: 0;
       max-height: var(--input-panel-max-height);
-      border-radius: var(--border-radius-wide);
+      border-radius: var(--lx-border-radius-wide);
 
       transition:
         transform 150ms cubic-bezier(0.32, 0.72, 0, 1),
@@ -113,7 +113,7 @@
       flex-direction: column;
 
       min-height: 0;
-      padding: calc(var(--modal-padding) - 0.5rem);
+      padding: calc(var(--lx-modal-padding) - 0.5rem);
 
       &[data-padding="false"] {
         padding: 0;

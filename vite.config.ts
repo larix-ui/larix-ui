@@ -19,7 +19,7 @@ export default defineConfig({
   css: {
     modules: {
       localsConvention: 'camelCase',
-      generateScopedName: '[local]',
+      generateScopedName: 'lx-[local]',
     },
   },
   build: {

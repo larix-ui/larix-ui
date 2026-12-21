@@ -7,7 +7,7 @@ const meta: Meta<typeof Card> = {
   component: Card,
   parameters: {
     layout: 'centered',
-    bodyBackground: 'var(--color-page-bg)',
+    bodyBackground: 'var(--lx-color-page-bg)',
   },
   tags: ['autodocs'],
   argTypes: {

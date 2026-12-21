@@ -18,14 +18,14 @@
     min-height: 10rem;
     padding: 1.5rem;
 
-    color: var(--color-text-muted);
+    color: var(--lx-color-text-muted);
 
     transition: border-color 150ms, background-color 150ms;
 
     &[data-dragging] {
-      border-color: var(--color-accent-text);
+      border-color: var(--lx-color-accent-text);
       border-style: dashed;
-      background-color: var(--color-accent-bg);
+      background-color: var(--lx-color-accent-bg);
     }
 
     &-preview {
@@ -53,7 +53,7 @@
 
       min-width: 0;
       max-width: 100%;
-      height: var(--size-small);
+      height: var(--lx-size-small);
 
       &-text {
         @include text.ui;
@@ -62,12 +62,12 @@
 
         min-width: 0;
 
-        color: var(--color-text-ui);
+        color: var(--lx-color-text-ui);
         text-overflow: ellipsis;
         white-space: nowrap;
 
         &[data-placeholder] {
-          color: var(--color-text-muted);
+          color: var(--lx-color-text-muted);
           text-align: center;
           white-space: normal;
         }

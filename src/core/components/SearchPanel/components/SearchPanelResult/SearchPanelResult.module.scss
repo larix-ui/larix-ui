@@ -15,34 +15,34 @@
     }
 
     &:hover:not([data-highlighted]) {
-      --variant-bg: var(--color-ghost-secondary-bg);
+      --variant-bg: var(--lx-color-ghost-secondary-bg);
 
-      color: var(--color-ghost-secondary-text);
+      color: var(--lx-color-ghost-secondary-text);
     }
 
     &[data-highlighted] {
-      --variant-bg: var(--color-ghost-secondary-bg-hover);
+      --variant-bg: var(--lx-color-ghost-secondary-bg-hover);
 
-      color: var(--color-ghost-secondary-text-hover);
+      color: var(--lx-color-ghost-secondary-text-hover);
       transition-duration: 0s;
     }
 
     &-title {
       font-size: 1rem;
       font-weight: 600;
-      color: var(--color-text-header);
+      color: var(--lx-color-text-header);
     }
 
     &-description {
       font-size: 0.875rem;
       line-height: 1.6;
-      color: var(--color-text-body);
+      color: var(--lx-color-text-body);
     }
 
     &-title-skeleton,
     &-description-skeleton {
-      border-radius: var(--border-radius-tight);
-      background-color: var(--color-shaded-secondary-bg);
+      border-radius: var(--lx-border-radius-tight);
+      background-color: var(--lx-color-shaded-secondary-bg);
       animation: search-panel-result-pulse 1.5s ease-in-out infinite;
     }
 
@@ -59,11 +59,11 @@
     mark {
       margin: 0 -2px -2px;
       padding: 0 2px 2px;
-      border-radius: var(--border-radius-tight);
+      border-radius: var(--lx-border-radius-tight);
 
-      color: var(--color-shaded-primary-text);
+      color: var(--lx-color-shaded-primary-text);
 
-      background-color: var(--color-shaded-primary-bg);
+      background-color: var(--lx-color-shaded-primary-bg);
     }
   }
 

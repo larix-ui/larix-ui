@@ -3,7 +3,7 @@
 @use "../../style/text";
 
 @mixin size($size: large) {
-  --switch-height: var(--switch-size-#{$size});
+  --switch-height: var(--lx-switch-size-#{$size});
   --switch-width: calc(var(--switch-height) * 1.75);
   --switch-thumb-size: calc(var(--switch-height) - 0.375rem);
 }

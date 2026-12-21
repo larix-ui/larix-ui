@@ -15,7 +15,7 @@
     white-space: nowrap;
 
     &[data-active] {
-      color: var(--color-solid-primary-bg);
+      color: var(--lx-color-solid-primary-bg);
     }
 
     &[data-active]:hover,

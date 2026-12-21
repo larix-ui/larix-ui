@@ -15,7 +15,7 @@ const meta: Meta<WidgetGridStoryArgs> = {
     gap: { control: 'number' },
   },
   parameters: {
-    bodyBackground: 'var(--color-page-bg)',
+    bodyBackground: 'var(--lx-color-page-bg)',
   },
 };
 

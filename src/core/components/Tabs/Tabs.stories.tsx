@@ -70,7 +70,7 @@ const meta: Meta<typeof TabsList> = {
   component: TabsList,
   parameters: {
     layout: 'centered',
-    bodyBackground: 'var(--color-page-bg)',
+    bodyBackground: 'var(--lx-color-page-bg)',
   },
   decorators: [
     (Story) => (
