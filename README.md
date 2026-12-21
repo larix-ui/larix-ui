@@ -88,7 +88,7 @@ Spacing and type sizes are tuned for Figtree, so text in other fonts may look sl
 
 ## Upgrading From 0.2
 
-This release changes several imports.
+This release changes several imports, class names and CSS variables.
 
 ### Components Moved to Subpaths
 
@@ -129,6 +129,20 @@ See [Setting the Worker URL](src/map/README.md#setting-the-worker-url) for how t
 
 - `getStyleClassNames` - Removed. Use `lx`, which takes the same config and returns a class string, followed by any extra classes as with `clsx`.
 - `sx` - Renamed to `lx`. `sx` still works but is deprecated and will be removed in a later release.
+
+### Class Names Are Prefixed
+
+Class names generated for components now start with `lx-`, for example `.button` becomes `.lx-button`.
+Update any selectors in your own CSS that target Larix UI classes.
+
+### CSS Variables Are Prefixed
+
+Every CSS variable the library defines on `:root` now starts with `--lx-`, for example `--border-width` becomes `--lx-border-width` and `--color-card-bg` becomes `--lx-color-card-bg`.
+Rename any of these variables that your app sets or reads.
+This covers theme colors, sizes, corners, type, spacing and `--font-family`.
+See [Sizes, Radii and Type](#sizes-radii-and-type) for the full list of layout variables.
+
+Variables scoped to a single component, such as `--size`, keep their names.
 
 ## Components
 
