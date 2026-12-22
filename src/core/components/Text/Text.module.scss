@@ -1,0 +1,33 @@
+@use "../../style/layers";
+@use "../../style/text";
+
+@layer components {
+  .text {
+    @include text.shared;
+
+    &[data-size="small"] {
+      font-size: var(--lx-font-size-small);
+      line-height: var(--lx-line-height-small);
+    }
+
+    &[data-size="normal"] {
+      font-size: var(--lx-font-size-normal);
+      line-height: var(--lx-line-height-normal);
+    }
+
+    &[data-size="large"] {
+      font-size: var(--lx-font-size-large);
+      line-height: var(--lx-line-height-large);
+    }
+
+    &-line {
+      display: flex;
+      align-items: center;
+      height: 1lh;
+    }
+
+    &-skeleton {
+      height: calc(1lh * var(--lx-skeleton-text-proportion));
+    }
+  }
+}

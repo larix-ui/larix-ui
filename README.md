@@ -230,6 +230,56 @@ const { theme } = useThemeManager();
 console.log(theme.surface.card.bg);
 ```
 
+## Loading States
+
+`LoadingProvider` switches a sub-tree into a loading state from a single flag.
+Inside it, `Text` renders pulsing skeleton lines instead of its children, and `useLoading` returns the effective state for your own components.
+
+### Nested Tiers
+
+Providers can be nested.
+A nested provider that is loading covers its own sub-tree; one that is not loading inherits the parent's state, so a page-level load still covers everything.
+
+```tsx
+import { LoadingProvider, Text } from '@ianpaschal/larix-ui';
+
+const Page = ({ pageLoading, statsLoading }: PageProps) => (
+  <LoadingProvider loading={pageLoading}>
+    <Text size="large">{title}</Text>
+    <LoadingProvider loading={statsLoading}>
+      <Text lines={2.5}>{summary}</Text>
+    </LoadingProvider>
+  </LoadingProvider>
+);
+```
+
+### Skeleton Lines
+
+The `lines` prop sets how many skeleton lines `Text` shows while loading, and defaults to `1`.
+Each whole line is full width, and the fractional remainder sets the width of the final line.
+For example, `0.5` is one line at 50% width and `2.5` is two full lines plus a third at 50% width.
+Line height follows the text's `size`.
+
+### Custom Placeholders
+
+Use `Skeleton` for avatars, images, buttons and other areas.
+`width` and `height` take any CSS length, and `corners` takes the same values as `lx` plus `round` for circles and pills.
+
+```tsx
+import { Skeleton, useLoading } from '@ianpaschal/larix-ui';
+
+const Avatar = ({ src }: AvatarProps) => {
+  const loading = useLoading();
+  if (loading) {
+    return <Skeleton width={40} height={40} corners="round" />;
+  }
+  return <img src={src} width={40} height={40} />;
+};
+```
+
+Every skeleton pulses in sync, however late it mounts and whichever provider started the load.
+The pulse is disabled when the user prefers reduced motion.
+
 ## Sizes, Radii and Type
 
 Themes only set colors and surface effects. Sizes, corner radii and type sizes belong to the app, not to a theme, so switching themes never changes the layout. They are CSS custom properties on `:root`, and each one can be changed on its own.

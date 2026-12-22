@@ -1,0 +1,27 @@
+@use "../../style/layers";
+
+@layer components {
+  .skeleton {
+    display: block;
+    flex-shrink: 0;
+    max-width: 100%;
+    background-color: var(--lx-color-skeleton-bg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation-name: pulse;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.4;
+    }
+  }
+}

@@ -8,6 +8,7 @@ export const midnight: Theme = {
   shadowStrength: 0.3,
   glassOpacity: 0.6,
   glassBlur: 14,
+  skeletonTextProportion: 0.6,
   surface: {
     glass: {
       bg: brandSecondary(7),
@@ -18,6 +19,9 @@ export const midnight: Theme = {
     card: {
       bg: brandSecondary(10),
       border: brandSecondary(15),
+    },
+    skeleton: {
+      bg: '#7284A62C',
     },
   },
   text: {

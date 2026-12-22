@@ -42,10 +42,6 @@ $sizes: "small", "normal", "large";
     padding: 0;
   }
 
-  &.rounded {
-    border-radius: calc($height / 2);
-  }
-
   &.rounded:not(.square) {
     padding-inline: calc(($height / 2) * 0.75 - var(--lx-border-width));
   }

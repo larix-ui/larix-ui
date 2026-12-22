@@ -73,9 +73,10 @@ export const lx = (
     classNames.add(variants[config.intent ?? 'secondary']);
   }
 
-  if (config.corners) {
-    if (typeof config.corners === 'string') {
-      const key = camelKey(['corners', config.corners]) as keyof typeof corners;
+  const resolvedCorners = config.rounded ? 'round' : config.corners;
+  if (resolvedCorners) {
+    if (typeof resolvedCorners === 'string') {
+      const key = camelKey(['corners', resolvedCorners]) as keyof typeof corners;
       classNames.add(corners[key]);
     } else {
       classNames.add(corners.corners);

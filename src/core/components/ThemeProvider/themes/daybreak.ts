@@ -8,6 +8,7 @@ export const daybreak: Theme = {
   shadowStrength: 0.05,
   glassOpacity: 0.6,
   glassBlur: 14,
+  skeletonTextProportion: 0.6,
   surface: {
     glass: {
       bg: brandSecondary(95),
@@ -18,6 +19,9 @@ export const daybreak: Theme = {
     card: {
       bg: brandSecondary(100),
       border: brandSecondary(90),
+    },
+    skeleton: {
+      bg: '#596A8D28',
     },
   },
   text: {
