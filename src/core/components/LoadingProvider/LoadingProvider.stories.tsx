@@ -39,8 +39,8 @@ const Profile = ({ name }: { name: string }) => (
   <Card style={{ display: 'flex', gap: '1rem', padding: '1rem', width: 320 }}>
     <Avatar />
     <div style={{ flex: 1 }}>
-      <Text size="large" lines={0.6} style={{ margin: 0 }}>{name}</Text>
-      <Text size="small" lines={2.4} style={{ margin: 0 }}>
+      <Text as="h3" lines={0.6}>{name}</Text>
+      <Text as="ui-small" lines={2.4}>
         Tournament organizer and painter of far too many tanks.
       </Text>
     </div>

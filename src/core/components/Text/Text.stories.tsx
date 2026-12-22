@@ -25,11 +25,7 @@ const meta: Meta<TextStoryArgs> = {
     className: { table: { disable: true } },
     as: {
       control: { type: 'select' },
-      options: ['span', 'p', 'label'],
-    },
-    size: {
-      control: { type: 'select' },
-      options: ['small', 'normal', 'large'],
+      options: ['p', 'h1', 'h2', 'h3', 'h4', 'ui-small', 'ui', 'ui-large'],
       table: { category: 'Appearance' },
     },
     loading: {
@@ -56,8 +52,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     children: 'The quick brown fox jumps over the lazy dog.',
+    as: 'p',
     loading: false,
-    size: 'normal',
   },
 };
 
@@ -66,7 +62,7 @@ export const Loading: Story = {
     children: 'Tournament organizers can set up pairings, track results and publish standings from a single page. Players see their next opponent, table number and current ranking as soon as each round is confirmed.',
     lines: 3.3,
     loading: true,
-    size: 'normal',
+    as: 'p',
     fade: 100,
   },
   argTypes: {
@@ -119,7 +115,7 @@ export const Loading: Story = {
             </LoadingProvider>
           </div>
         </div>
-        <Text as="span" size="small" style={{ marginTop: 4, color: 'var(--lx-color-text-muted)' }}>
+        <Text as="ui-small" style={{ marginTop: 4, color: 'var(--lx-color-text-muted)' }}>
           {`${size.width} × ${size.height} px`}
         </Text>
       </div>

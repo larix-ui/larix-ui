@@ -4,7 +4,7 @@ import {
   it,
 } from 'vitest';
 
-import { getLineWidths } from './Text.utils';
+import { getLineWidths } from './SkeletonLines.utils';
 
 describe('getLineWidths', () => {
   it('should render a fraction below one as a single partial line.', () => {

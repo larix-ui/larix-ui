@@ -1,5 +1,5 @@
 export {
   Text,
-  type TextElement,
+  type TextAs,
   type TextProps,
 } from './Text';

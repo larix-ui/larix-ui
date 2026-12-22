@@ -5,29 +5,36 @@
   .text {
     @include text.shared;
 
-    &[data-size="small"] {
+    margin: 0;
+
+    &[data-as="p"] {
+      font-size: var(--lx-font-size-p);
+      font-weight: 300;
+      line-height: var(--lx-line-height-p);
+    }
+
+    @for $level from 1 through 4 {
+      &[data-as="h#{$level}"] {
+        font-size: var(--lx-font-size-h#{$level});
+        font-weight: 500;
+        line-height: var(--lx-line-height-h#{$level});
+        color: var(--lx-color-text-header);
+      }
+    }
+
+    &[data-as="ui-small"] {
       font-size: var(--lx-font-size-small);
       line-height: var(--lx-line-height-small);
     }
 
-    &[data-size="normal"] {
+    &[data-as="ui"] {
       font-size: var(--lx-font-size-normal);
       line-height: var(--lx-line-height-normal);
     }
 
-    &[data-size="large"] {
+    &[data-as="ui-large"] {
       font-size: var(--lx-font-size-large);
       line-height: var(--lx-line-height-large);
-    }
-
-    &-line {
-      display: flex;
-      align-items: center;
-      height: 1lh;
-    }
-
-    &-skeleton {
-      height: calc(1lh * var(--lx-skeleton-text-proportion));
     }
   }
 }

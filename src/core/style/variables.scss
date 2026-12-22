@@ -290,11 +290,21 @@
     --lx-border-radius-round: 100%;
 
     // Typography
+    --lx-font-size-h1: 1.5rem;
+    --lx-font-size-h2: 1.25rem;
+    --lx-font-size-h3: 1rem;
+    --lx-font-size-h4: 0.875rem;
     --lx-font-size-large: 1.125rem;
     --lx-font-size-normal: 1rem;
+    --lx-font-size-p: 1rem;
     --lx-font-size-small: 0.875rem;
+    --lx-line-height-h1: 1.75rem;
+    --lx-line-height-h2: 1.5rem;
+    --lx-line-height-h3: 1.5rem;
+    --lx-line-height-h4: 1.25rem;
     --lx-line-height-large: 1.75rem;
     --lx-line-height-normal: 1.5rem;
+    --lx-line-height-p: 1.625rem;
     --lx-line-height-small: 1.25rem;
   }
 
@@ -306,9 +316,11 @@
     :root {
       --lx-font-size-large: 1rem;
       --lx-font-size-normal: 0.875rem;
+      --lx-font-size-p: 0.875rem;
       --lx-font-size-small: 0.75rem;
       --lx-line-height-large: 1.5rem;
       --lx-line-height-normal: 1.25rem;
+      --lx-line-height-p: 1.375rem;
       --lx-line-height-small: 1rem;
       --lx-modal-padding: calc(1.5rem - var(--lx-border-width));
       --lx-page-padding: 1rem;

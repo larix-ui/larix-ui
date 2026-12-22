@@ -5,46 +5,52 @@ import {
 } from 'react';
 import clsx from 'clsx';
 
-import { ElementSize } from '../../types';
 import { useLoading } from '../LoadingProvider';
-import { Skeleton } from '../Skeleton';
-import { getLineWidths } from './Text.utils';
+import { SkeletonLines } from '../SkeletonLines';
 
 import styles from './Text.module.scss';
 
-export type TextElement = 'span' | 'p' | 'label';
+export type TextAs = 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'ui-small' | 'ui' | 'ui-large';
+
+const ELEMENTS: Record<TextAs, 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'span'> = {
+  p: 'p',
+  h1: 'h1',
+  h2: 'h2',
+  h3: 'h3',
+  h4: 'h4',
+  'ui-small': 'span',
+  ui: 'span',
+  'ui-large': 'span',
+};
 
 export interface TextProps extends HTMLAttributes<HTMLElement> {
-  as?: TextElement;
+
+  /** Sets the style and the element. `ui` values render a `span`. */
+  as?: TextAs;
   children?: ReactNode;
 
   /** Number of skeleton lines to show while loading. Fractions set the width of the final line. */
   lines?: number;
-  size?: ElementSize;
 }
 
 export const Text = ({
-  as: Component = 'p',
+  as = 'p',
   children,
   className,
   lines = 1,
-  size = 'normal',
   ...props
 }: TextProps): ReactElement => {
   const loading = useLoading();
+  const Component = ELEMENTS[as];
   if (loading) {
     return (
-      <Component {...props} className={clsx(styles.text, className)} data-size={size} aria-busy>
-        {getLineWidths(lines).map((width, i) => (
-          <span key={i} className={styles.textLine}>
-            <Skeleton className={styles.textSkeleton} width={`${width}%`} corners="tight" />
-          </span>
-        ))}
+      <Component {...props} className={clsx(styles.text, className)} data-as={as} aria-busy>
+        <SkeletonLines lines={lines} />
       </Component>
     );
   }
   return (
-    <Component {...props} className={clsx(styles.text, className)} data-size={size}>
+    <Component {...props} className={clsx(styles.text, className)} data-as={as}>
       {children}
     </Component>
   );
