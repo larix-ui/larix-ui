@@ -3,7 +3,7 @@
 @layer components {
   .card {
     overflow: hidden;
-    padding: var(--modal-padding);
+    padding: var(--lx-modal-padding);
 
     &[data-disable-padding] {
       padding: 0;

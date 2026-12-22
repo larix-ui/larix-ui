@@ -2,7 +2,7 @@
 
 @layer components {
   .table-of-contents {
-    --table-of-contents-indicator-color: var(--color-solid-primary-bg);
+    --table-of-contents-indicator-color: var(--lx-color-solid-primary-bg);
     --table-of-contents-indicator-width: 3px;
     --table-of-contents-track-width: 1px;
 
@@ -13,16 +13,16 @@
     row-gap: 0.25rem;
     column-gap: 0.5rem;
 
-    // border-left: 2px solid var(--color-card-border);
+    // border-left: 2px solid var(--lx-color-card-border);
 
-    font-size: var(--font-size-normal);
-    line-height: var(--line-height-normal);
+    font-size: var(--lx-font-size-normal);
+    line-height: var(--lx-line-height-normal);
 
     &-track {
       grid-column: 0/1;
       grid-row: 0/-1;
       border-radius: calc(var(--table-of-contents-track-width) / 2);
-      background-color: var(--color-shaded-secondary-border);
+      background-color: var(--lx-color-shaded-secondary-border);
     }
 
     &-list {
@@ -57,7 +57,7 @@
 
       &[aria-current="location"] {
         font-weight: 600;
-        color: var(--color-text-header);
+        color: var(--lx-color-text-header);
       }
     }
   }

@@ -37,7 +37,7 @@
       border-radius: 0.125rem;
 
       opacity: 0;
-      background-color: var(--color-solid-primary-bg);
+      background-color: var(--lx-color-solid-primary-bg);
 
       transition: opacity 150ms ease-out, background-color 150ms ease-out;
 
@@ -47,7 +47,7 @@
 
       &[data-visible="child"] {
         opacity: 0.25;
-        background-color: var(--color-solid-secondary-bg);
+        background-color: var(--lx-color-solid-secondary-bg);
       }
     }
 

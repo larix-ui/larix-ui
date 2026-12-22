@@ -15,7 +15,7 @@
       gap: 0.5rem;
       align-items: flex-start;
 
-      color: var(--color-text-ui);
+      color: var(--lx-color-text-ui);
 
       &[aria-disabled="true"] {
         cursor: not-allowed;
@@ -38,10 +38,10 @@
 
         &[data-checked],
         &[data-indeterminate] {
-          --variant-border: var(--color-solid-primary-bg);
+          --variant-border: var(--lx-color-solid-primary-bg);
 
-          color: var(--color-solid-primary-text);
-          background-color: var(--color-solid-primary-bg);
+          color: var(--lx-color-solid-primary-text);
+          background-color: var(--lx-color-solid-primary-bg);
         }
       }
 

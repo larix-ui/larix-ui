@@ -20,7 +20,7 @@ const meta: Meta<StoryArgs> = {
   component: FooterBar,
   parameters: {
     layout: 'centered',
-    bodyBackground: 'var(--color-page-bg)',
+    bodyBackground: 'var(--lx-color-page-bg)',
     docs: {
       story: { inline: false, height: '12rem' },
     },

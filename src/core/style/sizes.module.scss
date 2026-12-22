@@ -3,7 +3,7 @@
 
 @layer variants {
   .size-small {
-    @include sizes.common($height: var(--size-small));
+    @include sizes.common($height: var(--lx-size-small));
 
     .icon svg {
       stroke-width: 2;
@@ -11,7 +11,7 @@
   }
 
   .size-normal {
-    @include sizes.common($height: var(--size-normal));
+    @include sizes.common($height: var(--lx-size-normal));
 
     .icon svg {
       stroke-width: 2;
@@ -19,7 +19,7 @@
   }
 
   .size-large {
-    @include sizes.common($height: var(--size-large));
+    @include sizes.common($height: var(--lx-size-large));
 
     .icon svg {
       stroke-width: 2;

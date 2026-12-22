@@ -4,14 +4,14 @@
 @layer base {
   html,
   body {
-    font-family: var(--font-family);
+    font-family: var(--lx-font-family);
     font-size: 16px;
     font-weight: 300;
     line-height: 1.5rem;
-    color: var(--color-text-body);
+    color: var(--lx-color-text-body);
     letter-spacing: 0.25px;
 
-    background-color: var(--color-page-bg);
+    background-color: var(--lx-color-page-bg);
   }
 
   // Sizes
@@ -39,7 +39,7 @@
   h3 {
     margin: 0;
     font-weight: 500;
-    color: var(--color-text-header);
+    color: var(--lx-color-text-header);
   }
 
   p,
@@ -50,6 +50,6 @@
 
   a {
     font-weight: 400;
-    color: var(--color-text-link);
+    color: var(--lx-color-text-link);
   }
 }

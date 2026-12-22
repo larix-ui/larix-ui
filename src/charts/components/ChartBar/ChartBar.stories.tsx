@@ -119,8 +119,8 @@ const meta: Meta<typeof ChartBar> = {
         height: 360,
         boxSizing: 'border-box',
         padding: 16,
-        border: '1px solid var(--color-card-border)',
-        borderRadius: 'var(--border-radius-wide) var(--border-radius-wide) 0 var(--border-radius-wide)',
+        border: '1px solid var(--lx-color-card-border)',
+        borderRadius: 'var(--lx-border-radius-wide) var(--lx-border-radius-wide) 0 var(--lx-border-radius-wide)',
       }}
     >
       <ChartBar {...args} />

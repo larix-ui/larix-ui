@@ -76,11 +76,11 @@ import '@ianpaschal/larix-ui/fonts';
 It loads weights 300 to 800 from `@fontsource/figtree`, which is installed with Larix UI.
 Your bundler serves the font files as separate assets.
 
-To use your own font, leave out that import and set `--font-family`:
+To use your own font, leave out that import and set `--lx-font-family`:
 
 ```css
 :root {
-  --font-family: "Inter", system-ui, sans-serif;
+  --lx-font-family: "Inter", system-ui, sans-serif;
 }
 ```
 
@@ -88,7 +88,7 @@ Spacing and type sizes are tuned for Figtree, so text in other fonts may look sl
 
 ## Upgrading From 0.2
 
-This release changes several imports.
+This release changes several imports, class names and CSS variables.
 
 ### Components Moved to Subpaths
 
@@ -129,6 +129,20 @@ See [Setting the Worker URL](src/map/README.md#setting-the-worker-url) for how t
 
 - `getStyleClassNames` - Removed. Use `lx`, which takes the same config and returns a class string, followed by any extra classes as with `clsx`.
 - `sx` - Renamed to `lx`. `sx` still works but is deprecated and will be removed in a later release.
+
+### Class Names Are Prefixed
+
+Class names generated for components now start with `lx-`, for example `.button` becomes `.lx-button`.
+Update any selectors in your own CSS that target Larix UI classes.
+
+### CSS Variables Are Prefixed
+
+Every CSS variable the library defines on `:root` now starts with `--lx-`, for example `--border-width` becomes `--lx-border-width` and `--color-card-bg` becomes `--lx-color-card-bg`.
+Rename any of these variables that your app sets or reads.
+This covers theme colors, sizes, corners, type, spacing and `--font-family`.
+See [Sizes, Radii and Type](#sizes-radii-and-type) for the full list of layout variables.
+
+Variables scoped to a single component, such as `--size`, keep their names.
 
 ## Components
 
@@ -225,27 +239,27 @@ To change them, set them on `:root` in any stylesheet. The defaults are in the l
 ```scss
 :root {
   // Denser controls
-  --size-small: 1.75rem;
+  --lx-size-small: 1.75rem;
 
   // Rounder corners
-  --border-radius-normal: 0.5rem;
-  --border-radius-wide: 0.75rem;
+  --lx-border-radius-normal: 0.5rem;
+  --lx-border-radius-wide: 0.75rem;
 
   // Smaller text
-  --font-size-normal: 0.875rem;
-  --line-height-normal: 1.25rem;
+  --lx-font-size-normal: 0.875rem;
+  --lx-line-height-normal: 1.25rem;
 }
 ```
 
 | Variables | Default | Used for |
 | --- | --- | --- |
-| `--size-small`, `--size-normal`, `--size-large` | `2rem`, `2.5rem`, `3rem` | Height of controls at each `size`. Padding follows from the height and the font size. A checkbox is half of its size. |
-| `--switch-size-small`, `--switch-size-normal`, `--switch-size-large` | `0.75rem`, `1rem`, `1.5rem` | Height of a `Switch` at each `size`. |
-| `--border-radius-tight`, `--border-radius-normal`, `--border-radius-wide` | `0.25rem`, `0.375rem`, `0.5rem` | Corners, chosen with `corners`. |
-| `--font-size-small`, `--font-size-normal`, `--font-size-large` | `0.875rem`, `1rem`, `1.125rem` | Text. Variants use the normal size. |
-| `--line-height-small`, `--line-height-normal`, `--line-height-large` | `1.25rem`, `1.5rem`, `1.75rem` | Line heights matching each text size. |
-| `--border-width`, `--focus-width` | `1px`, `3px` | Borders and focus rings. |
-| `--page-padding`, `--modal-padding` | `0.5rem`, `1rem` | Space around pages and inside modals. |
+| `--lx-size-small`, `--lx-size-normal`, `--lx-size-large` | `2rem`, `2.5rem`, `3rem` | Height of controls at each `size`. Padding follows from the height and the font size. A checkbox is half of its size. |
+| `--lx-switch-size-small`, `--lx-switch-size-normal`, `--lx-switch-size-large` | `0.75rem`, `1rem`, `1.5rem` | Height of a `Switch` at each `size`. |
+| `--lx-border-radius-tight`, `--lx-border-radius-normal`, `--lx-border-radius-wide` | `0.25rem`, `0.375rem`, `0.5rem` | Corners, chosen with `corners`. |
+| `--lx-font-size-small`, `--lx-font-size-normal`, `--lx-font-size-large` | `0.875rem`, `1rem`, `1.125rem` | Text. Variants use the normal size. |
+| `--lx-line-height-small`, `--lx-line-height-normal`, `--lx-line-height-large` | `1.25rem`, `1.5rem`, `1.75rem` | Line heights matching each text size. |
+| `--lx-border-width`, `--lx-focus-width` | `1px`, `3px` | Borders and focus rings. |
+| `--lx-page-padding`, `--lx-modal-padding` | `0.5rem`, `1rem` | Space around pages and inside modals. |
 
 From 480px wide, the library makes text one step smaller and gives pages and modals more padding. This will change in the next major release: those wider values become the defaults, and apps that want larger text on small screens add their own media query.
 

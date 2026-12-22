@@ -49,8 +49,8 @@ export const Badge = forwardRef<Element, BadgeProps>(({
   style: {
     ...children.props.style,
     '--badge-value': `"${value ?? ''}"`,
-    '--badge-color-text': `var(--color-${color}-text)`,
-    '--badge-color-bg': `var(--color-${color}-bg)`,
+    '--badge-color-text': `var(--lx-color-${color}-text)`,
+    '--badge-color-bg': `var(--lx-color-${color}-bg)`,
   } as CSSProperties,
   ...{
     'data-badge-position': position,

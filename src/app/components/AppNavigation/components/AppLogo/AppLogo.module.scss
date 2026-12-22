@@ -20,8 +20,8 @@
 
     &,
     svg {
-      color: var(--color-text-header);
-      fill: var(--color-text-header);
+      color: var(--lx-color-text-header);
+      fill: var(--lx-color-text-header);
       transition: all 150ms ease;
     }
 
@@ -36,7 +36,7 @@
     }
 
     &-name {
-      font-family: var(--font-family);
+      font-family: var(--lx-font-family);
       font-size: 1.0625rem;
       font-weight: 800;
       letter-spacing: -0.01em;

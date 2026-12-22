@@ -1,9 +1,9 @@
 @mixin surface {
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / var(--shadow-strength));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / var(--lx-shadow-strength));
 }
 
 @mixin elevated {
   box-shadow:
-    0 10px 38px -10px rgb(0 0 0 / min(0.9, calc(var(--shadow-strength) * 7))),
-    0 10px 20px -15px rgb(0 0 0 / min(0.75, calc(var(--shadow-strength) * 4)));
+    0 10px 38px -10px rgb(0 0 0 / min(0.9, calc(var(--lx-shadow-strength) * 7))),
+    0 10px 20px -15px rgb(0 0 0 / min(0.75, calc(var(--lx-shadow-strength) * 4)));
 }

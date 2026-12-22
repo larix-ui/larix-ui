@@ -11,7 +11,7 @@
 
       min-height: 100dvh;
 
-      background-color: var(--modal-backdrop-bg);
+      background-color: var(--lx-modal-backdrop-bg);
       backdrop-filter: blur(1.5px);
 
       transition: opacity 150ms;
@@ -28,10 +28,10 @@
     }
 
     &-popup {
-      --search-panel-offset-top: calc(var(--page-padding) + env(safe-area-inset-top));
-      --search-panel-offset-bottom: calc(var(--page-padding) + env(safe-area-inset-bottom));
-      --search-panel-offset-left: calc(var(--page-padding) + env(safe-area-inset-left));
-      --search-panel-offset-right: calc(var(--page-padding) + env(safe-area-inset-right));
+      --search-panel-offset-top: calc(var(--lx-page-padding) + env(safe-area-inset-top));
+      --search-panel-offset-bottom: calc(var(--lx-page-padding) + env(safe-area-inset-bottom));
+      --search-panel-offset-left: calc(var(--lx-page-padding) + env(safe-area-inset-left));
+      --search-panel-offset-right: calc(var(--lx-page-padding) + env(safe-area-inset-right));
       --search-panel-usable-height: calc(100dvh - (var(--search-panel-offset-top) + var(--search-panel-offset-bottom)));
       --search-panel-usable-width: calc(100dvw - (var(--search-panel-offset-left) + var(--search-panel-offset-right)));
       --search-panel-max-height: min(var(--search-panel-user-max-height, 100dvh), var(--search-panel-usable-height));
@@ -53,7 +53,7 @@
       width: var(--search-panel-max-width);
       min-height: 0;
       max-height: var(--search-panel-max-height);
-      border-radius: var(--border-radius-wide);
+      border-radius: var(--lx-border-radius-wide);
 
       outline: none;
 
@@ -79,17 +79,17 @@
 
     &-input,
     &-input[data-has-icon] {
-      --input-padding-start: calc(var(--modal-padding) + var(--size-normal) - 0.75rem);
-      --input-padding-end: var(--modal-padding);
+      --input-padding-start: calc(var(--lx-modal-padding) + var(--lx-size-normal) - 0.75rem);
+      --input-padding-end: var(--lx-modal-padding);
     }
 
     &-input {
       flex: none;
-      height: calc(var(--size-normal) + var(--modal-padding));
+      height: calc(var(--lx-size-normal) + var(--lx-modal-padding));
 
       > div:first-child {
         top: 50%;
-        left: calc(var(--modal-padding) - 0.75rem);
+        left: calc(var(--lx-modal-padding) - 0.75rem);
         translate: 0 -50%;
       }
 
@@ -103,7 +103,7 @@
     }
 
     &-filter-bar {
-      --filter-bar-padding-x: var(--modal-padding);
+      --filter-bar-padding-x: var(--lx-modal-padding);
       --filter-bar-padding-y: 0.5rem;
     }
 
@@ -111,7 +111,7 @@
       @include flex.column;
 
       flex: 1;
-      padding: var(--modal-padding);
+      padding: var(--lx-modal-padding);
     }
 
     &-status {
@@ -132,7 +132,7 @@
       @include flex.column;
 
       flex: 1;
-      padding: var(--modal-padding);
+      padding: var(--lx-modal-padding);
     }
 
     &-scroll-area {

@@ -3,13 +3,13 @@
 
 @layer components {
   .breadcrumbs {
-    --breadcrumb-font-size: var(--font-size-small);
-    --breadcrumb-line-height: var(--line-height-small);
+    --breadcrumb-font-size: var(--lx-font-size-small);
+    --breadcrumb-line-height: var(--lx-line-height-small);
     --breadcrumb-gap: 0.75rem;
 
     font-size: var(--breadcrumb-font-size);
     line-height: var(--breadcrumb-line-height);
-    color: var(--color-text-muted);
+    color: var(--lx-color-text-muted);
 
     &-list {
       display: flex;
@@ -52,7 +52,7 @@
     }
 
     &-item [aria-current="page"] {
-      color: var(--color-text-header);
+      color: var(--lx-color-text-header);
     }
 
     &-link {
@@ -61,13 +61,13 @@
       color: inherit;
 
       &:hover {
-        color: var(--color-text-header);
+        color: var(--lx-color-text-header);
       }
     }
 
     @media (width >= 480px) {
-      --breadcrumb-font-size: var(--font-size-normal);
-      --breadcrumb-line-height: var(--line-height-normal);
+      --breadcrumb-font-size: var(--lx-font-size-normal);
+      --breadcrumb-line-height: var(--lx-line-height-normal);
     }
   }
 }

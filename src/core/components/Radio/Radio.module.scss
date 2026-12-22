@@ -16,7 +16,7 @@
       gap: 0.5rem;
       align-items: center;
 
-      color: var(--color-text-ui);
+      color: var(--lx-color-text-ui);
 
       &-control {
         display: flex;
@@ -34,11 +34,11 @@
         outline: 0;
 
         &[data-checked] {
-          border-color: var(--color-solid-primary-bg);
+          border-color: var(--lx-color-solid-primary-bg);
           border-width: 6px;
 
           &:hover {
-            border-color: var(--color-solid-primary-border-hover);
+            border-color: var(--lx-color-solid-primary-border-hover);
           }
         }
 

@@ -5,7 +5,7 @@
   .markdown-editor-toolbar {
     --toolbar-border: 0px;
     --toolbar-radius: 0px;
-    --toolbar-size: var(--size-normal);
+    --toolbar-size: var(--lx-size-normal);
     --toolbar-inset: 0.25rem;
     --toolbar-item-size: calc(var(--toolbar-size) - 2 * var(--toolbar-inset));
     --toolbar-gap: 0.25rem;
@@ -20,27 +20,27 @@
     padding: calc(var(--toolbar-inset) - var(--toolbar-border));
 
     &[data-border="true"] {
-      --toolbar-border: var(--border-width);
+      --toolbar-border: var(--lx-border-width);
     }
 
     &[data-size="small"] {
-      --toolbar-size: var(--size-small);
+      --toolbar-size: var(--lx-size-small);
     }
 
     &[data-size="large"] {
-      --toolbar-size: var(--size-large);
+      --toolbar-size: var(--lx-size-large);
     }
 
     &[data-corners="tight"] {
-      --toolbar-radius: var(--border-radius-tight);
+      --toolbar-radius: var(--lx-border-radius-tight);
     }
 
     &[data-corners="normal"] {
-      --toolbar-radius: var(--border-radius-normal);
+      --toolbar-radius: var(--lx-border-radius-normal);
     }
 
     &[data-corners="wide"] {
-      --toolbar-radius: var(--border-radius-wide);
+      --toolbar-radius: var(--lx-border-radius-wide);
     }
 
     &[data-rounded="true"] {
@@ -54,7 +54,7 @@
     }
 
     &[data-corners]:not([data-rounded="true"]) &-item {
-      border-radius: max(var(--border-radius-tight), var(--toolbar-radius) - var(--toolbar-inset));
+      border-radius: max(var(--lx-border-radius-tight), var(--toolbar-radius) - var(--toolbar-inset));
     }
 
     &-block {
@@ -64,7 +64,7 @@
 
     &-separator {
       align-self: stretch;
-      width: var(--border-width);
+      width: var(--lx-border-width);
       margin-block: var(--toolbar-gap);
       background-color: var(--variant-border);
     }

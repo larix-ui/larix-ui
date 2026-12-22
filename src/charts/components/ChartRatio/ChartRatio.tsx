@@ -81,7 +81,7 @@ export const ChartRatio = ({
   data,
   fill = 1,
   formatValue = String,
-  otherColor = 'var(--color-text-muted)',
+  otherColor = 'var(--lx-color-text-muted)',
   otherLabel = 'Other',
   otherThreshold = 0,
   remainderColor,

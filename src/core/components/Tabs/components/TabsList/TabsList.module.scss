@@ -20,7 +20,7 @@
       display: flex;
       align-items: stretch;
       padding: var(--spacing);
-      background-color: var(--color-ghost-secondary-bg-hover);
+      background-color: var(--lx-color-ghost-secondary-bg-hover);
 
       &[data-as-footer] {
         --spacing: 0.5rem;
@@ -42,7 +42,7 @@
       transition: left 150ms ease, width 150ms ease;
 
       [data-as-footer] & {
-        background-color: var(--color-ghost-secondary-bg-hover);
+        background-color: var(--lx-color-ghost-secondary-bg-hover);
       }
     }
   }

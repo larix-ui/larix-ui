@@ -45,7 +45,7 @@
       padding: 0 var(--input-padding-end) 0 var(--input-padding-start);
 
       font-variant-numeric: tabular-nums;
-      color: var(--color-text-ui);
+      color: var(--lx-color-text-ui);
 
       &[data-align="end"] {
         justify-content: end;

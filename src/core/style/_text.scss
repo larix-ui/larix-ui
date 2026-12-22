@@ -1,7 +1,7 @@
 @use "./variables";
 
 @mixin shared {
-  font-family: var(--font-family);
+  font-family: var(--lx-font-family);
   font-weight: 400;
   letter-spacing: 0.25px;
 }
@@ -9,8 +9,8 @@
 @mixin ui($bold: false, $muted: false, $link: false) {
   @include shared;
 
-  font-size: var(--font-size-normal);
-  line-height: var(--line-height-normal);
+  font-size: var(--lx-font-size-normal);
+  line-height: var(--lx-line-height-normal);
 
   @if $bold == true {
     font-weight: 500;
@@ -18,30 +18,30 @@
 
   @if $muted == true {
     font-weight: 300;
-    color: var(--text-color-muted);
+    color: var(--lx-color-text-muted);
   }
 
   @if $link == true {
-    color: var(--color-text-link);
+    color: var(--lx-color-text-link);
   }
 }
 
 @mixin small($bold: false, $muted: false, $link: false) {
   @include shared;
 
-  font-size: var(--font-size-small);
-  line-height: var(--line-height-small);
+  font-size: var(--lx-font-size-small);
+  line-height: var(--lx-line-height-small);
 
   @if $bold == true {
     font-weight: 500;
   }
 
   @if $muted == true {
-    color: var(--text-color-muted);
+    color: var(--lx-color-text-muted);
   }
 
   @if $link == true {
-    color: var(--color-text-link);
+    color: var(--lx-color-text-link);
   }
 }
 
@@ -57,11 +57,11 @@
 
   @if $muted == true {
     font-weight: 300;
-    color: var(--text-color-muted);
+    color: var(--lx-color-text-muted);
   }
 
   @if $link == true {
-    color: var(--color-text-link);
+    color: var(--lx-color-text-link);
   }
 }
 

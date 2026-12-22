@@ -45,18 +45,18 @@
         height: 1.25rem;
         margin: 0;
         padding: 0;
-        border: var(--border-width) solid var(--color-shaded-secondary-border);
+        border: var(--lx-border-width) solid var(--lx-color-shaded-secondary-border);
         border-radius: 100%;
 
         background-color: transparent;
         outline: 0;
 
         &[data-checked] {
-          border-color: var(--color-solid-primary-bg);
+          border-color: var(--lx-color-solid-primary-bg);
           border-width: 6px;
 
           &:hover {
-            border-color: var(--color-solid-primary-border-hover);
+            border-color: var(--lx-color-solid-primary-border-hover);
           }
         }
       }

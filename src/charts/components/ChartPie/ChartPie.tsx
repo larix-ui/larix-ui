@@ -114,7 +114,7 @@ export const ChartPie = ({
   formatValue = String,
   innerRadius = 0,
   origin = 'top',
-  otherColor = 'var(--color-text-muted)',
+  otherColor = 'var(--lx-color-text-muted)',
   otherLabel = 'Other',
   otherThreshold = 0,
   remainderColor,

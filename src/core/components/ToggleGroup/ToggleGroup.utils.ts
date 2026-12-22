@@ -92,18 +92,18 @@ const getVariantColors = (
 ): VariantColors => {
   if (elementVariant === 'surface') {
     return {
-      border: 'var(--color-card-border)',
-      background: 'var(--color-card-bg)',
+      border: 'var(--lx-color-card-border)',
+      background: 'var(--lx-color-card-bg)',
     };
   }
   return {
     border: elementVariant === 'solid' ? (
-      `var(--color-solid-${elementIntent}-bg)`
+      `var(--lx-color-solid-${elementIntent}-bg)`
     ) : (
-      `var(--color-${elementVariant}-${elementIntent}-border)`
+      `var(--lx-color-${elementVariant}-${elementIntent}-border)`
     ),
-    background: `var(--color-${elementVariant}-${elementIntent}-bg)`,
-    text: `var(--color-${elementVariant}-${elementIntent}-text)`,
+    background: `var(--lx-color-${elementVariant}-${elementIntent}-bg)`,
+    text: `var(--lx-color-${elementVariant}-${elementIntent}-text)`,
   };
 };
 
@@ -138,7 +138,7 @@ export const getSpacerStyle = (
     '--toggle-group-spacer-open-background-color': elementVariant === 'surface' ? (
       unpressed.background
     ) : (
-      `var(--color-${elementVariant}-${elementIntent}-bg-active)`
+      `var(--lx-color-${elementVariant}-${elementIntent}-bg-active)`
     ),
   } as CSSProperties;
 };

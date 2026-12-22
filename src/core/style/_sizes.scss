@@ -18,8 +18,8 @@ $sizes: "small", "normal", "large";
 
 @mixin common($height) {
   // Assume always used with variants (1px border, even if invisible)
-  $padding-y: calc(($height - 1em) / 2 - var(--border-width));
-  $padding-x: calc(($height - 1em) / 2 - var(--border-width));
+  $padding-y: calc(($height - 1em) / 2 - var(--lx-border-width));
+  $padding-x: calc(($height - 1em) / 2 - var(--lx-border-width));
 
   position: relative;
 
@@ -33,7 +33,7 @@ $sizes: "small", "normal", "large";
   @include min-hit-area($height);
 
   &.collapse-padding {
-    margin: calc(($padding-y + var(--border-width)) * -1) calc(($padding-x + var(--border-width)) * -1);
+    margin: calc(($padding-y + var(--lx-border-width)) * -1) calc(($padding-x + var(--lx-border-width)) * -1);
   }
 
   &.square {
@@ -47,7 +47,7 @@ $sizes: "small", "normal", "large";
   }
 
   &.rounded:not(.square) {
-    padding-inline: calc(($height / 2) * 0.75 - var(--border-width));
+    padding-inline: calc(($height / 2) * 0.75 - var(--lx-border-width));
   }
 
   .icon {

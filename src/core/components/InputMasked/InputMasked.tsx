@@ -45,7 +45,7 @@ export const InputMasked = forwardRef<HTMLInputElement, InputMaskedProps>(({
   ...props
 }, ref): ReactElement => {
   const maskDescriptionId = useId();
-  const maskColor = variant === 'surface' ? undefined : `var(--color-${variant}-${intent}-text)`;
+  const maskColor = variant === 'surface' ? undefined : `var(--lx-color-${variant}-${intent}-text)`;
   return (
     <InputText
       {...props}
@@ -56,7 +56,7 @@ export const InputMasked = forwardRef<HTMLInputElement, InputMaskedProps>(({
       intent={intent}
       loading={loading}
       ref={ref}
-      style={{ ...style, caretColor: maskColor ?? 'var(--color-text-ui)' }}
+      style={{ ...style, caretColor: maskColor ?? 'var(--lx-color-text-ui)' }}
       variant={variant}
     >
       {maskDescription && (

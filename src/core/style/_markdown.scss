@@ -3,7 +3,7 @@
  * the same while it is written and once it is shown.
  */
 @mixin content {
-  font-size: var(--font-size-normal);
+  font-size: var(--lx-font-size-normal);
   font-weight: 300;
   line-height: 1.6;
   overflow-wrap: anywhere;

@@ -46,10 +46,10 @@
       box-sizing: border-box;
       width: 100%;
       margin: 0 auto;
-      padding: 3rem var(--page-padding);
+      padding: 3rem var(--lx-page-padding);
 
       > * {
-        color: var(--hero-color, var(--color-text-header));
+        color: var(--hero-color, var(--lx-color-text-header));
 
         // Stagger children in with a rise animation:
         animation: hero-rise 0.6s ease-out both;

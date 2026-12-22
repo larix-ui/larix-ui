@@ -42,7 +42,7 @@
       @include flex.row($gap: 0.5rem, $yAlign: center);
 
       width: 100%;
-      padding: 0 calc(1rem - var(--border-width));
+      padding: 0 calc(1rem - var(--lx-border-width));
     }
 
     &-scroll-area {
@@ -78,9 +78,9 @@
         gap: 0.5rem;
 
         box-sizing: border-box;
-        padding: calc(0.75rem - var(--border-width));
-        padding-left: calc(1.125rem - var(--border-width));
-        border-bottom: var(--border-width) solid var(--color-ghost-secondary-border);
+        padding: calc(0.75rem - var(--lx-border-width));
+        padding-left: calc(1.125rem - var(--lx-border-width));
+        border-bottom: var(--lx-border-width) solid var(--lx-color-ghost-secondary-border);
       }
     }
 
@@ -97,7 +97,7 @@
     &-items {
       @include flex.column($gap: 0.25rem);
 
-      padding: calc(0.5rem - var(--border-width));
+      padding: calc(0.5rem - var(--lx-border-width));
     }
 
     &-empty-state {

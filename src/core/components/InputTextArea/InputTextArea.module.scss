@@ -7,7 +7,7 @@
     --scrollbar-margin: 0.3125rem;
 
     resize: none;
-    scrollbar-color: var(--color-shaded-secondary-bg) transparent;
+    scrollbar-color: var(--lx-color-shaded-secondary-bg) transparent;
     scrollbar-width: thin;
 
     flex: 1 auto;
@@ -30,16 +30,16 @@
     &::-webkit-scrollbar-thumb {
       border: var(--scrollbar-margin) solid transparent;
       border-radius: calc(var(--scrollbar-size) / 2 + var(--scrollbar-margin));
-      background-color: var(--color-shaded-secondary-bg);
+      background-color: var(--lx-color-shaded-secondary-bg);
       background-clip: content-box;
 
       &:hover {
-        background-color: var(--color-shaded-secondary-bg-hover);
+        background-color: var(--lx-color-shaded-secondary-bg-hover);
       }
     }
 
     &[aria-invalid="true"] {
-      border-color: var(--color-ghost-danger-border);
+      border-color: var(--lx-color-ghost-danger-border);
     }
   }
 }

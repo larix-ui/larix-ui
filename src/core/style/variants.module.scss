@@ -9,7 +9,7 @@ $sides: "top", "right", "bottom", "left";
   @include text.ui;
 
   border-color: transparent;
-  border-width: var(--border-width);
+  border-width: var(--lx-border-width);
 
   transition-timing-function: ease;
   transition-duration: 200ms;
@@ -53,21 +53,21 @@ $sides: "top", "right", "bottom", "left";
       @each $intent in $intents {
         &.#{$intent} {
           &:focus-visible {
-            box-shadow: 0 0 0 var(--focus-width) var(--color-#{$variant}-#{$intent}-focus-outline);
+            box-shadow: 0 0 0 var(--lx-focus-width) var(--lx-color-#{$variant}-#{$intent}-focus-outline);
           }
 
           &:hover {
-            --variant-bg: var(--color-#{$variant}-#{$intent}-bg-hover);
+            --variant-bg: var(--lx-color-#{$variant}-#{$intent}-bg-hover);
 
-            color: var(--color-#{$variant}-#{$intent}-text-hover);
+            color: var(--lx-color-#{$variant}-#{$intent}-text-hover);
           }
 
           // A trigger stays pressed while its popup is open.
           &:active,
           &[data-popup-open] {
-            --variant-bg: var(--color-#{$variant}-#{$intent}-bg-active);
+            --variant-bg: var(--lx-color-#{$variant}-#{$intent}-bg-active);
 
-            color: var(--color-#{$variant}-#{$intent}-text-active);
+            color: var(--lx-color-#{$variant}-#{$intent}-text-active);
           }
         }
       }
@@ -80,10 +80,10 @@ $sides: "top", "right", "bottom", "left";
   @include common;
   @include interactive("solid");
 
-  --variant-bg: var(--color-solid-#{$intent}-bg);
-  --variant-border: var(--color-solid-#{$intent}-bg);
+  --variant-bg: var(--lx-color-solid-#{$intent}-bg);
+  --variant-border: var(--lx-color-solid-#{$intent}-bg);
 
-  color: var(--color-solid-#{$intent}-text);
+  color: var(--lx-color-solid-#{$intent}-text);
   background-color: var(--variant-bg);
 }
 
@@ -91,10 +91,10 @@ $sides: "top", "right", "bottom", "left";
   @include common;
   @include interactive("shaded");
 
-  --variant-bg: var(--color-shaded-#{$intent}-bg);
-  --variant-border: var(--color-shaded-#{$intent}-border);
+  --variant-bg: var(--lx-color-shaded-#{$intent}-bg);
+  --variant-border: var(--lx-color-shaded-#{$intent}-border);
 
-  color: var(--color-shaded-#{$intent}-text);
+  color: var(--lx-color-shaded-#{$intent}-text);
   background-color: var(--variant-bg);
 }
 
@@ -102,10 +102,10 @@ $sides: "top", "right", "bottom", "left";
   @include common;
   @include interactive("ghost");
 
-  --variant-bg: var(--color-ghost-#{$intent}-bg);
-  --variant-border: var(--color-ghost-#{$intent}-border);
+  --variant-bg: var(--lx-color-ghost-#{$intent}-bg);
+  --variant-border: var(--lx-color-ghost-#{$intent}-border);
 
-  color: var(--color-ghost-#{$intent}-text);
+  color: var(--lx-color-ghost-#{$intent}-text);
   background-color: var(--variant-bg);
 }
 
@@ -143,19 +143,19 @@ $sides: "top", "right", "bottom", "left";
   .surface {
     @include common;
 
-    --variant-bg: var(--color-card-bg);
-    --variant-border: var(--color-card-border);
+    --variant-bg: var(--lx-color-card-bg);
+    --variant-border: var(--lx-color-card-border);
 
-    border-color: var(--color-card-border);
+    border-color: var(--lx-color-card-border);
     background-color: var(--variant-bg);
   }
 
   .glass:is(.solid, .shaded, .ghost, .surface) {
-    background-color: color-mix(in srgb, var(--variant-bg) calc(var(--glass-opacity) * 100%), transparent);
-    backdrop-filter: blur(var(--glass-blur));
+    background-color: color-mix(in srgb, var(--variant-bg) calc(var(--lx-glass-opacity) * 100%), transparent);
+    backdrop-filter: blur(var(--lx-glass-blur));
   }
 
   .glass.surface {
-    --variant-bg: var(--color-glass-bg);
+    --variant-bg: var(--lx-color-glass-bg);
   }
 }

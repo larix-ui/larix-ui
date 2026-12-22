@@ -4,7 +4,7 @@
 
 @layer components {
   .app-navigation {
-    /* The bar extends --bleed above the top of the viewport (see top, height
+    /* The bar extends --lx-bleed above the top of the viewport (see top, height
      * and padding-top below), so the area outside the visible page is also
      * covered by the bar's background.
      *
@@ -12,7 +12,7 @@
      * backdrop-filter on an element that extends off-screen flickers, because
      * the off-screen part has nothing to sample. With glass, the root therefore
      * has no background of its own, and .app-navigation-glass (rendered by
-     * <AppNavigation/>) is inset by --bleed so that it covers only the
+     * <AppNavigation/>) is inset by --lx-bleed so that it covers only the
      * on-screen part of the bar and carries the glass background and blur.
      */
     --indicator-thickness: 0.25rem;
@@ -21,20 +21,20 @@
     @include shadows.surface;
 
     position: fixed;
-    top: calc(-1 * var(--bleed));
+    top: calc(-1 * var(--lx-bleed));
     left: 0;
 
     overflow: hidden;
 
     box-sizing: border-box;
     width: 100vw;
-    height: calc(var(--app-bar-height) + var(--bleed) + env(safe-area-inset-top));
-    padding-top: calc(var(--bleed) + env(safe-area-inset-top));
+    height: calc(var(--lx-app-bar-height) + var(--lx-bleed) + env(safe-area-inset-top));
+    padding-top: calc(var(--lx-bleed) + env(safe-area-inset-top));
 
     /* Keeps the backdrop-filter region on-screen; the bleed area above has nothing to sample. */
     &-glass {
       position: absolute;
-      inset: var(--bleed) 0 0;
+      inset: var(--lx-bleed) 0 0;
       box-sizing: border-box;
     }
 
@@ -47,10 +47,10 @@
 
       box-sizing: border-box;
       margin: 0 auto;
-      padding-top: calc(var(--vertical-padding) - var(--border-width));
-      padding-right: calc(var(--page-padding) + env(safe-area-inset-right));
+      padding-top: calc(var(--vertical-padding) - var(--lx-border-width));
+      padding-right: calc(var(--lx-page-padding) + env(safe-area-inset-right));
       padding-bottom: var(--vertical-padding);
-      padding-left: calc(var(--page-padding) + env(safe-area-inset-left));
+      padding-left: calc(var(--lx-page-padding) + env(safe-area-inset-left));
 
       &[data-layout="mobile"] {
         grid-template-areas: "navigation logo secondary";

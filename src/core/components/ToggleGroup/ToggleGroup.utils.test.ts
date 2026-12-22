@@ -80,51 +80,51 @@ describe('getRootStyle', () => {
 describe('getSpacerStyle', () => {
   it('resolves both the unpressed and pressed color sets.', () => {
     expect(getSpacerStyle('shaded', 'solid', 'primary', 'primary')).toEqual({
-      '--toggle-group-spacer-border-color': 'var(--color-shaded-primary-border)',
-      '--toggle-group-spacer-background-color': 'var(--color-shaded-primary-bg)',
-      '--toggle-group-spacer-active-border-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-active-background-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-open-background-color': 'var(--color-shaded-primary-bg-active)',
+      '--toggle-group-spacer-border-color': 'var(--lx-color-shaded-primary-border)',
+      '--toggle-group-spacer-background-color': 'var(--lx-color-shaded-primary-bg)',
+      '--toggle-group-spacer-active-border-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-active-background-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--lx-color-shaded-primary-bg-active)',
     });
   });
 
   it('resolves the pressed color set from the active intent.', () => {
     expect(getSpacerStyle('ghost', 'solid', 'secondary', 'primary')).toEqual({
-      '--toggle-group-spacer-border-color': 'var(--color-ghost-secondary-border)',
-      '--toggle-group-spacer-background-color': 'var(--color-ghost-secondary-bg)',
-      '--toggle-group-spacer-active-border-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-active-background-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-open-background-color': 'var(--color-ghost-secondary-bg-active)',
+      '--toggle-group-spacer-border-color': 'var(--lx-color-ghost-secondary-border)',
+      '--toggle-group-spacer-background-color': 'var(--lx-color-ghost-secondary-bg)',
+      '--toggle-group-spacer-active-border-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-active-background-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--lx-color-ghost-secondary-bg-active)',
     });
   });
 
   it('uses the background color as the border color for the solid variant.', () => {
     expect(getSpacerStyle('solid', 'solid', 'primary', 'primary')).toEqual({
-      '--toggle-group-spacer-border-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-background-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-active-border-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-active-background-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-spacer-open-background-color': 'var(--color-solid-primary-bg-active)',
+      '--toggle-group-spacer-border-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-background-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-active-border-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-active-background-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--lx-color-solid-primary-bg-active)',
     });
   });
 
   it('uses the dedicated border color for the ghost variant.', () => {
     expect(getSpacerStyle('ghost', 'ghost', 'danger', 'danger')).toEqual({
-      '--toggle-group-spacer-border-color': 'var(--color-ghost-danger-border)',
-      '--toggle-group-spacer-background-color': 'var(--color-ghost-danger-bg)',
-      '--toggle-group-spacer-active-border-color': 'var(--color-ghost-danger-border)',
-      '--toggle-group-spacer-active-background-color': 'var(--color-ghost-danger-bg)',
-      '--toggle-group-spacer-open-background-color': 'var(--color-ghost-danger-bg-active)',
+      '--toggle-group-spacer-border-color': 'var(--lx-color-ghost-danger-border)',
+      '--toggle-group-spacer-background-color': 'var(--lx-color-ghost-danger-bg)',
+      '--toggle-group-spacer-active-border-color': 'var(--lx-color-ghost-danger-border)',
+      '--toggle-group-spacer-active-background-color': 'var(--lx-color-ghost-danger-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--lx-color-ghost-danger-bg-active)',
     });
   });
 
   it('uses the fixed, intent-independent card colors for the surface variant.', () => {
     expect(getSpacerStyle('surface', 'surface', 'primary', 'primary')).toEqual({
-      '--toggle-group-spacer-border-color': 'var(--color-card-border)',
-      '--toggle-group-spacer-background-color': 'var(--color-card-bg)',
-      '--toggle-group-spacer-active-border-color': 'var(--color-card-border)',
-      '--toggle-group-spacer-active-background-color': 'var(--color-card-bg)',
-      '--toggle-group-spacer-open-background-color': 'var(--color-card-bg)',
+      '--toggle-group-spacer-border-color': 'var(--lx-color-card-border)',
+      '--toggle-group-spacer-background-color': 'var(--lx-color-card-bg)',
+      '--toggle-group-spacer-active-border-color': 'var(--lx-color-card-border)',
+      '--toggle-group-spacer-active-background-color': 'var(--lx-color-card-bg)',
+      '--toggle-group-spacer-open-background-color': 'var(--lx-color-card-bg)',
     });
   });
 });
@@ -132,16 +132,16 @@ describe('getSpacerStyle', () => {
 describe('getItemPressedStyle', () => {
   it('resolves the pressed border, background, and text color for the solid variant.', () => {
     expect(getItemPressedStyle('solid', 'primary')).toEqual({
-      '--toggle-group-item-pressed-border-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-item-pressed-background-color': 'var(--color-solid-primary-bg)',
-      '--toggle-group-item-pressed-color': 'var(--color-solid-primary-text)',
+      '--toggle-group-item-pressed-border-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-item-pressed-background-color': 'var(--lx-color-solid-primary-bg)',
+      '--toggle-group-item-pressed-color': 'var(--lx-color-solid-primary-text)',
     });
   });
 
   it('omits the text color for the surface variant, which has none.', () => {
     expect(getItemPressedStyle('surface', 'primary')).toEqual({
-      '--toggle-group-item-pressed-border-color': 'var(--color-card-border)',
-      '--toggle-group-item-pressed-background-color': 'var(--color-card-bg)',
+      '--toggle-group-item-pressed-border-color': 'var(--lx-color-card-border)',
+      '--toggle-group-item-pressed-background-color': 'var(--lx-color-card-bg)',
       '--toggle-group-item-pressed-color': undefined,
     });
   });

@@ -27,9 +27,9 @@
     min-height: 0;
     max-height: 100%;
 
-    font-size: var(--font-size-normal);
+    font-size: var(--lx-font-size-normal);
 
-    background-color: var(--color-card-bg);
+    background-color: var(--lx-color-card-bg);
 
     &-content {
       display: grid;
@@ -42,7 +42,7 @@
       min-width: 1.5rem;
       padding: var(--user-cell-padding-y) var(--user-cell-padding-x);
 
-      color: var(--color-text-ui);
+      color: var(--lx-color-text-ui);
 
       background-color: transparent;
 
@@ -50,7 +50,7 @@
         position: sticky;
         z-index: 1;
         top: 0;
-        background-color: var(--color-card-bg);
+        background-color: var(--lx-color-card-bg);
       }
 
       &[data-row-last="true"] {
