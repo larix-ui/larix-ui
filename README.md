@@ -264,7 +264,8 @@ The `lines` prop sets how many skeleton lines `Text` shows while loading, and de
 Each whole line is full width, and the fractional remainder sets the width of the final line.
 For example, `0.5` is one line at 50% width and `2.5` is two full lines plus a third at 50% width.
 Line height follows the text's `as`.
-Skeleton lines are hidden from assistive technology, so pass `loadingLabel` to say what is loading, for example `<Text as="h1" loadingLabel="Tournament title">`.
+Skeleton lines are hidden from assistive technology, which reads `loadingLabel` instead.
+It defaults to "Loading"; pass your own to say what is loading, for example `<Text as="h1" loadingLabel="Tournament title">`.
 
 ### Text Styles
 

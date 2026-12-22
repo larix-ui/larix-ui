@@ -28,7 +28,7 @@ describe('Text', () => {
       </LoadingProvider>,
     );
     const element = container.querySelector('p');
-    expect(element?.textContent).toBe('');
+    expect(element?.textContent).toBe('Loading');
     expect(element?.getAttribute('aria-busy')).toBe('true');
     expect(container.querySelectorAll('[aria-hidden]')).toHaveLength(3);
   });
