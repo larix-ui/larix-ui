@@ -42,6 +42,7 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
     '--lx-shadow-strength': String(theme.shadowStrength),
     '--lx-glass-opacity': String(theme.glassOpacity),
     '--lx-glass-blur': `${theme.glassBlur}px`,
+    '--lx-skeleton-animation': `lx-skeleton-${theme.skeletonAnimation}`,
     '--lx-skeleton-text-proportion': String(theme.skeletonTextProportion),
     '--lx-scroll-indicator-shadow': `rgb(0 0 0 / ${theme.shadowStrength * 0.8})`,
     '--lx-modal-backdrop-bg': `rgb(0 0 0 / ${theme.overlayStrength})`,

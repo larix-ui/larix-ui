@@ -288,8 +288,9 @@ const Avatar = ({ src }: AvatarProps) => {
 };
 ```
 
-Every skeleton pulses in sync, however late it mounts and whichever provider started the load.
-The pulse is disabled when the user prefers reduced motion.
+The theme's `skeletonAnimation` sets the animation: `pulse` fades skeletons in and out, and `wave` sweeps a highlight across them.
+Every skeleton animates in sync, however late it mounts and whichever provider started the load.
+The animation is disabled when the user prefers reduced motion.
 
 ## Sizes, Radii and Type
 
