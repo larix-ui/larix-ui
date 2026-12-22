@@ -36,5 +36,18 @@
       font-size: var(--lx-font-size-large);
       line-height: var(--lx-line-height-large);
     }
+
+    &-loading-label {
+      position: absolute;
+
+      overflow: hidden;
+
+      width: 1px;
+      height: 1px;
+
+      white-space: nowrap;
+
+      clip-path: inset(50%);
+    }
   }
 }

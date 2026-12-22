@@ -31,6 +31,9 @@ export interface TextProps extends HTMLAttributes<HTMLElement> {
 
   /** Number of skeleton lines to show while loading. Fractions set the width of the final line. */
   lines?: number;
+
+  /** Read by assistive technology in place of the skeleton lines while loading. */
+  loadingLabel?: string;
 }
 
 export const Text = ({
@@ -38,6 +41,7 @@ export const Text = ({
   children,
   className,
   lines = 1,
+  loadingLabel,
   ...props
 }: TextProps): ReactElement => {
   const loading = useLoading();
@@ -45,6 +49,9 @@ export const Text = ({
   if (loading) {
     return (
       <Component {...props} className={clsx(styles.text, className)} data-as={as} aria-busy>
+        {loadingLabel && (
+          <span className={styles.textLoadingLabel}>{loadingLabel}</span>
+        )}
         <SkeletonLines lines={lines} />
       </Component>
     );
