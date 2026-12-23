@@ -57,7 +57,7 @@
       padding: 0.5rem;
 
       transition:
-        opacity calc(var(--lx-duration-slow) * 0.5) var(--lx-easing),
+        opacity var(--lx-duration-normal) var(--lx-easing),
         transform var(--lx-duration-slow) var(--lx-easing);
 
       &[data-starting-style],
