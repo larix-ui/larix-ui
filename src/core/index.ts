@@ -45,6 +45,7 @@ export * from './components/Tabs';
 export * from './components/Tag';
 export * from './components/Text';
 export * from './components/ThemeProvider';
+export * from './components/ToastProvider';
 export * from './components/Toggle';
 export * from './components/ToggleGroup';
 export * from './components/TransferList';
