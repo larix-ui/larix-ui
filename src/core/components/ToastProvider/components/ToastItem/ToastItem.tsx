@@ -29,6 +29,10 @@ const intentIcons: Record<ToastIntent, ReactElement> = {
   info: <Info />,
 };
 
+const isToastIntent = (value?: string): value is ToastIntent => (
+  value !== undefined && value in intentIcons
+);
+
 const swipeDirections: Record<ToastPosition, SwipeDirection[]> = {
   'top-left': ['up', 'left'],
   'top-center': ['up'],
@@ -72,7 +76,7 @@ export const ToastItem = ({
         ) : (
           <>
             <span className={styles.toastIcon}>
-              {icon ?? intentIcons[(toast.type ?? 'info') as ToastIntent]}
+              {icon ?? intentIcons[isToastIntent(toast.type) ? toast.type : 'info']}
             </span>
             <div className={styles.toastText}>
               <Toast.Title className={styles.toastTitle} />

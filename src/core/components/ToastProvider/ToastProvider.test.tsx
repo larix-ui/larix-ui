@@ -89,4 +89,45 @@ describe('ToastProvider', () => {
     });
     expect(document.querySelector('button[aria-label="Close"]')).not.toBeNull();
   });
+  it('should close only the toast with the given ID.', () => {
+    render(<ToastProvider>{null}</ToastProvider>);
+    let firstId = '';
+    act(() => {
+      firstId = toast.info('First');
+      toast.success('Second');
+    });
+    const first = document.querySelector('[data-type="info"]');
+    const second = document.querySelector('[data-type="success"]');
+    act(() => toast.close(firstId));
+    expect(first?.isConnected).toBe(false);
+    expect(second?.isConnected).toBe(true);
+  });
+  it('should render a custom icon in place of the intent icon.', () => {
+    render(<ToastProvider>{null}</ToastProvider>);
+    act(() => {
+      toast.info('Hello', { icon: <svg data-testid="custom-icon" /> });
+    });
+    const root = document.querySelector('[data-type="info"]');
+    expect(root?.querySelector('[data-testid="custom-icon"]')).not.toBeNull();
+    expect(root?.querySelectorAll('svg')).toHaveLength(1);
+  });
+  it('should keep a toast with a timeout of 0 open.', () => {
+    vi.useFakeTimers();
+    try {
+      render(<ToastProvider>{null}</ToastProvider>);
+      act(() => {
+        toast.info('Stays', { timeout: 0 });
+        toast.success('Goes', { timeout: 1000 });
+      });
+      const stays = document.querySelector('[data-type="info"]');
+      const goes = document.querySelector('[data-type="success"]');
+      act(() => {
+        vi.advanceTimersByTime(10000);
+      });
+      expect(goes?.isConnected).toBe(false);
+      expect(stays?.isConnected).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
