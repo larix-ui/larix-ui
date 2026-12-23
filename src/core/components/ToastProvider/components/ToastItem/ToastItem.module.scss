@@ -1,0 +1,198 @@
+@use "../../../../style/layers";
+@use "../../../../style/flex";
+@use "../../../../style/shadows";
+@use "../../../../style/text";
+
+@layer components {
+  .toast {
+    /* Toasts stack away from the edge they are anchored to: -1 for bottom, 1 for top. */
+    --toast-direction: -1;
+    --toast-gap: 0.75rem;
+    --toast-peek: 0.75rem;
+    --toast-icon-size: 1rem;
+    --toast-scale: max(0, 1 - var(--toast-index) * 0.1);
+    --toast-shrink: calc(1 - var(--toast-scale));
+    --toast-collapsed-height: var(--toast-frontmost-height, var(--toast-height));
+    --toast-peek-distance: calc(var(--toast-index) * var(--toast-peek));
+    --toast-shrink-distance: calc(var(--toast-shrink) * var(--toast-collapsed-height));
+    --toast-collapsed-distance: calc(var(--toast-peek-distance) + var(--toast-shrink-distance));
+    --toast-collapsed-y: calc(var(--toast-direction) * var(--toast-collapsed-distance));
+    --toast-expanded-distance: calc(var(--toast-offset-y) + var(--toast-index) * var(--toast-gap));
+    --toast-expanded-y: calc(var(--toast-direction) * var(--toast-expanded-distance));
+
+    @include shadows.elevated;
+
+    pointer-events: auto;
+    user-select: none;
+
+    position: absolute;
+    z-index: calc(1000 - var(--toast-index));
+    bottom: 0;
+    transform-origin: bottom center;
+    transform:
+      translateX(var(--toast-swipe-movement-x))
+      translateY(calc(var(--toast-collapsed-y) + var(--toast-swipe-movement-y)))
+      scale(var(--toast-scale));
+
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--toast-collapsed-height);
+    padding: 0.75rem 1rem;
+
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 500ms,
+      height 150ms;
+
+    /* Bridges the gap between expanded toasts so the stack stays expanded while hovered. */
+    &::after {
+      content: "";
+
+      position: absolute;
+      top: 100%;
+      left: 0;
+
+      width: 100%;
+      height: calc(var(--toast-gap) + 1px);
+    }
+
+    [data-position^="top"] & {
+      --toast-direction: 1;
+
+      top: 0;
+      bottom: auto;
+      transform-origin: top center;
+
+      &::after {
+        top: auto;
+        bottom: 100%;
+      }
+    }
+
+    &[data-expanded] {
+      transform:
+        translateX(var(--toast-swipe-movement-x))
+        translateY(calc(var(--toast-expanded-y) + var(--toast-swipe-movement-y)));
+      height: var(--toast-height);
+    }
+
+    &[data-swiping] {
+      transition: none;
+    }
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      transform: translateY(calc(var(--toast-direction) * -150%));
+    }
+
+    &[data-limited] {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      opacity: 0;
+
+      &[data-swipe-direction="up"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) - 150%));
+      }
+
+      &[data-swipe-direction="down"] {
+        transform: translateY(calc(var(--toast-swipe-movement-y) + 150%));
+      }
+
+      &[data-swipe-direction="left"] {
+        transform:
+          translateX(calc(var(--toast-swipe-movement-x) - 150%))
+          translateY(var(--toast-expanded-y));
+      }
+
+      &[data-swipe-direction="right"] {
+        transform:
+          translateX(calc(var(--toast-swipe-movement-x) + 150%))
+          translateY(var(--toast-expanded-y));
+      }
+    }
+
+    &-content {
+      @include flex.row($gap: 0.75rem, $yAlign: top);
+
+      overflow: hidden;
+      transition: opacity 250ms;
+
+      &[data-behind] {
+        opacity: 0;
+      }
+
+      &[data-expanded] {
+        opacity: 1;
+      }
+    }
+
+    &-icon {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      height: var(--lx-line-height-small);
+
+      svg {
+        display: block;
+        width: var(--toast-icon-size);
+        height: var(--toast-icon-size);
+      }
+
+      [data-type="danger"] & {
+        color: var(--lx-color-red-bg);
+      }
+
+      [data-type="warning"] & {
+        color: var(--lx-color-orange-bg);
+      }
+
+      [data-type="success"] & {
+        color: var(--lx-color-green-bg);
+      }
+
+      [data-type="info"] & {
+        color: var(--lx-color-blue-bg);
+      }
+    }
+
+    &-text {
+      @include flex.column($gap: 0.125rem);
+
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    &-title {
+      @include text.small($bold: true);
+      @include text.max-lines(2);
+
+      margin: 0;
+      color: var(--lx-color-text-header);
+    }
+
+    &-description {
+      @include text.small;
+      @include text.max-lines(12);
+
+      margin: 0;
+      color: var(--lx-color-text-body);
+    }
+
+    &-custom {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    &-action {
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    &-close {
+      flex-shrink: 0;
+      margin: -0.25rem -0.5rem -0.25rem 0;
+    }
+  }
+}

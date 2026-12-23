@@ -294,6 +294,45 @@ The theme's `skeletonAnimation` sets the animation: `pulse` fades skeletons in a
 Every skeleton animates in sync, however late it mounts and whichever provider started the load.
 The animation is disabled when the user prefers reduced motion.
 
+## Toasts
+
+Wrap your app once in `ToastProvider`, then call `toast` from anywhere, including code outside React components.
+
+```tsx
+import { toast, ToastProvider } from '@ianpaschal/larix-ui';
+
+const App = () => (
+  <ToastProvider>
+    <Routes />
+  </ToastProvider>
+);
+
+toast.success('Saved changes!');
+toast.error('Error', { description: 'Please check the form for errors.' });
+```
+
+`toast.success`, `toast.info`, `toast.warning` and `toast.error` each take a title and optional `description`, `icon`, `timeout` and `action`.
+An `action` adds a button, such as "Undo", which calls its `onClick` and closes the toast.
+Each sets the toast's intent (`success`, `info`, `warning` or `danger`), which picks its icon and default timeout; a `timeout` of `0` keeps the toast open until it is closed.
+They return the toast's ID, which `toast.close` takes; call `toast.close()` without an ID to close every toast.
+
+`toast.custom` renders your own content inside the toast, which still stacks, swipes and times out like any other.
+Its render function receives the toast's `id` and a `close` function.
+
+```tsx
+toast.custom(({ close }) => (
+  <PairingsReady onView={close} />
+), { timeout: 0 });
+```
+
+`dismissible` adds a close button to every toast, and `glass` makes their background translucent and blurred.
+
+Toasts stack with the newest in front and older ones peeking out behind it; hovering the stack expands it.
+`position` sets where the stack sits: `top-left`, `top-center`, `top-right`, `bottom-left`, `bottom-center` or `bottom-right`, the default.
+`limit` sets how many are shown at once, and defaults to `3`; the oldest toast makes room for a new one.
+Only the toasts themselves take pointer events, so the area around them stays clickable.
+Toasts can be swiped toward the edge and side they sit on to dismiss them.
+
 ## Sizes, Radii and Type
 
 Themes only set colors and surface effects. Sizes, corner radii and type sizes belong to the app, not to a theme, so switching themes never changes the layout. They are CSS custom properties on `:root`, and each one can be changed on its own.

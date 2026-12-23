@@ -1,0 +1,9 @@
+export declare const toast: string;
+export declare const toastAction: string;
+export declare const toastClose: string;
+export declare const toastContent: string;
+export declare const toastCustom: string;
+export declare const toastDescription: string;
+export declare const toastIcon: string;
+export declare const toastText: string;
+export declare const toastTitle: string;
