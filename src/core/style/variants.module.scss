@@ -1,4 +1,5 @@
 @use "./layers";
+@use "./motion";
 @use "./text";
 
 $intents: "primary", "secondary", "danger", "warning", "info", "success";
@@ -10,9 +11,7 @@ $sides: "top", "right", "bottom", "left";
   border-color: transparent;
   border-width: var(--lx-border-width);
 
-  transition-timing-function: ease;
-  transition-duration: 200ms;
-  transition-property: color, background-color, border, box-shadow;
+  @include motion.normal(color, background-color, border, box-shadow);
 }
 
 @mixin interactive($variant: "solid") {

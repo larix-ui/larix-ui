@@ -15,7 +15,7 @@
   .tabs-panel-content {
     width: 100%;
     height: 100%;
-    animation: tabs-fade-in 0.2s ease;
+    animation: tabs-fade-in var(--lx-duration-normal) var(--lx-easing);
   }
 
   @keyframes tabs-fade-in {

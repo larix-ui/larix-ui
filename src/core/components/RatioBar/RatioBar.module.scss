@@ -1,5 +1,6 @@
 @use "../../style/layers";
 @use "../../style/flex";
+@use "../../style/motion";
 
 @layer components {
   .ratio-bar {
@@ -15,10 +16,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-
       border-radius: 4px;
 
-      transition: flex 250ms ease;
+      @include motion.normal(flex);
     }
   }
 }

@@ -1,4 +1,5 @@
 @use "../../../core/style/layers";
+@use "../../../core/style/motion";
 
 @layer components {
   .chart-ratio {
@@ -17,7 +18,7 @@
     }
 
     &-segment {
-      transition: opacity 150ms;
+      @include motion.fast(opacity);
 
       &[data-dimmed] {
         opacity: 0.4;

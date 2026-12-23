@@ -1,0 +1,26 @@
+@use "sass:list";
+
+/**
+ * Each speed uses one duration token with the shared easing. Pass the properties to transition.
+ */
+@mixin -transition($duration, $properties...) {
+  $transitions: ();
+
+  @each $property in $properties {
+    $transitions: list.append($transitions, $property $duration var(--lx-easing), $separator: comma);
+  }
+
+  transition: $transitions;
+}
+
+@mixin fast($properties...) {
+  @include -transition(var(--lx-duration-fast), $properties...);
+}
+
+@mixin normal($properties...) {
+  @include -transition(var(--lx-duration-normal), $properties...);
+}
+
+@mixin slow($properties...) {
+  @include -transition(var(--lx-duration-slow), $properties...);
+}

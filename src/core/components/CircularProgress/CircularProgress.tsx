@@ -69,7 +69,7 @@ export const CircularProgress = ({
             strokeWidth="50"
             strokeDasharray={dasharray}
             transform="rotate(-90 50 50)"
-            style={{ transition: 'stroke-dasharray 0.4s ease' }}
+            style={{ transition: 'stroke-dasharray var(--lx-duration-slow) var(--lx-easing)' }}
           />
         </g>
       </svg>

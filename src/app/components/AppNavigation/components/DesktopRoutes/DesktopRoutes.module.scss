@@ -1,4 +1,5 @@
 @use "../../../../../core/style/layers";
+@use "../../../../../core/style/motion";
 
 @layer components {
   .desktop-routes {
@@ -28,12 +29,11 @@
 
     &-children-icon {
       display: block;
-
       width: 1rem;
       height: 1rem;
       margin-left: auto;
 
-      transition: transform 0.2s ease;
+      @include motion.normal(transform);
 
       svg {
         width: 100%;
@@ -57,8 +57,8 @@
       padding: 0.5rem;
 
       transition:
-        opacity calc(var(--duration) * 0.5) ease,
-        transform var(--duration) var(--easing);
+        opacity calc(var(--lx-duration-slow) * 0.5) var(--lx-easing),
+        transform var(--lx-duration-slow) var(--lx-easing);
 
       &[data-starting-style],
       &[data-ending-style] {
@@ -94,16 +94,11 @@
     }
 
     &-positioner {
-      --easing: cubic-bezier(0.22, 1, 0.36, 1);
-      --duration: 0.35s;
-
       width: var(--positioner-width);
       max-width: var(--available-width);
       height: var(--positioner-height);
 
-      transition-timing-function: var(--easing);
-      transition-duration: var(--duration);
-      transition-property: top, left, right, bottom;
+      @include motion.slow(top, left, right, bottom);
 
       &::before {
         content: "";
@@ -155,9 +150,7 @@
       outline: var(--lx-border-width) solid var(--lx-color-card-border);
       outline-offset: calc(var(--lx-border-width) * -1);
 
-      transition-timing-function: var(--easing);
-      transition-duration: var(--duration);
-      transition-property: opacity, transform, width, height;
+      @include motion.slow(opacity, transform, width, height);
 
       &[data-starting-style],
       &[data-ending-style] {
@@ -166,8 +159,7 @@
       }
 
       &[data-ending-style] {
-        transition-timing-function: ease;
-        transition-duration: 0.15s;
+        transition-duration: var(--lx-duration-fast);
       }
     }
   }

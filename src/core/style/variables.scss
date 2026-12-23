@@ -290,6 +290,12 @@
     --lx-border-radius-wide: 0.5rem;
     --lx-border-radius-round: 100%;
 
+    // Transitions
+    --lx-duration-fast: 150ms;
+    --lx-duration-normal: 200ms;
+    --lx-duration-slow: 450ms;
+    --lx-easing: cubic-bezier(0.32, 0.72, 0, 1);
+
     // Typography
     --lx-font-size-h1: 1.5rem;
     --lx-font-size-h2: 1.25rem;

@@ -1,5 +1,6 @@
 @use "../../../../../core/style/layers";
 @use "../../../../../core/style/flex";
+@use "../../../../../core/style/motion";
 
 @layer components {
   .mobile-routes {
@@ -29,7 +30,7 @@
         justify-content: center;
 
         &-chevron {
-          transition: transform 150ms ease-out;
+          @include motion.fast(transform);
 
           [data-panel-open] > & {
             transform: rotate(90deg);
@@ -46,7 +47,8 @@
         overflow-y: hidden;
         height: var(--accordion-panel-height);
         margin-left: 1rem;
-        transition: height 150ms ease-out;
+
+        @include motion.fast(height);
 
         &[data-starting-style],
         &[data-ending-style] {

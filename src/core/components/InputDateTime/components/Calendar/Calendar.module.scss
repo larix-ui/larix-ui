@@ -36,11 +36,11 @@
         font-weight: 500;
 
         &[data-direction="right"] {
-          animation: calendar-slide-from-right 150ms ease-out;
+          animation: calendar-slide-from-right var(--lx-duration-fast) var(--lx-easing);
         }
 
         &[data-direction="left"] {
-          animation: calendar-slide-from-left 150ms ease-out;
+          animation: calendar-slide-from-left var(--lx-duration-fast) var(--lx-easing);
         }
       }
 
@@ -60,11 +60,11 @@
       justify-items: center;
 
       &[data-direction="right"] {
-        animation: calendar-slide-from-right 150ms ease-out;
+        animation: calendar-slide-from-right var(--lx-duration-fast) var(--lx-easing);
       }
 
       &[data-direction="left"] {
-        animation: calendar-slide-from-left 150ms ease-out;
+        animation: calendar-slide-from-left var(--lx-duration-fast) var(--lx-easing);
       }
 
       &-day {

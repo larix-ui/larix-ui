@@ -1,5 +1,6 @@
 @use "../../../../../core/style/layers";
 @use "../../../../../core/style/flex";
+@use "../../../../../core/style/motion";
 
 @layer components {
   .mobile-navigation {
@@ -12,7 +13,7 @@
 
       background-color: var(--lx-modal-backdrop-bg);
 
-      transition: opacity 0.3s ease;
+      @include motion.slow(opacity);
 
       &[data-starting-style],
       &[data-ending-style] {
@@ -37,7 +38,7 @@
       width: 20rem;
       max-width: calc(100vw - 2rem);
 
-      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      @include motion.slow(transform);
 
       &[data-starting-style],
       &[data-ending-style] {

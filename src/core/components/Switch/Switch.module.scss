@@ -1,4 +1,5 @@
 @use "../../style/layers";
+@use "../../style/motion";
 @use "../../style/sizes";
 @use "../../style/text";
 
@@ -44,7 +45,7 @@
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        transition: background-color 150ms ease-in-out;
+        @include motion.fast(background-color);
       }
     }
 
@@ -66,7 +67,7 @@
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        transition: left 150ms ease-in-out, background-color 150ms ease-in-out;
+        @include motion.fast(left, background-color);
       }
     }
   }

@@ -1,4 +1,5 @@
 @use "../../style/layers";
+@use "../../style/motion";
 
 @layer components {
   .image-viewer {
@@ -26,7 +27,7 @@
       object-fit: cover;
       object-position: center;
 
-      transition: opacity 500ms ease;
+      @include motion.slow(opacity);
     }
   }
 }

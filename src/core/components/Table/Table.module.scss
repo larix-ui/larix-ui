@@ -1,5 +1,6 @@
 @use "../../style/layers";
 @use "../../style/flex";
+@use "../../style/motion";
 @use "../../style/text";
 
 @mixin row-text {
@@ -108,7 +109,7 @@
       opacity: 0;
       background-image: linear-gradient(to bottom, var(--black-a1), rgb(0 0 0 / 0%));
 
-      transition: opacity 500ms ease-in-out;
+      @include motion.slow(opacity);
 
       &[data-visible="true"] {
         opacity: 1;

@@ -1,9 +1,10 @@
 @use "../../../core/style/layers";
+@use "../../../core/style/motion";
 
 @layer components {
   .chart-bar {
     &-bar {
-      transition: opacity 150ms;
+      @include motion.fast(opacity);
 
       &[data-dimmed] {
         opacity: 0.4;
@@ -18,7 +19,7 @@
       stroke-linecap: round;
       stroke-width: 1.5;
 
-      transition: opacity 150ms;
+      @include motion.fast(opacity);
 
       &[data-dimmed] {
         opacity: 0.4;
