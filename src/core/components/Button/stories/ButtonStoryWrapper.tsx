@@ -2,6 +2,7 @@ import { ReactElement } from 'react';
 import clsx from 'clsx';
 
 import { lx } from '../../../utils/lx';
+import { Text } from '../../Text';
 import { Button, ButtonProps } from '../Button';
 
 import styles from './ButtonStoryWrapper.module.scss';
@@ -14,9 +15,9 @@ export const ButtonStoryWrapper = (
 ): ReactElement => (
   <div className={styles.buttonStoryWrapper}>
     <div className={styles.buttonStoryWrapperLabelsX}>
-      <h2 className={styles.buttonStoryWrapperLabelHeader}>
+      <Text as="h2" className={styles.buttonStoryWrapperLabelHeader}>
         Variant
-      </h2>
+      </Text>
       {VARIANTS.map((variant) => (
         <span key={variant} className={clsx(lx({
           variant: 'shaded',
@@ -26,9 +27,9 @@ export const ButtonStoryWrapper = (
       ))}
     </div>
     <div className={styles.buttonStoryWrapperLabelsY}>
-      <h2 className={styles.buttonStoryWrapperLabelHeader}>
+      <Text as="h2" className={styles.buttonStoryWrapperLabelHeader}>
         Intent
-      </h2>
+      </Text>
       {INTENTS.map((intent) => (
         <span key={intent} className={clsx(lx({
           variant: 'shaded',

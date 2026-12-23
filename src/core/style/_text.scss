@@ -43,26 +43,6 @@
   }
 }
 
-@mixin large($bold: false, $muted: false, $link: false) {
-  @include shared;
-
-  font-size: 1.5rem;
-  line-height: 2rem;
-
-  @if $bold == true {
-    font-weight: 500;
-  }
-
-  @if $muted == true {
-    font-weight: 300;
-    color: var(--lx-color-text-muted);
-  }
-
-  @if $link == true {
-    color: var(--lx-color-text-link);
-  }
-}
-
 // - `text.uiBold` 0.875rem x 1.25rem, 700
 // - `text.uiMuted` 0.875rem x 1.25rem, 700
 // - `text.normal` 0.875rem, muted color

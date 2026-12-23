@@ -3,9 +3,9 @@
  * the same while it is written and once it is shown.
  */
 @mixin content {
-  font-size: var(--lx-font-size-normal);
+  font-size: var(--lx-font-size-p);
   font-weight: 300;
-  line-height: 1.6;
+  line-height: var(--lx-line-height-p);
   overflow-wrap: anywhere;
 
   // The base styles give these a fixed size, so they would not follow the size set here
@@ -24,6 +24,17 @@
   strong,
   b {
     font-weight: 600;
+  }
+
+  @for $level from 1 through 4 {
+    h#{$level} {
+      margin: 0;
+
+      font-size: var(--lx-font-size-h#{$level});
+      font-weight: 500;
+      line-height: var(--lx-line-height-h#{$level});
+      color: var(--lx-color-text-header);
+    }
   }
 
   > :first-child {

@@ -1,0 +1,1 @@
+export const SKELETON_PULSE_DURATION_MS = 1600;

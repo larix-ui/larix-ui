@@ -7,6 +7,8 @@ export const dark: Theme = {
   shadowStrength: 0.3,
   glassOpacity: 0.6,
   glassBlur: 14,
+  skeletonAnimation: 'pulse',
+  skeletonTextProportion: 0.6,
   surface: {
     glass: {
       bg: '#141414',
@@ -17,6 +19,9 @@ export const dark: Theme = {
     card: {
       bg: '#191919', // Radix Gray 2 Dark
       border: '#222222', // Radix Gray 3 Dark
+    },
+    skeleton: {
+      bg: '#EEEEEE3D',
     },
 
     // highlight: {

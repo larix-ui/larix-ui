@@ -1,0 +1,51 @@
+@use "../../style/layers";
+
+@layer components {
+  .skeleton {
+    display: block;
+    flex-shrink: 0;
+
+    max-width: 100%;
+
+    /* The middle third holds the wave's highlight. The pulse keeps it out of view, and the wave
+     * sweeps it across by moving the background.
+     */
+    background-image:
+      linear-gradient(
+        90deg,
+        var(--lx-color-skeleton-bg) 33.3%,
+        color-mix(in srgb, var(--lx-color-skeleton-bg), transparent 60%) 50%,
+        var(--lx-color-skeleton-bg) 66.7%
+      );
+    background-position: 0 0;
+    background-size: 300% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation-name: var(--lx-skeleton-animation);
+      animation-iteration-count: infinite;
+    }
+  }
+
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      animation-timing-function: ease-in-out;
+    }
+
+    50% {
+      opacity: 0.4;
+      animation-timing-function: ease-in-out;
+    }
+  }
+
+  @keyframes skeleton-wave {
+    from {
+      background-position: 100% 0;
+    }
+
+    to {
+      background-position: 0 0;
+    }
+  }
+}

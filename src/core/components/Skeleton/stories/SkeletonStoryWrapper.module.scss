@@ -1,0 +1,32 @@
+@use "../../../style/layers";
+
+@layer components {
+  .skeleton-story-wrapper {
+    --inner-spacing: 1rem;
+
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    gap: var(--inner-spacing) 3rem;
+
+    &-label-header {
+      grid-column: 1/-1;
+      text-align: center;
+    }
+
+    &-label {
+      display: block;
+      justify-self: center;
+
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.25rem;
+
+      font-family: Menlo, Courier, monospace;
+      font-size: 0.625rem;
+      text-align: center;
+    }
+
+    &-skeleton {
+      justify-self: center;
+    }
+  }
+}

@@ -12,6 +12,11 @@ export type Theme = {
   shadowStrength: number;
   glassOpacity: number;
   glassBlur: number;
+
+  skeletonAnimation: 'pulse' | 'wave';
+
+  /** Height of a skeleton text line as a proportion of the line height, from 0 to 1. */
+  skeletonTextProportion: number;
   colors: Record<ThemeColor, {
     bg: string;
     text: string;
@@ -27,6 +32,9 @@ export type Theme = {
     card: {
       bg: string;
       border: string;
+    };
+    skeleton: {
+      bg: string;
     };
   };
   text: {

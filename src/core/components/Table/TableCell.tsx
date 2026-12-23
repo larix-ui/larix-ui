@@ -2,6 +2,7 @@ import { isValidElement, ReactElement } from 'react';
 import clsx from 'clsx';
 
 import { lx } from '../../utils/lx';
+import { Text } from '../Text';
 import {
   CellPosition,
   ColumnDef,
@@ -29,9 +30,9 @@ export const TableCell = <T extends RowData>({
     if (isHeader) {
       if (column.renderHeader) {
         const el = column.renderHeader();
-        return isValidElement(el) ? el : <h3>{el}</h3>;
+        return isValidElement(el) ? el : <Text as="h3">{el}</Text>;
       }
-      return <h3>{column?.label ?? ''}</h3>;
+      return <Text as="h3">{column?.label ?? ''}</Text>;
     } else {
       if (column.renderCell) {
         const el = column.renderCell(row, position);

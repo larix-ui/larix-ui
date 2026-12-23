@@ -1,0 +1,15 @@
+@use "../../style/layers";
+
+@layer components {
+  .skeleton-lines {
+    &-line {
+      display: flex;
+      align-items: center;
+      height: 1lh;
+    }
+
+    &-skeleton {
+      height: calc(1lh * var(--lx-skeleton-text-proportion));
+    }
+  }
+}

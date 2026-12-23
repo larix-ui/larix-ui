@@ -15,7 +15,7 @@ export const ELEMENT_INTENTS = [
   'info',
 ] as const;
 
-export type ElementCorners = 'tight' | 'normal' | 'wide';
+export type ElementCorners = 'tight' | 'normal' | 'wide' | 'round';
 
 export type ElementIntent = (typeof ELEMENT_INTENTS)[number];
 

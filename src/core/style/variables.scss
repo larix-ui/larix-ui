@@ -27,6 +27,7 @@
     --lx-color-card-border: #E8E8E8;
     --lx-color-glass-bg: #F9F9F9;
     --lx-color-page-bg: #F9F9F9;
+    --lx-color-skeleton-bg: #20202019;
     --lx-color-text-body: #646464;
     --lx-color-text-header: #202020;
     --lx-color-text-link: #0D74CE;
@@ -36,6 +37,8 @@
     --lx-shadow-strength: 0.05;
     --lx-glass-opacity: 0.6;
     --lx-glass-blur: 14px;
+    --lx-skeleton-animation: lx-skeleton-pulse;
+    --lx-skeleton-text-proportion: 0.6;
     --lx-scroll-indicator-shadow: rgb(0 0 0 / 4%);
     --lx-modal-backdrop-bg: rgb(0 0 0 / 45%);
     --lx-modal-backdrop-nested-bg: rgb(0 0 0 / 22.5%);
@@ -288,11 +291,21 @@
     --lx-border-radius-round: 100%;
 
     // Typography
+    --lx-font-size-h1: 1.5rem;
+    --lx-font-size-h2: 1.25rem;
+    --lx-font-size-h3: 1rem;
+    --lx-font-size-h4: 0.875rem;
     --lx-font-size-large: 1.125rem;
     --lx-font-size-normal: 1rem;
+    --lx-font-size-p: 1rem;
     --lx-font-size-small: 0.875rem;
+    --lx-line-height-h1: 1.75rem;
+    --lx-line-height-h2: 1.5rem;
+    --lx-line-height-h3: 1.5rem;
+    --lx-line-height-h4: 1.25rem;
     --lx-line-height-large: 1.75rem;
     --lx-line-height-normal: 1.5rem;
+    --lx-line-height-p: 1.625rem;
     --lx-line-height-small: 1.25rem;
   }
 
@@ -304,9 +317,11 @@
     :root {
       --lx-font-size-large: 1rem;
       --lx-font-size-normal: 0.875rem;
+      --lx-font-size-p: 0.875rem;
       --lx-font-size-small: 0.75rem;
       --lx-line-height-large: 1.5rem;
       --lx-line-height-normal: 1.25rem;
+      --lx-line-height-p: 1.375rem;
       --lx-line-height-small: 1rem;
       --lx-modal-padding: calc(1.5rem - var(--lx-border-width));
       --lx-page-padding: 1rem;
