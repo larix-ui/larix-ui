@@ -16,6 +16,14 @@
     width: 100%;
     height: 100%;
 
+    transition-timing-function: ease;
+    transition-duration: 200ms;
+    transition-property: box-shadow;
+
+    &:has(> .scroll-area-viewport:focus-visible) {
+      box-shadow: 0 0 0 var(--focus-width) var(--color-ghost-secondary-focus-outline);
+    }
+
     &-viewport {
       scroll-padding-top: var(--scroll-area-scroll-padding-top, 0);
       flex: 1;
@@ -66,6 +74,10 @@
         background-size:
           100% min(var(--shadow-size), var(--scroll-area-overflow-y-end, var(--shadow-size))),
           min(var(--shadow-size), var(--scroll-area-overflow-x-end, var(--shadow-size))) 100%;
+      }
+
+      &:focus-visible {
+        outline: none;
       }
 
       .scroll-area:not([data-overflow-style="shadow"]) > & {
