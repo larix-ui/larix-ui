@@ -1,4 +1,5 @@
 @use "../../style/layers";
+@use "../../style/motion";
 @use "../../style/text";
 
 @layer components {
@@ -20,7 +21,7 @@
 
     color: var(--lx-color-text-muted);
 
-    transition: border-color 150ms, background-color 150ms;
+    @include motion.fast(border-color, background-color);
 
     &[data-dragging] {
       border-color: var(--lx-color-accent-text);

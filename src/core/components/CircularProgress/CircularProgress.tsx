@@ -61,6 +61,7 @@ export const CircularProgress = ({
             style={{ fill: 'var(--lx-color-shaded-secondary-bg)' }}
           />
           <circle
+            className={styles.circularProgressValue}
             cx="50"
             cy="50"
             r="25"
@@ -69,7 +70,6 @@ export const CircularProgress = ({
             strokeWidth="50"
             strokeDasharray={dasharray}
             transform="rotate(-90 50 50)"
-            style={{ transition: 'stroke-dasharray 0.4s ease' }}
           />
         </g>
       </svg>

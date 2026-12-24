@@ -1,5 +1,6 @@
 @use "../../style/layers";
 @use "../../style/flex";
+@use "../../style/motion";
 @use "../../style/text";
 @use "../../style/shadows";
 
@@ -14,7 +15,7 @@
       background-color: var(--lx-modal-backdrop-bg);
       backdrop-filter: blur(1.5px);
 
-      transition: opacity 150ms;
+      @include motion.fast(opacity);
 
       &[data-starting-style],
       &[data-ending-style] {
@@ -57,10 +58,7 @@
 
       outline: none;
 
-      transition:
-        transform 150ms cubic-bezier(0.32, 0.72, 0, 1),
-        opacity 150ms,
-        min-height 150ms cubic-bezier(0.32, 0.72, 0, 1);
+      @include motion.fast(transform, opacity, min-height);
 
       &[data-expanded] {
         min-height: var(--search-panel-max-height);

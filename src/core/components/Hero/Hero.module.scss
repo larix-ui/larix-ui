@@ -38,7 +38,7 @@
     background-position: center center;
     background-size: cover;
 
-    animation: hero-fade-in 0.6s ease-out both;
+    animation: hero-fade-in 0.6s var(--lx-easing) both;
 
     &-content {
       flex: 1;
@@ -52,7 +52,7 @@
         color: var(--hero-color, var(--lx-color-text-header));
 
         // Stagger children in with a rise animation:
-        animation: hero-rise 0.6s ease-out both;
+        animation: hero-rise 0.6s var(--lx-easing) both;
       }
 
       @include flex.column($gap: 1rem, $yAlign: center);

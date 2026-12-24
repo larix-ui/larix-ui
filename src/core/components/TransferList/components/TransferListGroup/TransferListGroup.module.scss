@@ -1,5 +1,6 @@
 @use "../../../../style/layers";
 @use "../../../../style/flex";
+@use "../../../../style/motion";
 @use "../../../../style/text";
 
 @layer components {
@@ -61,7 +62,8 @@
       &-panel {
         overflow: hidden;
         height: var(--collapsible-panel-height);
-        transition: height 150ms ease-in-out;
+
+        @include motion.fast(height);
 
         &[data-starting-style],
         &[data-ending-style] {

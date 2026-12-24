@@ -1,4 +1,5 @@
 @use "../../../../style/layers";
+@use "../../../../style/motion";
 
 @layer components {
   .tabs-list {
@@ -39,7 +40,7 @@
 
       width: var(--active-tab-width);
 
-      transition: left 150ms ease, width 150ms ease;
+      @include motion.fast(left, width);
 
       [data-as-footer] & {
         background-color: var(--lx-color-ghost-secondary-bg-hover);

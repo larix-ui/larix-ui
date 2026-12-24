@@ -1,4 +1,5 @@
 @use "../../../../../core/style/layers";
+@use "../../../../../core/style/motion";
 
 @layer components {
   .app-logo {
@@ -22,7 +23,8 @@
     svg {
       color: var(--lx-color-text-header);
       fill: var(--lx-color-text-header);
-      transition: all 150ms ease;
+
+      @include motion.fast(all);
     }
 
     svg {

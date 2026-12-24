@@ -1,5 +1,6 @@
 @use "../../../../../core/style/layers";
 @use "../../../../../core/style/flex";
+@use "../../../../../core/style/motion";
 
 @layer components {
   .route-item {
@@ -39,7 +40,7 @@
       opacity: 0;
       background-color: var(--lx-color-solid-primary-bg);
 
-      transition: opacity 150ms ease-out, background-color 150ms ease-out;
+      @include motion.fast(opacity, background-color);
 
       &[data-visible="true"] {
         opacity: 1;

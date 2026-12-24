@@ -366,6 +366,8 @@ To change them, set them on `:root` in any stylesheet. The defaults are in the l
 | `--lx-line-height-h1` to `--lx-line-height-h4` | `1.75rem`, `1.5rem`, `1.5rem`, `1.25rem` | Line heights matching each heading level. |
 | `--lx-border-width`, `--lx-focus-width` | `1px`, `3px` | Borders and focus rings. |
 | `--lx-page-padding`, `--lx-modal-padding` | `0.5rem`, `1rem` | Space around pages and inside modals. |
+| `--lx-duration-fast`, `--lx-duration-normal`, `--lx-duration-slow` | `150ms`, `200ms`, `450ms` | Transition lengths. Fast for small controls and popups, normal for variants and indicators, slow for drawers and navigation. |
+| `--lx-easing` | `cubic-bezier(0.32, 0.72, 0, 1)` | Transition curve, shared by every speed. |
 
 From 480px wide, the library makes text one step smaller and gives pages and modals more padding. This will change in the next major release: those wider values become the defaults, and apps that want larger text on small screens add their own media query.
 

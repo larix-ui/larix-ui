@@ -40,10 +40,10 @@
      */
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        background-color 200ms ease,
-        border-color 200ms ease,
-        border-left-width 0s linear 200ms,
-        border-top-width 0s linear 200ms;
+        background-color var(--lx-duration-normal) var(--lx-easing),
+        border-color var(--lx-duration-normal) var(--lx-easing),
+        border-left-width 0s linear var(--lx-duration-normal),
+        border-top-width 0s linear var(--lx-duration-normal);
     }
   }
 
@@ -56,8 +56,8 @@
      */
     @media (prefers-reduced-motion: no-preference) {
       transition:
-        background-color 200ms ease,
-        border-color 200ms ease,
+        background-color var(--lx-duration-normal) var(--lx-easing),
+        border-color var(--lx-duration-normal) var(--lx-easing),
         border-left-width 0s linear 0s,
         border-top-width 0s linear 0s;
     }
