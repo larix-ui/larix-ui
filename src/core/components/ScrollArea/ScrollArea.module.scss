@@ -7,6 +7,12 @@
     --size: 0.375rem;
     --margin: calc((1rem - var(--size)) / 2);
 
+    /* Reset so that a nested scroll area doesn't inherit the offsets of the one around it. */
+    --scroll-area-offset-top: 0px;
+    --scroll-area-offset-right: 0px;
+    --scroll-area-offset-bottom: 0px;
+    --scroll-area-offset-left: 0px;
+
     position: relative;
 
     overflow: hidden;
