@@ -9,7 +9,7 @@ export const daybreak: Theme = {
   glassOpacity: 0.6,
   glassBlur: 14,
   skeletonAnimation: 'pulse',
-  skeletonTextProportion: 0.6,
+  skeletonTextProportion: 0.75,
   surface: {
     glass: {
       bg: brandSecondary(95),
