@@ -1,12 +1,32 @@
+@use "../../style/flex";
 @use "../../style/layers";
 
 @layer components {
   .card {
     overflow: hidden;
-    padding: var(--lx-modal-padding);
 
-    &[data-disable-padding] {
-      padding: 0;
+    &-header {
+      @include flex.row($gap: 1rem, $yAlign: center);
+
+      padding: calc(1rem - var(--lx-border-width)) var(--lx-modal-padding);
+
+      &-actions {
+        @include flex.row($gap: 0.5rem, $yAlign: center);
+
+        margin-inline-start: auto;
+      }
+    }
+
+    &-content {
+      &[data-padding="true"] {
+        padding: var(--lx-modal-padding);
+      }
+    }
+
+    &-footer {
+      @include flex.row($gap: 0.5rem, $xAlign: right, $yAlign: center);
+
+      padding: 1rem var(--lx-modal-padding);
     }
   }
 }

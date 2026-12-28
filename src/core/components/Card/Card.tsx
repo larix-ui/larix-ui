@@ -1,33 +1,68 @@
-import { ComponentPropsWithoutRef, ReactElement } from 'react';
-import clsx from 'clsx';
+import {
+  ComponentPropsWithoutRef,
+  ReactElement,
+  ReactNode,
+} from 'react';
 
-import { ElementElevation } from '../../types';
+import { ElementCorners, ElementElevation } from '../../types';
 import { lx } from '../../utils/lx';
+import { LoadingContextProvider } from '../LoadingProvider/LoadingProvider.context';
+import { Text } from '../Text';
 
 import styles from './Card.module.scss';
 
-export interface CardProps extends ComponentPropsWithoutRef<'div'> {
+export interface CardProps extends Omit<ComponentPropsWithoutRef<'div'>, 'title'> {
+  border?: boolean;
+  corners?: ElementCorners;
   disablePadding?: boolean;
   elevation?: ElementElevation;
+  footerActions?: ReactNode;
+  headerActions?: ReactNode;
+
+  /** Strings are always shown, even while loading. Use a `Text` element for a title which loads. */
+  title?: ReactNode;
 }
 
 export const Card = ({
+  border = true,
   children,
   className,
+  corners = 'normal',
   disablePadding = false,
   elevation = 1,
+  footerActions,
+  headerActions,
+  title,
   ...props
 }: CardProps): ReactElement => (
   <div
     {...props}
-    className={clsx(lx({
+    className={lx({
       variant: 'surface',
       elevation,
-      border: true,
-      corners: 'normal',
-    }), styles.card, className)}
-    data-disable-padding={disablePadding || undefined}
+      border,
+      corners,
+    }, styles.card, className)}
   >
-    {children}
+    {(title || headerActions) && (
+      <div className={lx({ border: border ? 'bottom' : undefined }, styles.cardHeader)}>
+        {typeof title === 'string' ? (
+          <LoadingContextProvider value={false}>
+            <Text as="h2">{title}</Text>
+          </LoadingContextProvider>
+        ) : title}
+        <div className={styles.cardHeaderActions}>
+          {headerActions}
+        </div>
+      </div>
+    )}
+    <div className={styles.cardContent} data-padding={!disablePadding}>
+      {children}
+    </div>
+    {footerActions && (
+      <div className={lx({ border: border ? 'top' : undefined }, styles.cardFooter)}>
+        {footerActions}
+      </div>
+    )}
   </div>
 );
