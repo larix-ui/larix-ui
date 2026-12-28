@@ -1,6 +1,33 @@
 @use "./variables";
 @use "./layers";
 
+/* Clears the browser's default spacing and control fonts. It sits in the lowest layer, so any other
+ * style overrides it.
+ */
+@layer reset {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+}
+
 @layer base {
   html,
   body {

@@ -61,6 +61,8 @@ They need no router: they show the current `location` and call `onNavigate` when
 
 `@ianpaschal/larix-ui/index.css` is the only stylesheet.
 It contains the design tokens, the reset and the styles of every component, including the add-on modules.
+The reset clears the browser's default margins on headings and text blocks, and makes form controls inherit their font.
+It is in the library's lowest layer, so any other style overrides it.
 
 ### Fonts
 
@@ -337,7 +339,7 @@ Toasts can be swiped toward the edge and side they sit on to dismiss them.
 
 Themes only set colors and surface effects. Sizes, corner radii and type sizes belong to the app, not to a theme, so switching themes never changes the layout. They are CSS custom properties on `:root`, and each one can be changed on its own.
 
-To change them, set them on `:root` in any stylesheet. The defaults are in the library's lowest layer, so your values win wherever they load, as long as they aren't in a layer of their own:
+To change them, set them on `:root` in any stylesheet. The defaults are in the library's `base` layer, so your values win wherever they load, as long as they aren't in a layer of their own:
 
 ```scss
 :root {
