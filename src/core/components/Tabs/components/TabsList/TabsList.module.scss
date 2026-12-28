@@ -17,19 +17,71 @@
 
     &-wrapper {
       --spacing: 0.25rem;
+      --tabs-list-size: var(--lx-size-normal);
+      --tabs-list-radius: 0px;
+      --tabs-list-border: 0px;
 
       display: flex;
       align-items: stretch;
-      padding: var(--spacing);
-      background-color: var(--lx-color-ghost-secondary-bg-hover);
+
+      box-sizing: border-box;
+      height: var(--tabs-list-size);
+      padding: calc(var(--spacing) - var(--tabs-list-border));
+
+      @include motion.normal(background-color, border-color, box-shadow);
+
+      &[data-border="true"] {
+        --tabs-list-border: var(--lx-border-width);
+      }
+
+      // A glass bar takes its background and border color from the glass variant instead:
+      &:not([data-glass="true"]) {
+        --variant-border: var(--lx-color-ghost-secondary-border);
+
+        background-color: var(--lx-color-ghost-secondary-bg-hover);
+      }
+
+      &[data-size="small"] {
+        --tabs-list-size: var(--lx-size-small);
+      }
+
+      &[data-size="large"] {
+        --tabs-list-size: var(--lx-size-large);
+      }
+
+      &[data-corners="tight"] {
+        --tabs-list-radius: var(--lx-border-radius-tight);
+      }
+
+      &[data-corners="normal"] {
+        --tabs-list-radius: var(--lx-border-radius-normal);
+      }
+
+      &[data-corners="wide"] {
+        --tabs-list-radius: var(--lx-border-radius-wide);
+      }
 
       &[data-as-footer] {
         --spacing: 0.5rem;
 
         width: 100%;
+        height: auto;
         padding: 0;
         background-color: unset;
       }
+    }
+
+    /* Inner items follow the bar's shape, inset by the bar's padding. */
+    &-wrapper:not([data-as-footer]) &-item {
+      border-radius: 0;
+    }
+
+    &-wrapper[data-corners]:not([data-as-footer], [data-rounded="true"]) &-item {
+      border-radius: max(var(--lx-border-radius-tight), var(--tabs-list-radius) - var(--spacing));
+    }
+
+    &-wrapper[data-rounded="true"]:not([data-as-footer]) &-item {
+      border-radius: calc(var(--tabs-list-size) / 2 - var(--spacing));
     }
 
     &-indicator {

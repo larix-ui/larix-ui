@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 
-import { TabsList } from './components/TabsList/TabsList';
+import { TabsList, TabsListProps } from './components/TabsList/TabsList';
 import { TabsPanel } from './components/TabsPanel/TabsPanel';
 import { Card } from '../Card';
 import { Tabs } from './Tabs';
@@ -85,9 +85,26 @@ const meta: Meta<typeof TabsList> = {
       control: 'boolean',
       description: 'Pin the tabs list as a page footer.',
     },
+    border: {
+      control: 'boolean',
+      description: 'Give the tabs list a visible border (not as a footer).',
+    },
+    corners: {
+      control: 'select',
+      options: [false, 'tight', 'normal', 'wide'],
+      description: 'Corner radius of the tabs list; its tabs follow it, inset by its padding.',
+    },
+    glass: {
+      control: 'boolean',
+      description: 'Make the tabs list background translucent and blurred (not as a footer).',
+    },
     iconOnly: {
       control: 'boolean',
       description: 'Show icons only, hiding text labels.',
+    },
+    rounded: {
+      control: 'boolean',
+      description: 'Make the tabs list and its tabs pill-shaped. Overrides corners.',
     },
     maxWidth: {
       control: 'number',
@@ -106,22 +123,69 @@ const meta: Meta<typeof TabsList> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const defaultArgs: TabsListProps = {
+  asFooter: false,
+  border: false,
+  corners: 'normal',
+  glass: false,
+  iconOnly: false,
+  rounded: false,
+  size: 'normal',
+};
+
+const renderWithPanel = (args: TabsListProps) => (
+  <Tabs defaultValue="overview" tabs={tabs}>
+    <TabsList {...args} />
+    <Card>
+      <TabsPanel />
+    </Card>
+  </Tabs>
+);
+
 export const Default: Story = {
   name: 'Default',
-  args: { iconOnly: false, asFooter: false },
+  args: { ...defaultArgs },
+  render: renderWithPanel,
+};
+
+export const Rounded: Story = {
+  name: 'Rounded',
+  args: { ...defaultArgs, rounded: true },
+  render: renderWithPanel,
+};
+
+export const Border: Story = {
+  name: 'Border',
+  args: { ...defaultArgs, border: true },
+  render: renderWithPanel,
+};
+
+export const Glass: Story = {
+  name: 'Glass',
+  args: { ...defaultArgs, glass: true },
+  parameters: {
+    layout: 'fullscreen',
+  },
   render: (args) => (
-    <Tabs defaultValue="overview" tabs={tabs}>
-      <TabsList {...args} />
-      <Card>
-        <TabsPanel />
-      </Card>
-    </Tabs>
+    <div style={{
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: '100vh',
+      backgroundImage: 'url(https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=1600&q=80)',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+    }}>
+      <Tabs defaultValue="overview" tabs={tabs}>
+        <TabsList {...args} />
+      </Tabs>
+    </div>
   ),
 };
 
 export const Footer: Story = {
   name: 'Footer',
-  args: { iconOnly: false, asFooter: true },
+  args: { ...defaultArgs, asFooter: true },
   render: (args) => (
     <Tabs defaultValue="overview" tabs={tabs}>
       <TabsList {...args} />

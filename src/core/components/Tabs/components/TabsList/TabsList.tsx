@@ -6,7 +6,7 @@ import {
 import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import clsx from 'clsx';
 
-import { ElementSize } from '../../../../types';
+import { ElementCorners, ElementSize } from '../../../../types';
 import { lx } from '../../../../utils';
 import { useTabsContext } from '../../Tabs.hooks';
 import { TabTrigger } from '../TabTrigger';
@@ -16,16 +16,24 @@ import styles from './TabsList.module.scss';
 
 export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof BaseTabs.List> {
   asFooter?: boolean;
+  border?: boolean;
+  corners?: boolean | ElementCorners;
+  glass?: boolean;
   iconOnly?: boolean;
   maxWidth?: number | string;
+  rounded?: boolean;
   size?: ElementSize;
 }
 
 export const TabsList = forwardRef<ElementRef<typeof BaseTabs.List>, TabsListProps>(({
   asFooter = false,
+  border = false,
   className,
+  corners = 'normal',
+  glass = false,
   iconOnly = false,
   maxWidth,
+  rounded = false,
   size = 'normal',
   ...props
 }, ref): ReactElement => {
@@ -34,10 +42,19 @@ export const TabsList = forwardRef<ElementRef<typeof BaseTabs.List>, TabsListPro
   return wrapFooter(
     <div
       className={clsx(lx({
-        corners: asFooter ? undefined : 'normal',
+        variant: glass && !asFooter ? 'surface' : undefined,
+        glass: glass && !asFooter,
+        border: border && !asFooter,
+        corners: asFooter ? undefined : corners,
+        rounded: asFooter ? undefined : rounded,
         size: asFooter ? 'large' : size,
       }), styles.tabsListWrapper, className)}
       data-as-footer={asFooter || undefined}
+      data-border={border}
+      data-corners={corners === true ? 'normal' : corners || undefined}
+      data-glass={glass}
+      data-rounded={rounded}
+      data-size={size}
     >
       <BaseTabs.List
         ref={ref}
@@ -50,7 +67,7 @@ export const TabsList = forwardRef<ElementRef<typeof BaseTabs.List>, TabsListPro
         {tabs.map(({ content: _, ...tab }) => (
           <TabTrigger
             key={tab.value}
-            className={clsx(lx({ variant: 'ghost', corners: 'tight' }))}
+            className={clsx(lx({ variant: 'ghost', corners: 'tight' }), styles.tabsListItem)}
             iconOnly={iconOnly}
             {...tab}
           />
@@ -59,7 +76,7 @@ export const TabsList = forwardRef<ElementRef<typeof BaseTabs.List>, TabsListPro
           variant: asFooter ? undefined : 'surface',
           corners: 'tight',
           elevation: asFooter ? undefined : 1,
-        }), styles.tabsListIndicator)} />
+        }), styles.tabsListIndicator, styles.tabsListItem)} />
       </BaseTabs.List>
     </div>,
   );
