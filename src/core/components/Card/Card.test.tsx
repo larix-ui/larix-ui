@@ -84,4 +84,23 @@ describe('Card', () => {
     expect(getContent(container).getAttribute('data-padding')).toBe('false');
     expect(container.innerHTML).toBe(paddedHtml.replace('data-padding="true"', 'data-padding="false"'));
   });
+
+  it('adds each class name to its own part only.', () => {
+    const { container } = render(
+      <Card
+        className="card"
+        classNameContent="content"
+        classNameFooter="footer"
+        classNameHeader="header"
+        footerActions="Footer"
+        title="Recent Results"
+      >
+        Content
+      </Card>,
+    );
+    expect([...container.getElementsByClassName('card')]).toEqual([container.firstElementChild]);
+    expect([...container.getElementsByClassName('content')]).toEqual([getContent(container)]);
+    expect([...container.getElementsByClassName('footer')]).toEqual([getFooter(container)]);
+    expect([...container.getElementsByClassName('header')]).toEqual([getHeader(container)]);
+  });
 });

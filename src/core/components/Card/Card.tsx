@@ -3,6 +3,7 @@ import {
   ReactElement,
   ReactNode,
 } from 'react';
+import clsx from 'clsx';
 
 import { ElementCorners, ElementElevation } from '../../types';
 import { lx } from '../../utils/lx';
@@ -13,6 +14,9 @@ import styles from './Card.module.scss';
 
 export interface CardProps extends Omit<ComponentPropsWithoutRef<'div'>, 'title'> {
   border?: boolean;
+  classNameContent?: string;
+  classNameFooter?: string;
+  classNameHeader?: string;
   corners?: ElementCorners;
   disablePadding?: boolean;
   elevation?: ElementElevation;
@@ -27,6 +31,9 @@ export const Card = ({
   border = true,
   children,
   className,
+  classNameContent,
+  classNameFooter,
+  classNameHeader,
   corners = 'normal',
   disablePadding = false,
   elevation = 1,
@@ -45,7 +52,7 @@ export const Card = ({
     }, styles.card, className)}
   >
     {(title || headerActions) && (
-      <div className={lx({ border: border ? 'bottom' : undefined }, styles.cardHeader)}>
+      <div className={lx({ border: border ? 'bottom' : undefined }, styles.cardHeader, classNameHeader)}>
         {typeof title === 'string' ? (
           <LoadingContextProvider value={false}>
             <Text as="h2">{title}</Text>
@@ -56,11 +63,11 @@ export const Card = ({
         </div>
       </div>
     )}
-    <div className={styles.cardContent} data-padding={!disablePadding}>
+    <div className={clsx(styles.cardContent, classNameContent)} data-padding={!disablePadding}>
       {children}
     </div>
     {footerActions && (
-      <div className={lx({ border: border ? 'top' : undefined }, styles.cardFooter)}>
+      <div className={lx({ border: border ? 'top' : undefined }, styles.cardFooter, classNameFooter)}>
         {footerActions}
       </div>
     )}

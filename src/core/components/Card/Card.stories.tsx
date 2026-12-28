@@ -15,6 +15,9 @@ const meta: Meta<typeof Card> = {
   tags: ['autodocs'],
   argTypes: {
     className: { table: { disable: true } },
+    classNameContent: { table: { disable: true } },
+    classNameFooter: { table: { disable: true } },
+    classNameHeader: { table: { disable: true } },
     children: { table: { disable: true } },
     footerActions: { control: false },
     headerActions: { control: false },
