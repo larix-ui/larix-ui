@@ -15,7 +15,7 @@ export type Theme = {
 
   skeletonAnimation: 'pulse' | 'wave';
 
-  /** Height of a skeleton text line as a proportion of the line height, from 0 to 1. */
+  /** Height of a skeleton text line as a proportion of the font size, from 0 to 1. */
   skeletonTextProportion: number;
   colors: Record<ThemeColor, {
     bg: string;

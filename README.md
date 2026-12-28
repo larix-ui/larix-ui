@@ -265,7 +265,7 @@ const Page = ({ pageLoading, statsLoading }: PageProps) => (
 The `lines` prop sets how many skeleton lines `Text` shows while loading, and defaults to `1`.
 Each whole line is full width, and the fractional remainder sets the width of the final line.
 For example, `0.5` is one line at 50% width and `2.5` is two full lines plus a third at 50% width.
-Line height follows the text's `as`.
+Each line takes up the text's line height, and its thickness is the theme's `skeletonTextProportion` of the font size, so both follow the text's `as` and any styles of your own.
 Skeleton lines are hidden from assistive technology, which reads `loadingLabel` instead.
 It defaults to "Loading"; pass your own to say what is loading, for example `<Text as="h1" loadingLabel="Tournament title">`.
 

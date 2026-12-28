@@ -9,7 +9,7 @@
     }
 
     &-skeleton {
-      height: calc(1lh * var(--lx-skeleton-text-proportion));
+      height: calc(1em * var(--lx-skeleton-text-proportion));
     }
   }
 }
