@@ -1,6 +1,12 @@
 @use "./layers";
 @use "./sizes";
 
+/* Describes the element itself, so its children must not inherit it. */
+@property --element-height {
+  inherits: false;
+  syntax: "*";
+}
+
 @layer variants {
   .size-small {
     @include sizes.common($height: var(--lx-size-small));
