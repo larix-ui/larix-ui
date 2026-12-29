@@ -51,3 +51,12 @@ export const THEME_COLORS = [
 ] as const;
 
 export type ThemeColor = (typeof THEME_COLORS)[number];
+
+export const THEME_SURFACES = [
+  'card',
+  'page',
+  'glass',
+  'backdrop',
+] as const;
+
+export type ThemeSurface = (typeof THEME_SURFACES)[number];

@@ -14,8 +14,8 @@
       height: 100dvh;
 
       opacity: 1;
-      background-color: var(--lx-modal-backdrop-bg);
-      backdrop-filter: blur(1.5px);
+      background-color: var(--lx-color-backdrop-bg);
+      backdrop-filter: var(--lx-backdrop-bg-blur);
 
       @include motion.fast(opacity);
 
@@ -74,7 +74,7 @@
 
           border-radius: inherit;
 
-          background-color: var(--lx-modal-backdrop-nested-bg);
+          background-color: var(--lx-color-backdrop-bg-nested);
         }
       }
 

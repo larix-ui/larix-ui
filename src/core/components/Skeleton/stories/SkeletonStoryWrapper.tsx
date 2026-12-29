@@ -10,7 +10,7 @@ import styles from './SkeletonStoryWrapper.module.scss';
 const ANIMATIONS = ['pulse', 'wave'] as const;
 
 /**
- * Themes choose the animation with `skeletonAnimation`. This wrapper overrides the resulting
+ * Themes choose the animation with `skeleton.animation`. This wrapper overrides the resulting
  * `--lx-skeleton-animation` variable per skeleton to show every animation side by side.
  */
 export const SkeletonStoryWrapper = (

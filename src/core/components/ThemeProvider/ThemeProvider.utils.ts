@@ -1,6 +1,10 @@
 import Color from 'colorjs.io';
 
-import { ElementIntent, ThemeColor } from '../../types';
+import {
+  ElementIntent,
+  THEME_SURFACES,
+  ThemeColor,
+} from '../../types';
 import { Theme } from './ThemeProvider.types';
 
 export const shift = (color: string, value: number): string => {
@@ -34,28 +38,45 @@ export const intentColorMap: Record<ElementIntent, ThemeColor> = {
   info: 'blue',
 };
 
+/** Blends the neutral color into the background of glass, without changing its opacity. */
+const tintGlass = (theme: Theme, value: number): string => {
+  const { bg } = theme.surface.glass;
+  const neutral = theme.colors.neutral.bg;
+  const offset = (new Color(neutral).to('oklch').coords[0] ?? 0) * 0.2;
+  return alpha(mix(alpha(bg, 1), neutral, value + offset), new Color(bg).alpha);
+};
+
 export const buildThemeVars = (theme: Theme): Record<string, string> => {
+  const backdropBg = theme.surface.backdrop.bg;
   const vars: Record<string, string> = {
-    '--lx-color-card-bg': theme.surface.card.bg,
-    '--lx-color-card-border': theme.surface.card.border,
-    '--lx-color-glass-bg': theme.surface.glass.bg,
-    '--lx-color-page-bg': theme.surface.page.bg,
-    '--lx-color-skeleton-bg': theme.surface.skeleton.bg,
+    '--lx-color-backdrop-bg-nested': alpha(backdropBg, new Color(backdropBg).alpha * 0.5),
+    '--lx-color-glass-bg-hover': tintGlass(theme, 0),
+    '--lx-color-glass-bg-active': tintGlass(theme, 0.05),
+    '--lx-color-glass-focus-outline': alpha(theme.colors.neutral.focus, 0.45),
+    '--lx-color-skeleton-bg': theme.skeleton.bg,
     '--lx-color-text-body': theme.text.body,
     '--lx-color-text-header': theme.text.header,
     '--lx-color-text-link': theme.text.link,
     '--lx-color-text-muted': theme.text.muted,
     '--lx-color-text-ui': theme.text.ui,
-    '--lx-overlay-strength': String(theme.overlayStrength),
     '--lx-shadow-strength': String(theme.shadowStrength),
-    '--lx-glass-opacity': String(theme.glassOpacity),
-    '--lx-glass-blur': `${theme.glassBlur}px`,
-    '--lx-skeleton-animation': `lx-skeleton-${theme.skeletonAnimation}`,
-    '--lx-skeleton-text-proportion': String(theme.skeletonTextProportion),
+    '--lx-skeleton-animation': `lx-skeleton-${theme.skeleton.animation}`,
+    '--lx-skeleton-text-proportion': String(theme.skeleton.textProportion),
     '--lx-scroll-indicator-shadow': `rgb(0 0 0 / ${theme.shadowStrength * 0.8})`,
-    '--lx-modal-backdrop-bg': `rgb(0 0 0 / ${theme.overlayStrength})`,
-    '--lx-modal-backdrop-nested-bg': `rgb(0 0 0 / ${theme.overlayStrength * 0.5})`,
   };
+
+  /* Every variable is set for every surface, because those which are not set
+   * would fall back to the default values of the light theme in
+   * `variables.scss`.
+   */
+  for (const surface of THEME_SURFACES) {
+    const { bg, bgBlur, border } = theme.surface[surface];
+    Object.assign(vars, {
+      [`--lx-color-${surface}-bg`]: bg,
+      [`--lx-color-${surface}-border`]: border ?? 'transparent',
+      [`--lx-${surface}-bg-blur`]: bgBlur ? `blur(${bgBlur}px)` : 'none',
+    });
+  }
 
   for (const [color, { bg, text }] of Object.entries(theme.colors)) {
     Object.assign(vars, {
@@ -107,18 +128,6 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
       [`--lx-color-ghost-${intent}-border-hover`]: alpha(bg, 0.10 + offset),
       [`--lx-color-ghost-${intent}-border-active`]: alpha(bg, 0.15 + offset),
       [`--lx-color-ghost-${intent}-focus-outline`]: alpha(focus ?? bg, 0.45),
-
-      // Glass
-      [`--lx-color-glass-${intent}-bg`]: alpha(theme.surface.glass.bg, theme.glassOpacity),
-      [`--lx-color-glass-${intent}-bg-hover`]: alpha(mix(theme.surface.glass.bg, bg, offset), theme.glassOpacity),
-      [`--lx-color-glass-${intent}-bg-active`]: alpha(mix(theme.surface.glass.bg, bg, 0.05 + offset), theme.glassOpacity),
-      [`--lx-color-glass-${intent}-text`]: bg,
-      [`--lx-color-glass-${intent}-text-hover`]: bg,
-      [`--lx-color-glass-${intent}-text-active`]: bg,
-      [`--lx-color-glass-${intent}-border`]: alpha(bg, 0.05 + offset),
-      [`--lx-color-glass-${intent}-border-hover`]: alpha(bg, 0.10 + offset),
-      [`--lx-color-glass-${intent}-border-active`]: alpha(bg, 0.15 + offset),
-      [`--lx-color-glass-${intent}-focus-outline`]: alpha(focus ?? bg, 0.45),
     });
   }
 

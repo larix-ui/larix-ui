@@ -3,15 +3,12 @@ import type { Theme } from '../ThemeProvider.types';
 export const dark: Theme = {
   displayName: 'Dark',
   dark: true,
-  overlayStrength: 0.65,
   shadowStrength: 0.3,
-  glassOpacity: 0.6,
-  glassBlur: 14,
-  skeletonAnimation: 'pulse',
-  skeletonTextProportion: 0.75,
   surface: {
     glass: {
-      bg: '#141414',
+      bg: '#1E1E1E99',
+      bgBlur: 15,
+      border: '#EEEEEE3D',
     },
     page: {
       bg: '#111111', // Radix Gray 1 Dark
@@ -20,14 +17,20 @@ export const dark: Theme = {
       bg: '#191919', // Radix Gray 2 Dark
       border: '#222222', // Radix Gray 3 Dark
     },
-    skeleton: {
-      bg: '#EEEEEE3D',
+    backdrop: {
+      bg: '#000000A6',
+      bgBlur: 1.5,
     },
 
     // highlight: {
     //   bg: '#191919', // Radix Gray 2 Dark
     //   border: '#222222', // Radix Gray 3 Dark
     // },
+  },
+  skeleton: {
+    animation: 'pulse',
+    textProportion: 0.75,
+    bg: '#EEEEEE3D',
   },
   text: {
     body: '#B4B4B4', // Radix Gray 11 Dark

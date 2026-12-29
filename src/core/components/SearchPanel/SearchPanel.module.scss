@@ -12,8 +12,8 @@
 
       min-height: 100dvh;
 
-      background-color: var(--lx-modal-backdrop-bg);
-      backdrop-filter: blur(1.5px);
+      background-color: var(--lx-color-backdrop-bg);
+      backdrop-filter: var(--lx-backdrop-bg-blur);
 
       @include motion.fast(opacity);
 
