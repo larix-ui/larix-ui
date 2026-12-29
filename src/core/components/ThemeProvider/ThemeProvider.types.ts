@@ -10,8 +10,6 @@ export type Theme = {
   dark: boolean;
   overlayStrength: number;
   shadowStrength: number;
-  glassOpacity: number;
-  glassBlur: number;
 
   skeletonAnimation: 'pulse' | 'wave';
 
@@ -24,7 +22,13 @@ export type Theme = {
   }>;
   surface: {
     glass: {
+
+      /** Should be translucent. */
       bg: string;
+
+      /** Blur of whatever is behind the glass, in pixels. */
+      bgBlur: number;
+      border: string;
     };
     page: {
       bg: string;

@@ -5,13 +5,13 @@ export const dark: Theme = {
   dark: true,
   overlayStrength: 0.65,
   shadowStrength: 0.3,
-  glassOpacity: 0.6,
-  glassBlur: 14,
   skeletonAnimation: 'pulse',
   skeletonTextProportion: 0.75,
   surface: {
     glass: {
-      bg: '#141414',
+      bg: '#1E1E1E99',
+      bgBlur: 15,
+      border: '#EEEEEE3D',
     },
     page: {
       bg: '#111111', // Radix Gray 1 Dark

@@ -12,10 +12,6 @@ import variants from '../style/variants.module.scss';
 const getClasses = (...args: Parameters<typeof lx>): string[] => lx(...args).split(' ').sort();
 
 describe('lx', () => {
-  it('gives glass the colors of its intent.', () => {
-    expect(getClasses({ variant: 'glass', intent: 'danger' })).toEqual([variants.danger, variants.glass].sort());
-  });
-
   it('does not color the content of glass without an intent, even if it has a border.', () => {
     expect(getClasses({ variant: 'glass', border: true })).not.toContain(variants.secondary);
   });

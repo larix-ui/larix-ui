@@ -8,6 +8,7 @@
     --input-icon-offset: 0px;
     --input-padding-start: var(--input-inset);
     --input-padding-end: var(--input-inset);
+    --input-hint-opacity: 0.75;
 
     isolation: isolate;
     position: relative;
@@ -52,11 +53,11 @@
       width: var(--input-size);
       height: var(--input-size);
 
-      color: var(--lx-color-text-muted);
+      opacity: var(--input-hint-opacity);
     }
 
     &:has(input:disabled) .input-text-icon-wrapper {
-      opacity: 0.6;
+      opacity: calc(var(--input-hint-opacity) * 0.5);
     }
 
     input {
@@ -67,6 +68,11 @@
         calc(var(--input-padding-end) - var(--lx-border-width))
         0
         calc(var(--input-padding-start) - var(--lx-border-width));
+
+      &::placeholder {
+        color: var(--lx-color-text-ui);
+        opacity: var(--input-hint-opacity);
+      }
 
       &:not(:disabled) {
         cursor: text;

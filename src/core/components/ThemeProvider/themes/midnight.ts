@@ -6,13 +6,13 @@ export const midnight: Theme = {
   dark: true,
   overlayStrength: 0.65,
   shadowStrength: 0.3,
-  glassOpacity: 0.6,
-  glassBlur: 14,
   skeletonAnimation: 'pulse',
   skeletonTextProportion: 0.75,
   surface: {
     glass: {
-      bg: brandSecondary(7),
+      bg: brandSecondary(10, 0.6),
+      bgBlur: 15,
+      border: brandSecondary(55, 0.15),
     },
     page: {
       bg: brandSecondary(5),
@@ -22,7 +22,7 @@ export const midnight: Theme = {
       border: brandSecondary(15),
     },
     skeleton: {
-      bg: '#7284A62C',
+      bg: brandSecondary(55, 0.15),
     },
   },
   text: {
@@ -40,7 +40,7 @@ export const midnight: Theme = {
     },
     neutral: {
       bg: brandSecondary(55),
-      focus: brandSecondary(55),
+      focus: brandPrimary(),
       text: brandSecondary(10),
     },
     red: {

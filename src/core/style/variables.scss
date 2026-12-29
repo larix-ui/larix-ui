@@ -25,7 +25,11 @@
 
     --lx-color-card-bg: #FFFFFF;
     --lx-color-card-border: #E8E8E8;
-    --lx-color-glass-bg: #F9F9F9;
+    --lx-color-glass-bg: #FFFFFF99;
+    --lx-color-glass-bg-hover: #F4F4F499;
+    --lx-color-glass-bg-active: #E9E9E999;
+    --lx-color-glass-border: #20202019;
+    --lx-color-glass-focus-outline: #0090FF73;
     --lx-color-page-bg: #F9F9F9;
     --lx-color-skeleton-bg: #20202019;
     --lx-color-text-body: #646464;
@@ -35,8 +39,7 @@
     --lx-color-text-ui: #646464;
     --lx-overlay-strength: 0.45;
     --lx-shadow-strength: 0.05;
-    --lx-glass-opacity: 0.6;
-    --lx-glass-blur: 14px;
+    --lx-glass-bg-blur: 15px;
     --lx-skeleton-animation: lx-skeleton-pulse;
     --lx-skeleton-text-proportion: 0.75;
     --lx-scroll-indicator-shadow: rgb(0 0 0 / 4%);
@@ -92,16 +95,6 @@
     --lx-color-ghost-primary-border-hover: #20202026;
     --lx-color-ghost-primary-border-active: #20202033;
     --lx-color-ghost-primary-focus-outline: #0090FF73;
-    --lx-color-glass-primary-bg: #F9F9F999;
-    --lx-color-glass-primary-bg-hover: #EEEEEE99;
-    --lx-color-glass-primary-bg-active: #E4E4E499;
-    --lx-color-glass-primary-text: #202020;
-    --lx-color-glass-primary-text-hover: #202020;
-    --lx-color-glass-primary-text-active: #202020;
-    --lx-color-glass-primary-border: #20202019;
-    --lx-color-glass-primary-border-hover: #20202026;
-    --lx-color-glass-primary-border-active: #20202033;
-    --lx-color-glass-primary-focus-outline: #0090FF73;
     --lx-color-solid-secondary-bg: #202020;
     --lx-color-solid-secondary-bg-hover: #656565;
     --lx-color-solid-secondary-bg-active: #9D9D9D;
@@ -132,16 +125,6 @@
     --lx-color-ghost-secondary-border-hover: #20202026;
     --lx-color-ghost-secondary-border-active: #20202033;
     --lx-color-ghost-secondary-focus-outline: #0090FF73;
-    --lx-color-glass-secondary-bg: #F9F9F999;
-    --lx-color-glass-secondary-bg-hover: #EEEEEE99;
-    --lx-color-glass-secondary-bg-active: #E4E4E499;
-    --lx-color-glass-secondary-text: #202020;
-    --lx-color-glass-secondary-text-hover: #202020;
-    --lx-color-glass-secondary-text-active: #202020;
-    --lx-color-glass-secondary-border: #20202019;
-    --lx-color-glass-secondary-border-hover: #20202026;
-    --lx-color-glass-secondary-border-active: #20202033;
-    --lx-color-glass-secondary-focus-outline: #0090FF73;
     --lx-color-solid-danger-bg: #E54D2E;
     --lx-color-solid-danger-bg-hover: #B61900;
     --lx-color-solid-danger-bg-active: #920000;
@@ -172,16 +155,6 @@
     --lx-color-ghost-danger-border-hover: #E54D2E39;
     --lx-color-ghost-danger-border-active: #E54D2E46;
     --lx-color-ghost-danger-focus-outline: #0090FF73;
-    --lx-color-glass-danger-bg: #F9F9F999;
-    --lx-color-glass-danger-bg-hover: #F6E3E099;
-    --lx-color-glass-danger-bg-active: #F5DBD599;
-    --lx-color-glass-danger-text: #E54D2E;
-    --lx-color-glass-danger-text-hover: #E54D2E;
-    --lx-color-glass-danger-text-active: #E54D2E;
-    --lx-color-glass-danger-border: #E54D2E2D;
-    --lx-color-glass-danger-border-hover: #E54D2E39;
-    --lx-color-glass-danger-border-active: #E54D2E46;
-    --lx-color-glass-danger-focus-outline: #0090FF73;
     --lx-color-solid-warning-bg: #FFC53D;
     --lx-color-solid-warning-bg-hover: #EEB423;
     --lx-color-solid-warning-bg-active: #E2A900;
@@ -212,16 +185,6 @@
     --lx-color-ghost-warning-border-hover: #FFC53D45;
     --lx-color-ghost-warning-border-active: #FFC53D52;
     --lx-color-ghost-warning-focus-outline: #0090FF73;
-    --lx-color-glass-warning-bg: #F9F9F999;
-    --lx-color-glass-warning-bg-hover: #FAF0D999;
-    --lx-color-glass-warning-bg-active: #FAEED099;
-    --lx-color-glass-warning-text: #FFC53D;
-    --lx-color-glass-warning-text-hover: #FFC53D;
-    --lx-color-glass-warning-text-active: #FFC53D;
-    --lx-color-glass-warning-border: #FFC53D38;
-    --lx-color-glass-warning-border-hover: #FFC53D45;
-    --lx-color-glass-warning-border-active: #FFC53D52;
-    --lx-color-glass-warning-focus-outline: #0090FF73;
     --lx-color-solid-success-bg: #46A758;
     --lx-color-solid-success-bg-hover: #168134;
     --lx-color-solid-success-bg-active: #006718;
@@ -252,16 +215,6 @@
     --lx-color-ghost-success-border-hover: #46A7583B;
     --lx-color-ghost-success-border-active: #46A75847;
     --lx-color-ghost-success-focus-outline: #0090FF73;
-    --lx-color-glass-success-bg: #F9F9F999;
-    --lx-color-glass-success-bg-hover: #E2EEE499;
-    --lx-color-glass-success-bg-active: #D9EADC99;
-    --lx-color-glass-success-text: #46A758;
-    --lx-color-glass-success-text-hover: #46A758;
-    --lx-color-glass-success-text-active: #46A758;
-    --lx-color-glass-success-border: #46A7582E;
-    --lx-color-glass-success-border-hover: #46A7583B;
-    --lx-color-glass-success-border-active: #46A75847;
-    --lx-color-glass-success-focus-outline: #0090FF73;
     --lx-color-solid-info-bg: #0090FF;
     --lx-color-solid-info-bg-hover: #0069D4;
     --lx-color-solid-info-bg-active: #0050AB;
@@ -292,16 +245,6 @@
     --lx-color-ghost-info-border-hover: #0090FF3B;
     --lx-color-ghost-info-border-active: #0090FF47;
     --lx-color-ghost-info-focus-outline: #0090FF73;
-    --lx-color-glass-info-bg: #F9F9F999;
-    --lx-color-glass-info-bg-hover: #D9EBFA99;
-    --lx-color-glass-info-bg-active: #CCE6FA99;
-    --lx-color-glass-info-text: #0090FF;
-    --lx-color-glass-info-text-hover: #0090FF;
-    --lx-color-glass-info-text-active: #0090FF;
-    --lx-color-glass-info-border: #0090FF2E;
-    --lx-color-glass-info-border-hover: #0090FF3B;
-    --lx-color-glass-info-border-active: #0090FF47;
-    --lx-color-glass-info-focus-outline: #0090FF73;
 
     // @generated-end
 

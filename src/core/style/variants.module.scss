@@ -31,6 +31,10 @@ $sides: "top", "right", "bottom", "left";
   /* stylelint-disable no-descending-specificity */
   /* stylelint-disable-next-line @stylistic/max-line-length */
   &:where(button, input, select, textarea, a, [role="button"], [role="menuitem"], [role="option"], [role="checkbox"], [role="switch"], [data-interactive]) {
+    @if $variant == "glass" {
+      color: var(--lx-color-text-ui);
+    }
+
     text-decoration: none; // For applying variants to links
 
     &:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly]) {
@@ -48,24 +52,39 @@ $sides: "top", "right", "bottom", "left";
         transition-duration: 0s;
       }
 
-      @each $intent in $intents {
-        &.#{$intent} {
-          &:focus-visible {
-            box-shadow: 0 0 0 var(--lx-focus-width) var(--lx-color-#{$variant}-#{$intent}-focus-outline);
-          }
+      @if $variant == "glass" {
+        &:focus-visible {
+          box-shadow: 0 0 0 var(--lx-focus-width) var(--lx-color-glass-focus-outline);
+        }
 
-          &:hover {
-            --variant-bg: var(--lx-color-#{$variant}-#{$intent}-bg-hover);
+        &:hover {
+          --variant-bg: var(--lx-color-glass-bg-hover);
+        }
 
-            color: var(--lx-color-#{$variant}-#{$intent}-text-hover);
-          }
+        &:active,
+        &[data-popup-open] {
+          --variant-bg: var(--lx-color-glass-bg-active);
+        }
+      } @else {
+        @each $intent in $intents {
+          &.#{$intent} {
+            &:focus-visible {
+              box-shadow: 0 0 0 var(--lx-focus-width) var(--lx-color-#{$variant}-#{$intent}-focus-outline);
+            }
 
-          // A trigger stays pressed while its popup is open.
-          &:active,
-          &[data-popup-open] {
-            --variant-bg: var(--lx-color-#{$variant}-#{$intent}-bg-active);
+            &:hover {
+              --variant-bg: var(--lx-color-#{$variant}-#{$intent}-bg-hover);
 
-            color: var(--lx-color-#{$variant}-#{$intent}-text-active);
+              color: var(--lx-color-#{$variant}-#{$intent}-text-hover);
+            }
+
+            // A trigger stays pressed while its popup is open.
+            &:active,
+            &[data-popup-open] {
+              --variant-bg: var(--lx-color-#{$variant}-#{$intent}-bg-active);
+
+              color: var(--lx-color-#{$variant}-#{$intent}-text-active);
+            }
           }
         }
       }
@@ -148,26 +167,17 @@ $sides: "top", "right", "bottom", "left";
     background-color: var(--variant-bg);
   }
 
-  /* Like a surface, glass has no text color of its own without an intent, so that containers don't
-   * change the color of their content.
+  /* Like a surface, glass ignores intents. Only interactive glass has a text color of its own, so that
+   * containers don't change the color of their content.
    */
   .glass {
     @include common;
     @include interactive("glass");
 
-    --variant-bg: var(--lx-color-glass-secondary-bg);
-    --variant-border: var(--lx-color-glass-secondary-border);
+    --variant-bg: var(--lx-color-glass-bg);
+    --variant-border: var(--lx-color-glass-border);
 
     background-color: var(--variant-bg);
-    backdrop-filter: blur(var(--lx-glass-blur));
-
-    @each $intent in $intents {
-      &.#{$intent} {
-        --variant-bg: var(--lx-color-glass-#{$intent}-bg);
-        --variant-border: var(--lx-color-glass-#{$intent}-border);
-
-        color: var(--lx-color-glass-#{$intent}-text);
-      }
-    }
+    backdrop-filter: blur(var(--lx-glass-bg-blur));
   }
 }

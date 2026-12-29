@@ -12,12 +12,7 @@ const GLASS_TOKENS = [
   'bg',
   'bg-hover',
   'bg-active',
-  'text',
-  'text-hover',
-  'text-active',
   'border',
-  'border-hover',
-  'border-active',
   'focus-outline',
 ];
 
@@ -36,10 +31,29 @@ describe('mix', () => {
 });
 
 describe('buildThemeVars', () => {
-  it.each(ELEMENT_INTENTS)('sets every glass token for the %s intent.', (intent) => {
+  it('sets every glass token.', () => {
     const vars = buildThemeVars(light);
     for (const token of GLASS_TOKENS) {
-      expect(vars[`--lx-color-glass-${intent}-${token}`], token).toBeTruthy();
+      expect(vars[`--lx-color-glass-${token}`], token).toBeTruthy();
     }
+  });
+
+  it('does not set glass tokens for intents.', () => {
+    const vars = buildThemeVars(light);
+    for (const intent of ELEMENT_INTENTS) {
+      expect(vars).not.toHaveProperty(`--lx-color-glass-${intent}-bg`);
+    }
+  });
+
+  it('keeps the opacity of the glass background when hovered or active.', () => {
+    const vars = buildThemeVars({
+      ...light,
+      surface: {
+        ...light.surface,
+        glass: { ...light.surface.glass, bg: '#F0F0F080' },
+      },
+    });
+    expect(vars['--lx-color-glass-bg-hover']).toMatch(/^#[0-9A-F]{6}80$/);
+    expect(vars['--lx-color-glass-bg-active']).toMatch(/^#[0-9A-F]{6}80$/);
   });
 });

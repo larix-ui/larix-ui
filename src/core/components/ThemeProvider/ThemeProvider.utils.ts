@@ -34,11 +34,23 @@ export const intentColorMap: Record<ElementIntent, ThemeColor> = {
   info: 'blue',
 };
 
+/** Blends the neutral color into the background of glass, without changing its opacity. */
+const tintGlass = (theme: Theme, value: number): string => {
+  const { bg } = theme.surface.glass;
+  const neutral = theme.colors.neutral.bg;
+  const offset = (new Color(neutral).to('oklch').coords[0] ?? 0) * 0.2;
+  return alpha(mix(alpha(bg, 1), neutral, value + offset), new Color(bg).alpha);
+};
+
 export const buildThemeVars = (theme: Theme): Record<string, string> => {
   const vars: Record<string, string> = {
     '--lx-color-card-bg': theme.surface.card.bg,
     '--lx-color-card-border': theme.surface.card.border,
     '--lx-color-glass-bg': theme.surface.glass.bg,
+    '--lx-color-glass-bg-hover': tintGlass(theme, 0),
+    '--lx-color-glass-bg-active': tintGlass(theme, 0.05),
+    '--lx-color-glass-border': theme.surface.glass.border,
+    '--lx-color-glass-focus-outline': alpha(theme.colors.neutral.focus, 0.45),
     '--lx-color-page-bg': theme.surface.page.bg,
     '--lx-color-skeleton-bg': theme.surface.skeleton.bg,
     '--lx-color-text-body': theme.text.body,
@@ -48,8 +60,7 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
     '--lx-color-text-ui': theme.text.ui,
     '--lx-overlay-strength': String(theme.overlayStrength),
     '--lx-shadow-strength': String(theme.shadowStrength),
-    '--lx-glass-opacity': String(theme.glassOpacity),
-    '--lx-glass-blur': `${theme.glassBlur}px`,
+    '--lx-glass-bg-blur': `${theme.surface.glass.bgBlur}px`,
     '--lx-skeleton-animation': `lx-skeleton-${theme.skeletonAnimation}`,
     '--lx-skeleton-text-proportion': String(theme.skeletonTextProportion),
     '--lx-scroll-indicator-shadow': `rgb(0 0 0 / ${theme.shadowStrength * 0.8})`,
@@ -107,18 +118,6 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
       [`--lx-color-ghost-${intent}-border-hover`]: alpha(bg, 0.10 + offset),
       [`--lx-color-ghost-${intent}-border-active`]: alpha(bg, 0.15 + offset),
       [`--lx-color-ghost-${intent}-focus-outline`]: alpha(focus ?? bg, 0.45),
-
-      // Glass
-      [`--lx-color-glass-${intent}-bg`]: alpha(theme.surface.glass.bg, theme.glassOpacity),
-      [`--lx-color-glass-${intent}-bg-hover`]: alpha(mix(theme.surface.glass.bg, bg, offset), theme.glassOpacity),
-      [`--lx-color-glass-${intent}-bg-active`]: alpha(mix(theme.surface.glass.bg, bg, 0.05 + offset), theme.glassOpacity),
-      [`--lx-color-glass-${intent}-text`]: bg,
-      [`--lx-color-glass-${intent}-text-hover`]: bg,
-      [`--lx-color-glass-${intent}-text-active`]: bg,
-      [`--lx-color-glass-${intent}-border`]: alpha(bg, 0.05 + offset),
-      [`--lx-color-glass-${intent}-border-hover`]: alpha(bg, 0.10 + offset),
-      [`--lx-color-glass-${intent}-border-active`]: alpha(bg, 0.15 + offset),
-      [`--lx-color-glass-${intent}-focus-outline`]: alpha(focus ?? bg, 0.45),
     });
   }
 
