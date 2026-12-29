@@ -57,7 +57,7 @@ export const Pill: Story = {
 };
 
 /**
- * Themes choose the animation with `skeletonAnimation`. This story overrides the resulting
+ * Themes choose the animation with `skeleton.animation`. This story overrides the resulting
  * `--lx-skeleton-animation` variable on each column to show both side by side.
  */
 export const Animations: Story = {
