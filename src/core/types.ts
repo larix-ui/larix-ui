@@ -23,7 +23,7 @@ export type ElementOrientation = 'horizontal' | 'vertical';
 
 export type ElementSize = 'small' | 'normal' | 'large';
 
-export type ElementVariant = 'solid' | 'shaded' | 'ghost' | 'surface';
+export type ElementVariant = 'solid' | 'shaded' | 'ghost' | 'surface' | 'glass';
 
 export interface ModalProps {
   disablePadding?: boolean;

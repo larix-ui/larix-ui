@@ -79,6 +79,6 @@ export const Rounded: Story = {
   args: {
     value: '2',
     color: 'accent',
-    children: <Button text="Filter" size="large" variant="shaded" rounded />,
+    children: <Button text="Filter" size="large" variant="shaded" corners="round" />,
   },
 };

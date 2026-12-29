@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { CalendarClock } from 'lucide-react';
 
 import { DateTimePicker } from './components/DateTimePicker/DateTimePicker';
+import { ElementSize } from '../../types';
 import { InputPanel } from '../InputPanel';
 import {
   DEFAULT_MINUTE_STEP,
@@ -22,6 +23,7 @@ export interface InputDateTimeProps {
   onChange?: (value: Date) => void;
   placeholder?: string;
   secondStep?: number;
+  size?: ElementSize;
   value?: Date;
 };
 

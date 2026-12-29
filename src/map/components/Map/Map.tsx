@@ -78,8 +78,8 @@ export const Map = <T,>({
             >
               <Button
                 className={clsx(shadows.elevation2, styles.marker)}
+                corners="round"
                 intent="primary"
-                rounded
                 size="small"
                 text={String(point.count)}
                 variant="solid"
@@ -95,8 +95,8 @@ export const Map = <T,>({
               {renderPin ? renderPin(point.pin) : (
                 <Button
                   className={clsx(shadows.elevation2, styles.marker)}
+                  corners="round"
                   icon={<MapPinIcon />}
-                  rounded
                   size="small"
                   variant="solid"
                 />

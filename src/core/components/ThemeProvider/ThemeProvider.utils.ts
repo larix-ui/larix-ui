@@ -17,6 +17,14 @@ export const alpha = (color: string, value: number): string => {
   return c.toString({ format: 'hex' }).toUpperCase();
 };
 
+/** Blends the second color into the first one, by a proportion from 0 to 1. */
+export const mix = (base: string, color: string, value: number): string => (
+  new Color(base).mix(color, value, {
+    space: 'srgb',
+    outputSpace: 'srgb',
+  }).toString({ format: 'hex' }).toUpperCase()
+);
+
 export const intentColorMap: Record<ElementIntent, ThemeColor> = {
   primary: 'accent',
   secondary: 'neutral',
@@ -99,6 +107,18 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
       [`--lx-color-ghost-${intent}-border-hover`]: alpha(bg, 0.10 + offset),
       [`--lx-color-ghost-${intent}-border-active`]: alpha(bg, 0.15 + offset),
       [`--lx-color-ghost-${intent}-focus-outline`]: alpha(focus ?? bg, 0.45),
+
+      // Glass
+      [`--lx-color-glass-${intent}-bg`]: alpha(theme.surface.glass.bg, theme.glassOpacity),
+      [`--lx-color-glass-${intent}-bg-hover`]: alpha(mix(theme.surface.glass.bg, bg, offset), theme.glassOpacity),
+      [`--lx-color-glass-${intent}-bg-active`]: alpha(mix(theme.surface.glass.bg, bg, 0.05 + offset), theme.glassOpacity),
+      [`--lx-color-glass-${intent}-text`]: bg,
+      [`--lx-color-glass-${intent}-text-hover`]: bg,
+      [`--lx-color-glass-${intent}-text-active`]: bg,
+      [`--lx-color-glass-${intent}-border`]: alpha(bg, 0.05 + offset),
+      [`--lx-color-glass-${intent}-border-hover`]: alpha(bg, 0.10 + offset),
+      [`--lx-color-glass-${intent}-border-active`]: alpha(bg, 0.15 + offset),
+      [`--lx-color-glass-${intent}-focus-outline`]: alpha(focus ?? bg, 0.45),
     });
   }
 

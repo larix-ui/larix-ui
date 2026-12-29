@@ -86,13 +86,13 @@ const meta: Meta<StoryArgs> = {
     },
     activeVariant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant applied to selected pills.',
       table: { category: 'Appearance' },
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant applied to unselected pills and the sort order button.',
       table: { category: 'Appearance' },
     },
@@ -115,13 +115,8 @@ const meta: Meta<StoryArgs> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of the pills and buttons.',
-      table: { category: 'Appearance' },
-    },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the pills and buttons have rounded ends.',
       table: { category: 'Appearance' },
     },
     filters: {
@@ -134,9 +129,8 @@ const meta: Meta<StoryArgs> = {
   args: {
     activeVariant: 'shaded',
     border: true,
-    corners: 'normal',
+    corners: 'round',
     intent: 'secondary',
-    rounded: true,
     size: 'small',
     variant: 'ghost',
   },

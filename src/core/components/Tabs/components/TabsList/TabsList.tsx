@@ -21,7 +21,6 @@ export interface TabsListProps extends React.ComponentPropsWithoutRef<typeof Bas
   glass?: boolean;
   iconOnly?: boolean;
   maxWidth?: number | string;
-  rounded?: boolean;
   size?: ElementSize;
 }
 
@@ -33,7 +32,6 @@ export const TabsList = forwardRef<ElementRef<typeof BaseTabs.List>, TabsListPro
   glass = false,
   iconOnly = false,
   maxWidth,
-  rounded = false,
   size = 'normal',
   ...props
 }, ref): ReactElement => {
@@ -42,18 +40,15 @@ export const TabsList = forwardRef<ElementRef<typeof BaseTabs.List>, TabsListPro
   return wrapFooter(
     <div
       className={clsx(lx({
-        variant: glass && !asFooter ? 'surface' : undefined,
-        glass: glass && !asFooter,
+        variant: glass && !asFooter ? 'glass' : undefined,
         border: border && !asFooter,
         corners: asFooter ? undefined : corners,
-        rounded: asFooter ? undefined : rounded,
         size: asFooter ? 'large' : size,
       }), styles.tabsListWrapper, className)}
       data-as-footer={asFooter || undefined}
       data-border={border}
       data-corners={corners === true ? 'normal' : corners || undefined}
       data-glass={glass}
-      data-rounded={rounded}
       data-size={size}
     >
       <BaseTabs.List

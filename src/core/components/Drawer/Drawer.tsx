@@ -103,7 +103,7 @@ export const Drawer = ({
         <BaseDrawer.Backdrop className={styles.drawerBackdrop} />
         <BaseDrawer.Viewport className={styles.drawerViewport}>
           <BaseDrawer.Popup
-            className={clsx(lx({ variant: 'surface', border: true, glass }), styles.drawerPopup, className)}
+            className={clsx(lx({ variant: glass ? 'glass' : 'surface', border: true }), styles.drawerPopup, className)}
             {...orientationProps}
           >
             <BaseDrawer.Content className={styles.drawerInner}>

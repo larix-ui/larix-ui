@@ -81,6 +81,12 @@ const meta: Meta<typeof InputPanel> = {
       description: 'Maximum width of the panel.',
       table: { category: 'Appearance' },
     },
+    size: {
+      control: 'select',
+      options: ['small', 'normal', 'large'],
+      description: 'The size of the input.',
+      table: { category: 'Appearance' },
+    },
   },
 };
 
@@ -121,6 +127,7 @@ export const TallContent_: Story = {
     mobile: false,
     closeOnChange: true,
     placeholder: 'Select an item...',
+    size: 'normal',
   },
   render: (args) => (
     <InputPanel<string>

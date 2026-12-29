@@ -91,7 +91,7 @@ const meta: Meta<typeof TabsList> = {
     },
     corners: {
       control: 'select',
-      options: [false, 'tight', 'normal', 'wide'],
+      options: [false, 'tight', 'normal', 'wide', 'round'],
       description: 'Corner radius of the tabs list; its tabs follow it, inset by its padding.',
     },
     glass: {
@@ -101,10 +101,6 @@ const meta: Meta<typeof TabsList> = {
     iconOnly: {
       control: 'boolean',
       description: 'Show icons only, hiding text labels.',
-    },
-    rounded: {
-      control: 'boolean',
-      description: 'Make the tabs list and its tabs pill-shaped. Overrides corners.',
     },
     maxWidth: {
       control: 'number',
@@ -129,7 +125,6 @@ const defaultArgs: TabsListProps = {
   corners: 'normal',
   glass: false,
   iconOnly: false,
-  rounded: false,
   size: 'normal',
 };
 
@@ -150,7 +145,7 @@ export const Default: Story = {
 
 export const Rounded: Story = {
   name: 'Rounded',
-  args: { ...defaultArgs, rounded: true },
+  args: { ...defaultArgs, corners: 'round' },
   render: renderWithPanel,
 };
 

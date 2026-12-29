@@ -152,7 +152,7 @@ const defaultProps: AppNavigationProps = {
     },
   ],
   secondaryControls: (
-    <Button icon={<User />} variant="shaded" rounded />
+    <Button icon={<User />} variant="shaded" corners="round" />
   ),
   secondaryRoutes: [
     {

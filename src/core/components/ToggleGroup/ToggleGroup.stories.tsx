@@ -24,13 +24,13 @@ const meta: Meta<typeof ToggleGroup> = {
     },
     activeVariant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant applied to pressed items.',
       table: { category: 'Appearance' },
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant applied to unpressed items.',
       table: { category: 'Appearance' },
     },
@@ -53,13 +53,8 @@ const meta: Meta<typeof ToggleGroup> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of each item.',
-      table: { category: 'Appearance' },
-    },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the group has rounded ends.',
       table: { category: 'Appearance' },
     },
     equal: {
@@ -108,7 +103,6 @@ const sharedArgs = {
   loopFocus: true,
   multiple: false,
   orientation: 'horizontal',
-  rounded: false,
   size: 'normal',
   variant: 'ghost',
 } as const;

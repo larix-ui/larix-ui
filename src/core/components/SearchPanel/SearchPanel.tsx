@@ -40,7 +40,6 @@ export interface SearchPanelProps<T extends SearchPanelItem> extends Omit<ModalP
   'filters' |
   'intent' |
   'onChange' |
-  'rounded' |
   'size' |
   'sortFields' |
   'value' |
@@ -84,7 +83,6 @@ export const SearchPanel = <T extends SearchPanelItem>({
   onSelect,
   placeholder = 'Search...',
   renderItem,
-  rounded,
   size,
   sortFields = [],
   value,
@@ -132,7 +130,7 @@ export const SearchPanel = <T extends SearchPanelItem>({
         <BaseDialog.Backdrop className={styles.searchPanelBackdrop} />
         <BaseDialog.Popup
           aria-label={label}
-          className={lx({ variant: 'surface', border: true, glass }, styles.searchPanelPopup)}
+          className={lx({ variant: glass ? 'glass' : 'surface', border: true }, styles.searchPanelPopup)}
           initialFocus={inputRef}
           onKeyDown={(e) => e.key === 'Escape' && e.preventDefault()}
           data-expanded={hasQuery || fullHeight || undefined}
@@ -167,7 +165,6 @@ export const SearchPanel = <T extends SearchPanelItem>({
               filters={filters}
               intent={intent}
               onChange={onChange}
-              rounded={rounded}
               size={size}
               sortFields={sortFields}
               value={value}

@@ -21,7 +21,6 @@ export interface FilterBarProps extends Pick<ButtonProps,
   'border' |
   'corners' |
   'intent' |
-  'rounded' |
   'size' |
   'variant'
 > {
@@ -44,11 +43,10 @@ export const FilterBar = ({
   activeVariant = 'shaded',
   border = true,
   className,
-  corners = 'normal',
+  corners = 'round',
   filters = [],
   intent = 'secondary',
   onChange,
-  rounded = true,
   size = 'small',
   sortFields = [],
   value,
@@ -58,7 +56,6 @@ export const FilterBar = ({
     border,
     corners,
     intent,
-    rounded,
     size,
   };
   const order = value.order ?? 'asc';

@@ -35,7 +35,7 @@ const meta: Meta<typeof Button> = {
     },
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'outlined', 'ghost'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the button.',
       table: { category: 'Appearance' },
     },
@@ -58,13 +58,8 @@ const meta: Meta<typeof Button> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of the button.',
-      table: { category: 'Appearance' },
-    },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the button has rounded ends.',
       table: { category: 'Appearance' },
     },
     collapsePadding: {
@@ -114,7 +109,6 @@ export const Text: Story = {
     iconPosition: undefined,
     intent: 'secondary',
     loading: false,
-    rounded: false,
     size: 'normal',
     text: 'Add Item',
     variant: 'solid',
@@ -132,7 +126,6 @@ export const TextIcon: Story = {
     iconPosition: 'start',
     intent: 'secondary',
     loading: false,
-    rounded: false,
     size: 'normal',
     text: 'Add Item',
     variant: 'solid',
@@ -150,7 +143,6 @@ export const Icon: Story = {
     iconPosition: 'start',
     intent: 'secondary',
     loading: false,
-    rounded: false,
     size: 'normal',
     variant: 'solid',
   },
@@ -164,7 +156,6 @@ export const Link: Story = {
     corners: 'normal',
     href: 'https://example.com',
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     target: '_blank',
     text: 'Visit Site',
@@ -183,7 +174,6 @@ export const VisualComparison: Story = {
     corners: 'normal',
     loading: false,
     disabled: false,
-    rounded: false,
   },
   argTypes: {
     variant: {
@@ -213,7 +203,6 @@ export const FileInput: StoryObj<typeof FileInputButton> = {
     iconPosition: 'start',
     intent: 'secondary',
     loading: false,
-    rounded: false,
     size: 'normal',
     text: 'Upload File',
     variant: 'solid',

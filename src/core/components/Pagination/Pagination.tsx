@@ -9,7 +9,7 @@ import {
   MoreHorizontal,
 } from 'lucide-react';
 
-import { ElementSize } from '../../types';
+import { ElementCorners, ElementSize } from '../../types';
 import { Button, ButtonProps } from '../Button';
 import { usePageSlots } from './Pagination.hooks';
 import { getPages } from './Pagination.utils';
@@ -17,25 +17,25 @@ import { getPages } from './Pagination.utils';
 import styles from './Pagination.module.scss';
 
 export interface PaginationProps {
+  corners?: boolean | ElementCorners;
   currentPage: number;
   lastPage: number;
   onNavigate: (page: number) => void;
-  rounded?: boolean;
   size?: ElementSize;
 }
 
 export const Pagination = ({
+  corners = 'normal',
   currentPage,
   lastPage,
   onNavigate,
-  rounded,
   size = 'normal',
 }: PaginationProps): ReactElement => {
   const { trackRef, slotRef, slotCount, slotWidth } = usePageSlots(lastPage);
 
   const shared: Partial<ButtonProps> = {
+    corners,
     intent: 'secondary',
-    rounded,
     size,
     variant: 'ghost',
   };

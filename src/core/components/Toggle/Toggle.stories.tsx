@@ -23,13 +23,13 @@ const meta: Meta<typeof Toggle> = {
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the toggle while not pressed.',
       table: { category: 'Appearance' },
     },
     activeVariant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the toggle while pressed. Defaults to `variant`.',
       table: { category: 'Appearance' },
     },
@@ -58,13 +58,8 @@ const meta: Meta<typeof Toggle> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of the toggle.',
-      table: { category: 'Appearance' },
-    },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the toggle has rounded ends.',
       table: { category: 'Appearance' },
     },
     defaultPressed: {
@@ -92,7 +87,6 @@ export const Text: Story = {
     defaultPressed: false,
     disabled: false,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     text: 'Favorite',
     variant: 'ghost',
@@ -110,7 +104,6 @@ export const Icon: Story = {
     disabled: false,
     icon: <Heart />,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     variant: 'ghost',
   },

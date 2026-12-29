@@ -18,17 +18,18 @@ const meta: Meta<typeof Pagination> = {
   ],
   tags: ['autodocs'],
   argTypes: {
+    corners: {
+      control: 'select',
+      options: ['tight', 'normal', 'wide', 'round'],
+      description: 'The corner radius of the page buttons.',
+      table: { category: 'Appearance' },
+    },
     currentPage: { table: { disable: true } },
     onNavigate: { table: { disable: true } },
     lastPage: {
       control: 'number',
       description: 'The last available page number.',
       table: { category: 'Content' },
-    },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the page buttons have rounded ends.',
-      table: { category: 'Appearance' },
     },
     size: {
       control: 'select',
@@ -57,9 +58,9 @@ const PaginationStory = (args: Parameters<typeof Pagination>[0]) => {
 export const Default: Story = {
   name: 'Default',
   args: {
+    corners: 'normal',
     currentPage: 4,
     lastPage: 10,
-    rounded: false,
     size: 'normal',
   },
   render: (args) => <PaginationStory {...args} />,

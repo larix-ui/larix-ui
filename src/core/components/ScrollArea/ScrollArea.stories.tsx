@@ -100,7 +100,7 @@ export const Horizontal: Story = {
     <ScrollArea {...args} orientation="horizontal" style={{ width: 320 }}>
       <div style={{ display: 'flex', gap: '0.25rem', width: 'max-content' }}>
         {TAGS.map((tag) => (
-          <Tag key={tag} text={tag} rounded />
+          <Tag key={tag} text={tag} corners="round" />
         ))}
       </div>
     </ScrollArea>

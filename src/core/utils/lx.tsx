@@ -22,11 +22,12 @@ const camelKey = (keys: string[]) => keys.map((key, i) => (
 type LxConfig = {
   intent?: ElementIntent;
   variant?: ElementVariant;
+
+  /** @deprecated Use `variant="glass"`. */
   glass?: boolean;
   size?: ElementSize;
   elevation?: ElementElevation;
   collapsePadding?: boolean;
-  rounded?: boolean;
   square?: boolean;
   border?: boolean | Side | Side[];
   corners?: boolean | ElementCorners;
@@ -37,28 +38,25 @@ export const lx = (
   ...args: ClassValue[]
 ): string => {
   const classNames: Set<string> = new Set();
+  const variant = config.glass ? 'glass' : config.variant;
 
-  if (config.intent && !config.variant) {
+  if (config.intent && !variant) {
     classNames.add(variants.ghost);
     classNames.add(variants[config.intent]);
   }
 
-  if (config.variant) {
-    classNames.add(variants[config.variant]);
+  if (variant) {
+    classNames.add(variants[variant]);
     if (config.intent) {
       classNames.add(variants[config.intent]);
     } else {
-      if (config.variant !== 'surface') {
+      if (variant !== 'surface' && variant !== 'glass') {
         classNames.add(variants.secondary);
       }
     }
   }
 
-  if (config.glass) {
-    classNames.add(variants.glass);
-  }
-
-  if (config.border && !(config.variant === 'solid')) {
+  if (config.border && !(variant === 'solid')) {
     if (Array.isArray(config.border)) {
       for (const side of config.border) {
         const key = camelKey(['border', side]) as keyof typeof borders;
@@ -70,13 +68,14 @@ export const lx = (
     } else {
       classNames.add(borders.border);
     }
-    classNames.add(variants[config.intent ?? 'secondary']);
+    if (config.intent || variant !== 'glass') {
+      classNames.add(variants[config.intent ?? 'secondary']);
+    }
   }
 
-  const resolvedCorners = config.rounded ? 'round' : config.corners;
-  if (resolvedCorners) {
-    if (typeof resolvedCorners === 'string') {
-      const key = camelKey(['corners', resolvedCorners]) as keyof typeof corners;
+  if (config.corners) {
+    if (typeof config.corners === 'string') {
+      const key = camelKey(['corners', config.corners]) as keyof typeof corners;
       classNames.add(corners[key]);
     } else {
       classNames.add(corners.corners);
@@ -87,7 +86,7 @@ export const lx = (
     const key = camelKey(['size', config.size]) as keyof typeof sizes;
     classNames.add(sizes[key]);
 
-    if (config.rounded) {
+    if (config.corners === 'round') {
       classNames.add(sizes.rounded);
     }
 

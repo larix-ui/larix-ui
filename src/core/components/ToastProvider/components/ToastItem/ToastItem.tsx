@@ -61,9 +61,8 @@ export const ToastItem = ({
     <Toast.Root
       className={clsx(lx({
         corners: 'wide',
-        variant: 'surface',
+        variant: glass ? 'glass' : 'surface',
         border: true,
-        glass,
       }), styles.toast)}
       toast={toast}
       swipeDirection={swipeDirections[position]}

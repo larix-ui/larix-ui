@@ -19,7 +19,7 @@ export const FooterBarActions = ({
     <Button
       {...action}
       key={index}
-      rounded={mobile || action.rounded}
+      corners={mobile ? 'round' : action.corners}
       size={mobile ? 'large' : action.size}
       text={mobile ? undefined : action.text}
     />

@@ -36,8 +36,7 @@ export const Widget = ({
     <div
       {...props}
       className={lx({
-        variant: 'surface',
-        glass,
+        variant: glass ? 'glass' : 'surface',
         elevation,
         border: true,
         corners: 'normal',

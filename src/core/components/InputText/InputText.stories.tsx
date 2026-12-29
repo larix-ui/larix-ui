@@ -31,13 +31,13 @@ const meta: Meta<typeof InputText> = {
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the input.',
       table: { category: 'Appearance' },
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of the input.',
       table: { category: 'Appearance' },
     },
@@ -47,6 +47,12 @@ const meta: Meta<typeof InputText> = {
       table: { category: 'Behavior' },
     },
     icon: { table: { disable: true } },
+    size: {
+      control: 'select',
+      options: ['small', 'normal', 'large'],
+      description: 'The size of the input.',
+      table: { category: 'Appearance' },
+    },
   },
 };
 
@@ -61,6 +67,7 @@ export const Default: Story = {
     disabled: false,
     intent: 'secondary',
     placeholder: 'Enter your name...',
+    size: 'normal',
     variant: 'ghost',
   },
 };

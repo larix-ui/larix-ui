@@ -108,9 +108,8 @@ export const Dialog = ({
         <BaseDialog.Popup
           className={clsx(lx({
             corners: 'wide',
-            variant: 'surface',
+            variant: glass ? 'glass' : 'surface',
             border: true,
-            glass,
           }), styles.dialogPopup)}
           style={{
             '--dialog-user-max-width': getCssValue(maxWidth),

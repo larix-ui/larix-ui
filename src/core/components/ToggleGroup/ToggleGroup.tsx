@@ -53,7 +53,6 @@ interface ToggleGroupBaseProps extends Omit<HTMLAttributes<HTMLDivElement>,
   loopFocus?: boolean;
   options: ToggleGroupOption[];
   orientation?: ElementOrientation;
-  rounded?: boolean;
   size?: ElementSize;
   variant?: ElementVariant;
 }
@@ -91,7 +90,6 @@ export const ToggleGroup = forwardRef<ElementRef<typeof BaseToggleGroup>, Toggle
   corners = 'normal',
   options,
   orientation = 'horizontal',
-  rounded = false,
   size = 'normal',
   style,
   value,
@@ -133,7 +131,6 @@ export const ToggleGroup = forwardRef<ElementRef<typeof BaseToggleGroup>, Toggle
             corners,
             border,
             size,
-            rounded,
             square: !!option.icon && !option.text,
           }), styles.toggleGroupItem)}
           style={getItemPressedStyle(activeVariant, activeIntent)}
