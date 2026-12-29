@@ -31,11 +31,6 @@ const meta: Meta<typeof Select> = {
       description: 'The corner radius of the input and its popup. The popup of a round input uses wide corners.',
       table: { category: 'Appearance' },
     },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the input has rounded ends. Its popup uses wide corners.',
-      table: { category: 'Appearance' },
-    },
     intent: {
       control: 'select',
       options: ['primary', 'secondary', 'danger', 'warning', 'success', 'info'],
@@ -76,7 +71,6 @@ export const Text: Story = {
     corners: 'normal',
     disabled: false,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -97,7 +91,6 @@ export const Numeric: Story = {
     corners: 'normal',
     disabled: false,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -118,7 +111,6 @@ export const CustomItemComponents: Story = {
     corners: 'normal',
     disabled: false,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -150,7 +142,6 @@ export const ControlledValue: Story = {
     corners: 'normal',
     disabled: false,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: [
@@ -171,7 +162,6 @@ export const ManyItems: Story = {
     corners: 'normal',
     disabled: false,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     variant: 'ghost',
     options: Array.from({ length: 200 }, (_, i) => ({

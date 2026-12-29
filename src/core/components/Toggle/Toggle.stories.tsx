@@ -62,11 +62,6 @@ const meta: Meta<typeof Toggle> = {
       description: 'The corner radius of the toggle.',
       table: { category: 'Appearance' },
     },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the toggle has rounded ends.',
-      table: { category: 'Appearance' },
-    },
     defaultPressed: {
       control: 'boolean',
       description: 'Whether the toggle starts pressed, when uncontrolled.',
@@ -92,7 +87,6 @@ export const Text: Story = {
     defaultPressed: false,
     disabled: false,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     text: 'Favorite',
     variant: 'ghost',
@@ -110,7 +104,6 @@ export const Icon: Story = {
     disabled: false,
     icon: <Heart />,
     intent: 'secondary',
-    rounded: false,
     size: 'normal',
     variant: 'ghost',
   },

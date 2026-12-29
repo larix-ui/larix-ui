@@ -102,10 +102,6 @@ const meta: Meta<typeof TabsList> = {
       control: 'boolean',
       description: 'Show icons only, hiding text labels.',
     },
-    rounded: {
-      control: 'boolean',
-      description: 'Make the tabs list and its tabs pill-shaped. Overrides corners.',
-    },
     maxWidth: {
       control: 'number',
       description: 'Max width of the footer tabs list (only applies when asFooter is true).',
@@ -129,7 +125,6 @@ const defaultArgs: TabsListProps = {
   corners: 'normal',
   glass: false,
   iconOnly: false,
-  rounded: false,
   size: 'normal',
 };
 

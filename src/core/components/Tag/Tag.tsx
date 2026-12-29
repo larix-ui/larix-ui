@@ -32,13 +32,11 @@ export const Tag = forwardRef<HTMLSpanElement | HTMLAnchorElement, TagProps>(({
   target,
   text,
   variant = 'solid',
-  rounded,
   ...props
 }, ref): ReactElement => {
-  const resolvedCorners = rounded ? 'round' : corners;
   const resolvedClassName = clsx(lx({
     border,
-    corners: resolvedCorners,
+    corners,
     intent,
     variant,
   }), styles.tag, className);
@@ -72,7 +70,7 @@ export const Tag = forwardRef<HTMLSpanElement | HTMLAnchorElement, TagProps>(({
       <a
         ref={ref as Ref<HTMLAnchorElement>}
         className={resolvedClassName}
-        data-corners={resolvedCorners === true ? 'normal' : resolvedCorners || undefined}
+        data-corners={corners === true ? 'normal' : corners || undefined}
         data-size={size}
         href={href}
         rel={rel}
@@ -91,7 +89,7 @@ export const Tag = forwardRef<HTMLSpanElement | HTMLAnchorElement, TagProps>(({
       className={resolvedClassName}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
-      data-corners={resolvedCorners === true ? 'normal' : resolvedCorners || undefined}
+      data-corners={corners === true ? 'normal' : corners || undefined}
       data-size={size}
       onClick={onClick}
       {...props}

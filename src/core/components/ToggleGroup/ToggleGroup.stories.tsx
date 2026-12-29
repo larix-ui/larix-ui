@@ -57,11 +57,6 @@ const meta: Meta<typeof ToggleGroup> = {
       description: 'The corner radius of each item.',
       table: { category: 'Appearance' },
     },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the group has rounded ends.',
-      table: { category: 'Appearance' },
-    },
     equal: {
       control: 'boolean',
       description: 'Whether all items are forced to an equal size.',
@@ -108,7 +103,6 @@ const sharedArgs = {
   loopFocus: true,
   multiple: false,
   orientation: 'horizontal',
-  rounded: false,
   size: 'normal',
   variant: 'ghost',
 } as const;

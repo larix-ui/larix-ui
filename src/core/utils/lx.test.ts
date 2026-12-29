@@ -26,9 +26,8 @@ describe('lx', () => {
     );
   });
 
-  it('gives round corners the same result as rounded.', () => {
-    const classes = getClasses({ corners: 'round', size: 'large' });
-    expect(classes).toContain(sizes.rounded);
-    expect(classes).toEqual(getClasses({ corners: 'normal', rounded: true, size: 'large' }));
+  it('gives only round corners the rounded size class.', () => {
+    expect(getClasses({ corners: 'round', size: 'large' })).toContain(sizes.rounded);
+    expect(getClasses({ corners: 'normal', size: 'large' })).not.toContain(sizes.rounded);
   });
 });

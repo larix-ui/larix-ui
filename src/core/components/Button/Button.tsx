@@ -34,9 +34,6 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   loading?: boolean;
   onNavigate?: (path: string) => void;
   rel?: string;
-
-  /** @deprecated Use `corners="round"`. */
-  rounded?: boolean;
   size?: ElementSize;
   target?: string;
   text?: string;
@@ -56,7 +53,6 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
   loading = false,
   onNavigate,
   rel,
-  rounded,
   size = 'normal',
   target,
   text,
@@ -69,7 +65,6 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
     collapsePadding,
     corners,
     intent,
-    rounded,
     size,
     square: icon && !text,
     variant,

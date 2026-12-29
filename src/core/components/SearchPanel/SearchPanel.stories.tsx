@@ -224,7 +224,7 @@ const FilteredStory = (args: StoryArgs): ReactElement => {
       groups={groups}
       onChange={setValue}
       onSelect={(item) => alert(`Selected ${item.title}`)}
-      rounded
+      corners="round"
       size="small"
       sortFields={[{ value: 'title', label: 'Title' }]}
       value={value}

@@ -21,9 +21,6 @@ export interface PaginationProps {
   currentPage: number;
   lastPage: number;
   onNavigate: (page: number) => void;
-
-  /** @deprecated Use `corners="round"`. */
-  rounded?: boolean;
   size?: ElementSize;
 }
 
@@ -32,13 +29,12 @@ export const Pagination = ({
   currentPage,
   lastPage,
   onNavigate,
-  rounded,
   size = 'normal',
 }: PaginationProps): ReactElement => {
   const { trackRef, slotRef, slotCount, slotWidth } = usePageSlots(lastPage);
 
   const shared: Partial<ButtonProps> = {
-    corners: rounded ? 'round' : corners,
+    corners,
     intent: 'secondary',
     size,
     variant: 'ghost',

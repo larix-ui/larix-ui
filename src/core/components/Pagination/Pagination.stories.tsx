@@ -31,11 +31,6 @@ const meta: Meta<typeof Pagination> = {
       description: 'The last available page number.',
       table: { category: 'Content' },
     },
-    rounded: {
-      control: 'boolean',
-      description: 'Whether the page buttons have rounded ends.',
-      table: { category: 'Appearance' },
-    },
     size: {
       control: 'select',
       options: ['small', 'normal', 'large'],
@@ -63,9 +58,9 @@ const PaginationStory = (args: Parameters<typeof Pagination>[0]) => {
 export const Default: Story = {
   name: 'Default',
   args: {
+    corners: 'normal',
     currentPage: 4,
     lastPage: 10,
-    rounded: false,
     size: 'normal',
   },
   render: (args) => <PaginationStory {...args} />,

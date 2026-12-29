@@ -20,7 +20,6 @@ import styles from './MarkdownEditorLinkPopover.module.scss';
 export interface MarkdownEditorLinkPopoverProps extends Pick<ToggleProps,
   'corners' |
   'intent' |
-  'rounded' |
   'size'
 > {
   className?: string;

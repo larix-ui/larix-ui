@@ -21,7 +21,6 @@ export interface FilterBarProps extends Pick<ButtonProps,
   'border' |
   'corners' |
   'intent' |
-  'rounded' |
   'size' |
   'variant'
 > {
@@ -44,20 +43,18 @@ export const FilterBar = ({
   activeVariant = 'shaded',
   border = true,
   className,
-  corners,
+  corners = 'round',
   filters = [],
   intent = 'secondary',
   onChange,
-  rounded,
   size = 'small',
   sortFields = [],
   value,
   variant = 'ghost',
 }: FilterBarProps): ReactElement => {
-  const defaultCorners = rounded === false ? 'normal' : 'round';
   const buttonProps = {
     border,
-    corners: rounded ? 'round' : corners ?? defaultCorners,
+    corners,
     intent,
     size,
   };

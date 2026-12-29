@@ -18,9 +18,6 @@ export interface BreadcrumbsProps {
   corners?: boolean | ElementCorners;
   items: BreadcrumbItem[];
   onNavigate?: (path: string) => void;
-
-  /** @deprecated Use `corners="round"`. */
-  rounded?: boolean;
 }
 
 export const Breadcrumbs = ({
@@ -28,7 +25,6 @@ export const Breadcrumbs = ({
   corners = 'normal',
   items,
   onNavigate,
-  rounded = false,
 }: BreadcrumbsProps): ReactElement => (
   <nav className={clsx(styles.breadcrumbs, className)} aria-label="Breadcrumb">
     <ol className={styles.breadcrumbsList}>
@@ -44,7 +40,7 @@ export const Breadcrumbs = ({
                 className={lx({
                   variant: 'ghost',
                   size: 'small',
-                  corners: rounded ? 'round' : corners,
+                  corners,
                   collapsePadding: true,
                 }, styles.breadcrumbsLink)}
                 href={href}

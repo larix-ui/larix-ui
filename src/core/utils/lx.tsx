@@ -28,9 +28,6 @@ type LxConfig = {
   size?: ElementSize;
   elevation?: ElementElevation;
   collapsePadding?: boolean;
-
-  /** @deprecated Use `corners="round"`. */
-  rounded?: boolean;
   square?: boolean;
   border?: boolean | Side | Side[];
   corners?: boolean | ElementCorners;
@@ -76,10 +73,9 @@ export const lx = (
     }
   }
 
-  const resolvedCorners = config.rounded ? 'round' : config.corners;
-  if (resolvedCorners) {
-    if (typeof resolvedCorners === 'string') {
-      const key = camelKey(['corners', resolvedCorners]) as keyof typeof corners;
+  if (config.corners) {
+    if (typeof config.corners === 'string') {
+      const key = camelKey(['corners', config.corners]) as keyof typeof corners;
       classNames.add(corners[key]);
     } else {
       classNames.add(corners.corners);
@@ -90,7 +86,7 @@ export const lx = (
     const key = camelKey(['size', config.size]) as keyof typeof sizes;
     classNames.add(sizes[key]);
 
-    if (resolvedCorners === 'round') {
+    if (config.corners === 'round') {
       classNames.add(sizes.rounded);
     }
 

@@ -119,7 +119,6 @@ const meta: Meta<StoryArgs> = {
       description: 'The corner radius of the pills and buttons.',
       table: { category: 'Appearance' },
     },
-    rounded: { table: { disable: true } },
     filters: {
       table: { disable: true },
     },
