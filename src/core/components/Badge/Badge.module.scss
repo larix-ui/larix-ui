@@ -3,6 +3,9 @@
 
 @layer components {
   .badge {
+    /* How far a rounded corner's curve is from the corner itself, on each axis: r * (1 - cos(45deg)) */
+    --badge-corner-inset: calc(min(var(--element-radius, 0px), var(--element-height, 1rem) / 2) * 0.293);
+
     position: relative;
 
     &[data-badge-visible]::after {
@@ -11,14 +14,15 @@
       --padding-y: calc((var(--size) - var(--content-size)) / 2);
       --padding-x: calc(var(--padding-y) + 0.125rem);
       --offset: calc(var(--size) / -2);
+      --corner-offset: calc(var(--offset) + var(--badge-corner-inset));
 
       @include text.shared;
 
       content: var(--badge-value);
 
       position: absolute;
-      top: var(--offset);
-      right: var(--offset);
+      top: var(--corner-offset);
+      right: var(--corner-offset);
 
       box-sizing: border-box;
       min-width: var(--size);
@@ -47,9 +51,9 @@
     }
 
     &[data-badge-position="top-left"]::after {
-      top: var(--offset);
+      top: var(--corner-offset);
       right: auto;
-      left: var(--offset);
+      left: var(--corner-offset);
     }
 
     &[data-badge-position="top"]::after {
@@ -74,8 +78,8 @@
 
     &[data-badge-position="bottom-right"]::after {
       top: auto;
-      right: var(--offset);
-      bottom: var(--offset);
+      right: var(--corner-offset);
+      bottom: var(--corner-offset);
     }
 
     &[data-badge-position="bottom"]::after {
@@ -89,8 +93,8 @@
     &[data-badge-position="bottom-left"]::after {
       top: auto;
       right: auto;
-      bottom: var(--offset);
-      left: var(--offset);
+      bottom: var(--corner-offset);
+      left: var(--corner-offset);
     }
   }
 }

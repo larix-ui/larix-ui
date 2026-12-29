@@ -1,23 +1,39 @@
 @use "./layers";
 
+/* Describes the element itself, so its children must not inherit it. */
+@property --element-radius {
+  inherits: false;
+  syntax: "*";
+}
+
 @layer variants {
   .corners {
-    border-radius: var(--lx-border-radius-normal);
+    --element-radius: var(--lx-border-radius-normal);
+
+    border-radius: var(--element-radius);
 
     &-tight {
-      border-radius: var(--lx-border-radius-tight);
+      --element-radius: var(--lx-border-radius-tight);
+
+      border-radius: var(--element-radius);
     }
 
     &-normal {
-      border-radius: var(--lx-border-radius-normal);
+      --element-radius: var(--lx-border-radius-normal);
+
+      border-radius: var(--element-radius);
     }
 
     &-wide {
-      border-radius: var(--lx-border-radius-wide);
+      --element-radius: var(--lx-border-radius-wide);
+
+      border-radius: var(--element-radius);
     }
 
     &-round {
-      border-radius: 9999px;
+      --element-radius: 9999px;
+
+      border-radius: var(--element-radius);
     }
   }
 }

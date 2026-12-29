@@ -21,6 +21,8 @@ $sizes: "small", "normal", "large";
   $padding-y: calc(($height - 1em) / 2 - var(--lx-border-width));
   $padding-x: calc(($height - 1em) / 2 - var(--lx-border-width));
 
+  --element-height: #{$height};
+
   position: relative;
 
   align-items: center;
