@@ -45,6 +45,11 @@ const meta: Meta<DrawerProps> = {
       description: 'Caps the maximum size of the drawer (width for left/right, height for top/bottom).',
       table: { category: 'Appearance' },
     },
+    padding: {
+      control: 'object',
+      description: 'The padding of the header and content, as a single value or one per side.',
+      table: { category: 'Appearance' },
+    },
     side: {
       control: 'select',
       options: ['top', 'bottom', 'left', 'right'],

@@ -15,6 +15,7 @@ import { getCssValue, lx } from '../../utils';
 import { Button } from '../Button';
 import { ScrollArea } from '../ScrollArea';
 import { DrawerContext, DrawerContextProvider } from './Drawer.context';
+import { DrawerPadding, getPaddingStyle } from './Drawer.utils';
 
 import styles from './Drawer.module.scss';
 
@@ -36,6 +37,7 @@ export interface DrawerProps extends SingleSideModalProps {
   onClose?: (dirty: boolean) => void;
   onOpenChangeComplete?: (open: boolean) => void;
   open?: boolean;
+  padding?: DrawerPadding;
   side?: Side;
   title?: string;
   trigger?: ReactElement;
@@ -52,6 +54,7 @@ export const Drawer = ({
   onClose,
   onOpenChangeComplete,
   open,
+  padding,
   side = 'bottom',
   title,
   trigger,
@@ -77,11 +80,13 @@ export const Drawer = ({
     ['data-full-width']: fullSize || undefined,
     style: {
       '--drawer-user-max-width': getCssValue(maxSize),
+      ...getPaddingStyle(padding),
     } as CSSProperties,
   } : {
     ['data-full-height']: fullSize || undefined,
     style: {
       '--drawer-user-max-height': getCssValue(maxSize),
+      ...getPaddingStyle(padding),
     } as CSSProperties,
   };
 

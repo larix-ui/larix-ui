@@ -74,3 +74,11 @@ export const WithText: Story = {
     children: <Button text="Notifications" variant="shaded" />,
   },
 };
+
+export const Rounded: Story = {
+  args: {
+    value: '2',
+    color: 'accent',
+    children: <Button text="Filter" size="large" variant="shaded" rounded />,
+  },
+};

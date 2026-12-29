@@ -48,16 +48,13 @@
       cursor: grab;
       position: absolute;
 
+      // Ensures the hit area is 40px. It only extends outside the drawer, so it never covers the content.
       &::before {
-        --offset: calc((40px - var(--lx-modal-padding)) / -2); // Negative
+        --offset: calc(var(--drawer-handle-size) - 40px); // Negative
 
         content: "";
-
         position: absolute;
-        top: var(--offset);
-        right: var(--offset);
-        bottom: var(--offset);
-        left: var(--offset);
+        inset: 0;
       }
 
       &:active {
@@ -71,10 +68,22 @@
 
     &-popup {
       --stack-scale: calc(1 - 0.05 * var(--nested-drawers, 0));
-      --drawer-padding-top: calc(var(--lx-modal-padding) + env(safe-area-inset-top));
-      --drawer-padding-right: calc(var(--lx-modal-padding) + env(safe-area-inset-right));
-      --drawer-padding-bottom: calc(var(--lx-modal-padding) + env(safe-area-inset-bottom));
-      --drawer-padding-left: calc(var(--lx-modal-padding) + env(safe-area-inset-left));
+
+      // The room the handle needs, measured from the drawer's outer edge.
+      --drawer-handle-size: calc(1.5rem - var(--lx-border-width));
+
+      // The `padding` prop, adjusted for the safe areas. Consumers which disable the padding can use
+      // these to line their content up with the header. The side with the handle is set below. It
+      // never touches the screen edge, so instead of a safe area it has a minimum.
+      /* stylelint-disable @stylistic/max-line-length */
+      --drawer-padding-top: calc(var(--drawer-user-padding-top, var(--lx-modal-padding)) + env(safe-area-inset-top));
+      --drawer-padding-right: calc(var(--drawer-user-padding-right, var(--lx-modal-padding)) + env(safe-area-inset-right));
+      --drawer-padding-bottom: calc(var(--drawer-user-padding-bottom, var(--lx-modal-padding)) + env(safe-area-inset-bottom));
+      --drawer-padding-left: calc(var(--drawer-user-padding-left, var(--lx-modal-padding)) + env(safe-area-inset-left));
+      /* stylelint-enable @stylistic/max-line-length */
+
+      // Ignores the `padding` prop, so it never moves the close button.
+      --drawer-close-padding: calc(var(--lx-modal-padding) + env(safe-area-inset-right));
 
       @include shadows.elevated;
 
@@ -137,7 +146,7 @@
         }
 
         .drawer-handle {
-          width: var(--lx-modal-padding);
+          width: var(--drawer-handle-size);
 
           &-indicator {
             width: 0.25rem;
@@ -148,6 +157,13 @@
 
       // Left-anchored drawer
       &[data-swipe-direction="left"] {
+        --drawer-padding-right:
+          max(
+            var(--drawer-user-padding-right, var(--lx-modal-padding)),
+            var(--drawer-handle-size)
+          );
+        --drawer-close-padding: max(var(--lx-modal-padding), var(--drawer-handle-size));
+
         inset: 0 auto 0 0;
         margin-left: calc(-1 * var(--lx-bleed));
         padding-left: var(--lx-bleed);
@@ -160,11 +176,21 @@
 
         .drawer-handle {
           inset: 0 0 0 auto;
+
+          &::before {
+            right: var(--offset);
+          }
         }
       }
 
       // Right-anchored drawer
       &[data-swipe-direction="right"] {
+        --drawer-padding-left:
+          max(
+            var(--drawer-user-padding-left, var(--lx-modal-padding)),
+            var(--drawer-handle-size)
+          );
+
         inset: 0 0 0 auto;
         margin-right: calc(-1 * var(--lx-bleed));
         padding-right: var(--lx-bleed);
@@ -177,6 +203,10 @@
 
         .drawer-handle {
           inset: 0 auto 0 0;
+
+          &::before {
+            left: var(--offset);
+          }
         }
       }
 
@@ -197,7 +227,7 @@
         }
 
         .drawer-handle {
-          height: var(--lx-modal-padding);
+          height: var(--drawer-handle-size);
 
           &-indicator {
             width: 4rem;
@@ -208,6 +238,12 @@
 
       // Top
       &[data-swipe-direction="up"] {
+        --drawer-padding-bottom:
+          max(
+            var(--drawer-user-padding-bottom, var(--lx-modal-padding)),
+            var(--drawer-handle-size)
+          );
+
         inset: 0 0 auto;
 
         margin-top: calc(-1 * var(--lx-bleed));
@@ -222,11 +258,21 @@
 
         .drawer-handle {
           inset: auto 0 0;
+
+          &::before {
+            bottom: var(--offset);
+          }
         }
       }
 
       // Bottom
       &[data-swipe-direction="down"] {
+        --drawer-padding-top:
+          max(
+            var(--drawer-user-padding-top, var(--lx-modal-padding)),
+            var(--drawer-handle-size)
+          );
+
         inset: auto 0 0;
         margin-bottom: calc(-1 * var(--lx-bleed));
         padding-bottom: var(--lx-bleed);
@@ -239,6 +285,10 @@
 
         .drawer-handle {
           inset: 0 0 auto;
+
+          &::before {
+            top: var(--offset);
+          }
         }
       }
     }
@@ -252,30 +302,7 @@
 
       grid-area: header;
       justify-content: space-between;
-      padding: var(--lx-modal-padding) var(--lx-modal-padding) 1rem;
-
-      // Only inset for the safe area on edges where this drawer's popup actually touches the
-      // screen edge for its anchor direction.
-      .drawer-popup[data-swipe-direction="up"] & {
-        padding-top: var(--drawer-padding-top);
-        padding-right: var(--drawer-padding-right);
-        padding-left: var(--drawer-padding-left);
-      }
-
-      .drawer-popup[data-swipe-direction="down"] & {
-        padding-right: var(--drawer-padding-right);
-        padding-left: var(--drawer-padding-left);
-      }
-
-      .drawer-popup[data-swipe-direction="left"] & {
-        padding-top: var(--drawer-padding-top);
-        padding-left: var(--drawer-padding-left);
-      }
-
-      .drawer-popup[data-swipe-direction="right"] & {
-        padding-top: var(--drawer-padding-top);
-        padding-right: var(--drawer-padding-right);
-      }
+      padding: var(--drawer-padding-top) var(--drawer-close-padding) 1rem var(--drawer-padding-left);
 
       &-close {
         margin: -0.25rem;
@@ -299,30 +326,7 @@
       }
 
       &[data-padding="true"] {
-        padding: 0 var(--lx-modal-padding) var(--lx-modal-padding);
-
-        // Only inset for the safe area on edges where this drawer's popup
-        // actually touches the screen edge for its anchor direction.
-        .drawer-popup[data-swipe-direction="up"] & {
-          padding-right: var(--drawer-padding-right);
-          padding-left: var(--drawer-padding-left);
-        }
-
-        .drawer-popup[data-swipe-direction="down"] & {
-          padding-right: var(--drawer-padding-right);
-          padding-bottom: var(--drawer-padding-bottom);
-          padding-left: var(--drawer-padding-left);
-        }
-
-        .drawer-popup[data-swipe-direction="left"] & {
-          padding-bottom: var(--drawer-padding-bottom);
-          padding-left: var(--drawer-padding-left);
-        }
-
-        .drawer-popup[data-swipe-direction="right"] & {
-          padding-right: var(--drawer-padding-right);
-          padding-bottom: var(--drawer-padding-bottom);
-        }
+        padding: 0 var(--drawer-padding-right) var(--drawer-padding-bottom) var(--drawer-padding-left);
       }
     }
   }
