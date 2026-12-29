@@ -1,6 +1,10 @@
 import Color from 'colorjs.io';
 
-import { ElementIntent, ThemeColor } from '../../types';
+import {
+  ElementIntent,
+  THEME_SURFACES,
+  ThemeColor,
+} from '../../types';
 import { Theme } from './ThemeProvider.types';
 
 export const shift = (color: string, value: number): string => {
@@ -43,30 +47,36 @@ const tintGlass = (theme: Theme, value: number): string => {
 };
 
 export const buildThemeVars = (theme: Theme): Record<string, string> => {
+  const backdropBg = theme.surface.backdrop.bg;
   const vars: Record<string, string> = {
-    '--lx-color-card-bg': theme.surface.card.bg,
-    '--lx-color-card-border': theme.surface.card.border,
-    '--lx-color-glass-bg': theme.surface.glass.bg,
+    '--lx-color-backdrop-bg-nested': alpha(backdropBg, new Color(backdropBg).alpha * 0.5),
     '--lx-color-glass-bg-hover': tintGlass(theme, 0),
     '--lx-color-glass-bg-active': tintGlass(theme, 0.05),
-    '--lx-color-glass-border': theme.surface.glass.border,
     '--lx-color-glass-focus-outline': alpha(theme.colors.neutral.focus, 0.45),
-    '--lx-color-page-bg': theme.surface.page.bg,
-    '--lx-color-skeleton-bg': theme.surface.skeleton.bg,
+    '--lx-color-skeleton-bg': theme.skeleton.bg,
     '--lx-color-text-body': theme.text.body,
     '--lx-color-text-header': theme.text.header,
     '--lx-color-text-link': theme.text.link,
     '--lx-color-text-muted': theme.text.muted,
     '--lx-color-text-ui': theme.text.ui,
-    '--lx-overlay-strength': String(theme.overlayStrength),
     '--lx-shadow-strength': String(theme.shadowStrength),
-    '--lx-glass-bg-blur': `${theme.surface.glass.bgBlur}px`,
-    '--lx-skeleton-animation': `lx-skeleton-${theme.skeletonAnimation}`,
-    '--lx-skeleton-text-proportion': String(theme.skeletonTextProportion),
+    '--lx-skeleton-animation': `lx-skeleton-${theme.skeleton.animation}`,
+    '--lx-skeleton-text-proportion': String(theme.skeleton.textProportion),
     '--lx-scroll-indicator-shadow': `rgb(0 0 0 / ${theme.shadowStrength * 0.8})`,
-    '--lx-modal-backdrop-bg': `rgb(0 0 0 / ${theme.overlayStrength})`,
-    '--lx-modal-backdrop-nested-bg': `rgb(0 0 0 / ${theme.overlayStrength * 0.5})`,
   };
+
+  /* Every variable is set for every surface, because those which are not set
+   * would fall back to the default values of the light theme in
+   * `variables.scss`.
+   */
+  for (const surface of THEME_SURFACES) {
+    const { bg, bgBlur, border } = theme.surface[surface];
+    Object.assign(vars, {
+      [`--lx-color-${surface}-bg`]: bg,
+      [`--lx-color-${surface}-border`]: border ?? 'transparent',
+      [`--lx-${surface}-bg-blur`]: bgBlur ? `blur(${bgBlur}px)` : 'none',
+    });
+  }
 
   for (const [color, { bg, text }] of Object.entries(theme.colors)) {
     Object.assign(vars, {

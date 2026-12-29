@@ -23,28 +23,32 @@
 
     // @generated-start
 
-    --lx-color-card-bg: #FFFFFF;
-    --lx-color-card-border: #E8E8E8;
-    --lx-color-glass-bg: #FFFFFF99;
+    --lx-color-backdrop-bg-nested: #0000003A;
     --lx-color-glass-bg-hover: #F4F4F499;
     --lx-color-glass-bg-active: #E9E9E999;
-    --lx-color-glass-border: #20202019;
     --lx-color-glass-focus-outline: #0090FF73;
-    --lx-color-page-bg: #F9F9F9;
     --lx-color-skeleton-bg: #20202019;
     --lx-color-text-body: #646464;
     --lx-color-text-header: #202020;
     --lx-color-text-link: #0D74CE;
     --lx-color-text-muted: #CECECE;
     --lx-color-text-ui: #646464;
-    --lx-overlay-strength: 0.45;
     --lx-shadow-strength: 0.05;
-    --lx-glass-bg-blur: 15px;
     --lx-skeleton-animation: lx-skeleton-pulse;
     --lx-skeleton-text-proportion: 0.75;
     --lx-scroll-indicator-shadow: rgb(0 0 0 / 4%);
-    --lx-modal-backdrop-bg: rgb(0 0 0 / 45%);
-    --lx-modal-backdrop-nested-bg: rgb(0 0 0 / 22.5%);
+    --lx-color-card-bg: #FFFFFF;
+    --lx-color-card-border: #E8E8E8;
+    --lx-card-bg-blur: none;
+    --lx-color-page-bg: #F9F9F9;
+    --lx-color-page-border: transparent;
+    --lx-page-bg-blur: none;
+    --lx-color-glass-bg: #FFFFFF99;
+    --lx-color-glass-border: #20202019;
+    --lx-glass-bg-blur: blur(15px);
+    --lx-color-backdrop-bg: #00000073;
+    --lx-color-backdrop-border: transparent;
+    --lx-backdrop-bg-blur: blur(1.5px);
     --lx-color-accent-bg: #202020;
     --lx-color-accent-text: #FFFFFF;
     --lx-color-neutral-bg: #202020;

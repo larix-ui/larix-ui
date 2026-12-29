@@ -4,13 +4,10 @@ import { brandPrimary, brandSecondary } from './shared';
 export const daybreak: Theme = {
   displayName: 'Daybreak',
   dark: false,
-  overlayStrength: 0.45,
   shadowStrength: 0.05,
-  skeletonAnimation: 'pulse',
-  skeletonTextProportion: 0.75,
   surface: {
     glass: {
-      bg: brandSecondary(100, 0.6),
+      bg: brandSecondary(100, 0.65),
       bgBlur: 15,
       border: brandSecondary(45, 0.15),
     },
@@ -21,9 +18,15 @@ export const daybreak: Theme = {
       bg: brandSecondary(100),
       border: brandSecondary(90),
     },
-    skeleton: {
-      bg: brandSecondary(45, 0.15),
+    backdrop: {
+      bg: 'hsl(0, 0%, 0%, 0.45)',
+      bgBlur: 1.5,
     },
+  },
+  skeleton: {
+    animation: 'pulse',
+    textProportion: 0.75,
+    bg: brandSecondary(45, 0.15),
   },
   text: {
     body: brandSecondary(45),

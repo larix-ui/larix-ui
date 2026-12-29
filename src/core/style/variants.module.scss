@@ -165,6 +165,7 @@ $sides: "top", "right", "bottom", "left";
 
     border-color: var(--lx-color-card-border);
     background-color: var(--variant-bg);
+    backdrop-filter: var(--lx-card-bg-blur);
   }
 
   /* Like a surface, glass ignores intents. Only interactive glass has a text color of its own, so that
@@ -178,6 +179,6 @@ $sides: "top", "right", "bottom", "left";
     --variant-border: var(--lx-color-glass-border);
 
     background-color: var(--variant-bg);
-    backdrop-filter: blur(var(--lx-glass-bg-blur));
+    backdrop-filter: var(--lx-glass-bg-blur);
   }
 }

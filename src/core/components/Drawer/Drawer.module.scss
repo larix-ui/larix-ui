@@ -13,8 +13,8 @@
       min-height: 100dvh;
 
       opacity: calc(1 - var(--drawer-swipe-progress));
-      background-color: var(--lx-modal-backdrop-bg);
-      backdrop-filter: blur(1.5px);
+      background-color: var(--lx-color-backdrop-bg);
+      backdrop-filter: var(--lx-backdrop-bg-blur);
 
       @include motion.slow(opacity);
 
@@ -123,7 +123,7 @@
 
           border-radius: inherit;
 
-          background-color: var(--lx-modal-backdrop-nested-bg);
+          background-color: var(--lx-color-backdrop-bg-nested);
         }
       }
 

@@ -5,7 +5,7 @@ import {
 } from 'vitest';
 
 import { light } from './themes/light';
-import { ELEMENT_INTENTS } from '../../types';
+import { ELEMENT_INTENTS, THEME_SURFACES } from '../../types';
 import { buildThemeVars, mix } from './ThemeProvider.utils';
 
 const GLASS_TOKENS = [
@@ -55,5 +55,41 @@ describe('buildThemeVars', () => {
     });
     expect(vars['--lx-color-glass-bg-hover']).toMatch(/^#[0-9A-F]{6}80$/);
     expect(vars['--lx-color-glass-bg-active']).toMatch(/^#[0-9A-F]{6}80$/);
+  });
+
+  it.each(THEME_SURFACES)('sets the background, blur and border of the %s surface.', (surface) => {
+    const vars = buildThemeVars({
+      ...light,
+      surface: {
+        ...light.surface,
+        [surface]: { bg: '#12AB34', bgBlur: 5, border: '#FEDCBA' },
+      },
+    });
+    expect(vars[`--lx-color-${surface}-bg`]).toBe('#12AB34');
+    expect(vars[`--lx-${surface}-bg-blur`]).toBe('blur(5px)');
+    expect(vars[`--lx-color-${surface}-border`]).toBe('#FEDCBA');
+  });
+
+  it.each(THEME_SURFACES)('sets no blur and a transparent border if the %s surface has none.', (surface) => {
+    const vars = buildThemeVars({
+      ...light,
+      surface: {
+        ...light.surface,
+        [surface]: { bg: '#12AB34' },
+      },
+    });
+    expect(vars[`--lx-${surface}-bg-blur`]).toBe('none');
+    expect(vars[`--lx-color-${surface}-border`]).toBe('transparent');
+  });
+
+  it('gives nested backdrops half the opacity of the backdrop.', () => {
+    const vars = buildThemeVars({
+      ...light,
+      surface: {
+        ...light.surface,
+        backdrop: { bg: '#12AB3480' },
+      },
+    });
+    expect(vars['--lx-color-backdrop-bg-nested']).toBe('#12AB3440');
   });
 });
