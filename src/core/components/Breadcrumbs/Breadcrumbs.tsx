@@ -2,6 +2,7 @@ import { ReactElement, ReactNode } from 'react';
 import clsx from 'clsx';
 import { ChevronRight } from 'lucide-react';
 
+import { ElementCorners } from '../../types';
 import { handleNavigationClick } from '../../utils/handleNavigationClick';
 import { lx } from '../../utils/lx';
 
@@ -14,13 +15,17 @@ export interface BreadcrumbItem {
 
 export interface BreadcrumbsProps {
   className?: string;
+  corners?: boolean | ElementCorners;
   items: BreadcrumbItem[];
   onNavigate?: (path: string) => void;
+
+  /** @deprecated Use `corners="round"`. */
   rounded?: boolean;
 }
 
 export const Breadcrumbs = ({
   className,
+  corners = 'normal',
   items,
   onNavigate,
   rounded = false,
@@ -39,8 +44,7 @@ export const Breadcrumbs = ({
                 className={lx({
                   variant: 'ghost',
                   size: 'small',
-                  corners: 'normal',
-                  rounded,
+                  corners: rounded ? 'round' : corners,
                   collapsePadding: true,
                 }, styles.breadcrumbsLink)}
                 href={href}

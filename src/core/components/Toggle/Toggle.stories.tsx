@@ -23,13 +23,13 @@ const meta: Meta<typeof Toggle> = {
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the toggle while not pressed.',
       table: { category: 'Appearance' },
     },
     activeVariant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the toggle while pressed. Defaults to `variant`.',
       table: { category: 'Appearance' },
     },
@@ -58,7 +58,7 @@ const meta: Meta<typeof Toggle> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of the toggle.',
       table: { category: 'Appearance' },
     },

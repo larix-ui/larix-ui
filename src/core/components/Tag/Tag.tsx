@@ -14,7 +14,6 @@ import { ButtonProps } from '../Button';
 import styles from './Tag.module.scss';
 
 export interface TagProps extends Omit<ButtonProps, 'align' | 'collapsePadding' | 'iconPosition' | 'loading'> {
-  corners?: boolean | 'tight' | 'normal' | 'wide';
   onRemove?: () => void;
 }
 
@@ -36,9 +35,10 @@ export const Tag = forwardRef<HTMLSpanElement | HTMLAnchorElement, TagProps>(({
   rounded,
   ...props
 }, ref): ReactElement => {
+  const resolvedCorners = rounded ? 'round' : corners;
   const resolvedClassName = clsx(lx({
     border,
-    corners,
+    corners: resolvedCorners,
     intent,
     variant,
   }), styles.tag, className);
@@ -72,8 +72,8 @@ export const Tag = forwardRef<HTMLSpanElement | HTMLAnchorElement, TagProps>(({
       <a
         ref={ref as Ref<HTMLAnchorElement>}
         className={resolvedClassName}
+        data-corners={resolvedCorners === true ? 'normal' : resolvedCorners || undefined}
         data-size={size}
-        data-rounded={rounded || undefined}
         href={href}
         rel={rel}
         target={target}
@@ -91,8 +91,8 @@ export const Tag = forwardRef<HTMLSpanElement | HTMLAnchorElement, TagProps>(({
       className={resolvedClassName}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
+      data-corners={resolvedCorners === true ? 'normal' : resolvedCorners || undefined}
       data-size={size}
-      data-rounded={rounded || undefined}
       onClick={onClick}
       {...props}
     >

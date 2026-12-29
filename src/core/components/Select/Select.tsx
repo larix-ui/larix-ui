@@ -56,6 +56,8 @@ export interface SelectProps extends Omit<
   options: SelectOption[];
   placeholder?: ReactNode;
   renderValue?: (option: SelectOption | null) => ReactNode;
+
+  /** @deprecated Use `corners="round"`. */
   rounded?: boolean;
   size?: ElementSize;
   value?: SelectValue | null;
@@ -139,7 +141,7 @@ export const Select = forwardRef<SelectRef, SelectProps>(({
           <BaseSelect.Popup
             className={lx({
               border: true,
-              corners: rounded ? 'wide' : corners,
+              corners: rounded || corners === 'round' ? 'wide' : corners,
               elevation: 5,
               intent: 'secondary',
               variant: 'surface',

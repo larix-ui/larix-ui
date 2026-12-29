@@ -50,6 +50,12 @@ const meta: Meta<typeof InputDuration> = {
       table: { category: 'Behavior' },
     },
     onChange: { table: { disable: true } },
+    size: {
+      control: 'select',
+      options: ['small', 'normal', 'large'],
+      description: 'The size of the input.',
+      table: { category: 'Appearance' },
+    },
     step: {
       control: { type: 'number', min: 1 },
       description: 'How many of the smallest unit the arrow keys change the value by.',
@@ -58,7 +64,7 @@ const meta: Meta<typeof InputDuration> = {
     value: { table: { disable: true } },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the input.',
       table: { category: 'Appearance' },
     },
@@ -76,6 +82,7 @@ export const Default: Story = {
     intent: 'secondary',
     maxUnit: 'h',
     minUnit: 'm',
+    size: 'normal',
     step: 1,
     variant: 'ghost',
   },

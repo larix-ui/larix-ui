@@ -91,7 +91,7 @@ const meta: Meta<typeof TabsList> = {
     },
     corners: {
       control: 'select',
-      options: [false, 'tight', 'normal', 'wide'],
+      options: [false, 'tight', 'normal', 'wide', 'round'],
       description: 'Corner radius of the tabs list; its tabs follow it, inset by its padding.',
     },
     glass: {
@@ -150,7 +150,7 @@ export const Default: Story = {
 
 export const Rounded: Story = {
   name: 'Rounded',
-  args: { ...defaultArgs, rounded: true },
+  args: { ...defaultArgs, corners: 'round' },
   render: renderWithPanel,
 };
 

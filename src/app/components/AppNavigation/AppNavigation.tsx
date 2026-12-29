@@ -69,9 +69,8 @@ export const AppNavigation = ({
       {/* Glass is applied to this child, not the root. See AppNavigation.module.scss. */}
       {glass && (
         <div className={lx({
-          variant: 'surface',
+          variant: 'glass',
           border: 'bottom',
-          glass,
         }, styles.appNavigationGlass)} />
       )}
       <div className={styles.appNavigationContent} style={{ maxWidth }} data-layout={mobile ? 'mobile' : 'desktop'}>

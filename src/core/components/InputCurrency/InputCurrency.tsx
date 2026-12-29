@@ -64,6 +64,7 @@ export const InputCurrency = forwardRef<HTMLInputElement, InputCurrencyProps>(({
   intent = 'secondary',
   loading = false,
   onChange,
+  size = 'normal',
   value,
   variant = 'ghost',
   ...props
@@ -101,6 +102,7 @@ export const InputCurrency = forwardRef<HTMLInputElement, InputCurrencyProps>(({
         disabled={loading || disabled}
         intent={intent}
         options={currencies}
+        size={size}
         value={currency}
         variant={variant}
         onChange={handleCurrencyChange}
@@ -147,6 +149,7 @@ export const InputCurrency = forwardRef<HTMLInputElement, InputCurrencyProps>(({
           );
         }}
         maskDescription={`${amountText} ${currency.toUpperCase()}`}
+        size={size}
         type="text"
         value={getAmountDigits(amount)}
         variant={variant}

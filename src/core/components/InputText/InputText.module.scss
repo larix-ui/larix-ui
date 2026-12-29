@@ -3,29 +3,54 @@
 
 @layer components {
   .input-text {
-    --input-padding-start: calc((var(--lx-size-normal) - 1em) / 2);
-    --input-padding-end: calc((var(--lx-size-normal) - 1em) / 2);
+    --input-size: var(--lx-size-normal);
+    --input-inset: calc((var(--input-size) - 1em) / 2);
+    --input-icon-offset: 0px;
+    --input-padding-start: var(--input-inset);
+    --input-padding-end: var(--input-inset);
 
+    isolation: isolate;
     position: relative;
+
     width: 100%;
     padding: 0;
-    color: var(--lx-color-text-muted);
 
-    &[data-has-icon] {
-      --input-padding-start: var(--lx-size-normal);
+    color: var(--lx-color-text-ui);
+
+    &[data-size="small"] {
+      --input-size: var(--lx-size-small);
     }
 
+    &[data-size="large"] {
+      --input-size: var(--lx-size-large);
+    }
+
+    /* Matches the padding of other round elements (see `sizes.common`). The icon moves along with it,
+     * so that it starts at the same inset as the text would.
+     */
+    &[data-corners="round"] {
+      --input-inset: calc(var(--input-size) / 2 * 0.75);
+      --input-icon-offset: calc(var(--input-inset) - var(--input-size) * 0.3);
+    }
+
+    &[data-has-icon] {
+      --input-padding-start: calc(var(--input-size) + var(--input-icon-offset));
+    }
+
+    /* The input comes after the icon, so without this its background would cover it. */
     &-icon-wrapper {
       pointer-events: none;
 
       position: absolute;
+      z-index: 1;
+      left: var(--input-icon-offset);
 
       display: flex;
       align-items: center;
       justify-content: center;
 
-      width: var(--lx-size-normal);
-      height: var(--lx-size-normal);
+      width: var(--input-size);
+      height: var(--input-size);
 
       color: var(--lx-color-text-muted);
     }

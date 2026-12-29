@@ -132,7 +132,7 @@ export const SearchPanel = <T extends SearchPanelItem>({
         <BaseDialog.Backdrop className={styles.searchPanelBackdrop} />
         <BaseDialog.Popup
           aria-label={label}
-          className={lx({ variant: 'surface', border: true, glass }, styles.searchPanelPopup)}
+          className={lx({ variant: glass ? 'glass' : 'surface', border: true }, styles.searchPanelPopup)}
           initialFocus={inputRef}
           onKeyDown={(e) => e.key === 'Escape' && e.preventDefault()}
           data-expanded={hasQuery || fullHeight || undefined}

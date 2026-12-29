@@ -45,6 +45,12 @@ const meta: Meta<typeof InputDateTime> = {
       description: 'Interval in seconds between selectable second values.',
       table: { category: 'Behavior' },
     },
+    size: {
+      control: 'select',
+      options: ['small', 'normal', 'large'],
+      description: 'The size of the input.',
+      table: { category: 'Appearance' },
+    },
     value: { table: { disable: true } },
   },
 };
@@ -60,6 +66,7 @@ export const Default: Story = {
     mobile: false,
     placeholder: 'Pick a date & time',
     secondStep: 60,
+    size: 'normal',
   },
 };
 

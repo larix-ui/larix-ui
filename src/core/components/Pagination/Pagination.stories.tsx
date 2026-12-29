@@ -18,6 +18,12 @@ const meta: Meta<typeof Pagination> = {
   ],
   tags: ['autodocs'],
   argTypes: {
+    corners: {
+      control: 'select',
+      options: ['tight', 'normal', 'wide', 'round'],
+      description: 'The corner radius of the page buttons.',
+      table: { category: 'Appearance' },
+    },
     currentPage: { table: { disable: true } },
     onNavigate: { table: { disable: true } },
     lastPage: {

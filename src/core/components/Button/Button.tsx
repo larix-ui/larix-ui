@@ -34,6 +34,8 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   loading?: boolean;
   onNavigate?: (path: string) => void;
   rel?: string;
+
+  /** @deprecated Use `corners="round"`. */
   rounded?: boolean;
   size?: ElementSize;
   target?: string;

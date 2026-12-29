@@ -27,8 +27,8 @@ const meta: Meta<typeof Select> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
-      description: 'The corner radius of the input and its popup.',
+      options: ['tight', 'normal', 'wide', 'round'],
+      description: 'The corner radius of the input and its popup. The popup of a round input uses wide corners.',
       table: { category: 'Appearance' },
     },
     rounded: {
@@ -44,7 +44,7 @@ const meta: Meta<typeof Select> = {
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the input.',
       table: { category: 'Appearance' },
     },

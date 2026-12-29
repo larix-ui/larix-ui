@@ -12,6 +12,12 @@ const meta: Meta<typeof Breadcrumbs> = {
   tags: ['autodocs'],
   argTypes: {
     className: { table: { disable: true } },
+    corners: {
+      control: 'select',
+      options: ['tight', 'normal', 'wide', 'round'],
+      description: 'The corner radius of the links, which shows when hovering over them.',
+      table: { category: 'Appearance' },
+    },
     items: {
       control: 'object',
       description: 'The trail of pages. The last item is treated as the current page.',

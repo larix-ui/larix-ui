@@ -23,7 +23,7 @@ const meta: Meta<typeof Tag> = {
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the tag.',
       table: { category: 'Appearance' },
     },
@@ -51,7 +51,7 @@ const meta: Meta<typeof Tag> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of the tag.',
       table: { category: 'Appearance' },
     },

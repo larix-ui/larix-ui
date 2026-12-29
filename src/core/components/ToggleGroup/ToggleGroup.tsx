@@ -53,6 +53,8 @@ interface ToggleGroupBaseProps extends Omit<HTMLAttributes<HTMLDivElement>,
   loopFocus?: boolean;
   options: ToggleGroupOption[];
   orientation?: ElementOrientation;
+
+  /** @deprecated Use `corners="round"`. */
   rounded?: boolean;
   size?: ElementSize;
   variant?: ElementVariant;

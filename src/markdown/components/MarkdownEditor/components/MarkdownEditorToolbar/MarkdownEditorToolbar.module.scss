@@ -1,60 +1,22 @@
+@use "../../../../../core/style/inset-bar";
 @use "../../../../../core/style/layers";
 @use "../../../../../core/style/sizes";
 
 @layer components {
   .markdown-editor-toolbar {
-    --toolbar-border: 0px;
-    --toolbar-radius: 0px;
-    --toolbar-size: var(--lx-size-normal);
-    --toolbar-inset: 0.25rem;
-    --toolbar-item-size: calc(var(--toolbar-size) - 2 * var(--toolbar-inset));
     --toolbar-gap: 0.25rem;
+
+    @include inset-bar.inset-bar($inset: 0.25rem);
 
     display: flex;
     flex-shrink: 0;
     gap: var(--toolbar-gap);
     align-items: center;
 
-    box-sizing: border-box;
-    height: var(--toolbar-size);
-    padding: calc(var(--toolbar-inset) - var(--toolbar-border));
-
-    &[data-border="true"] {
-      --toolbar-border: var(--lx-border-width);
-    }
-
-    &[data-size="small"] {
-      --toolbar-size: var(--lx-size-small);
-    }
-
-    &[data-size="large"] {
-      --toolbar-size: var(--lx-size-large);
-    }
-
-    &[data-corners="tight"] {
-      --toolbar-radius: var(--lx-border-radius-tight);
-    }
-
-    &[data-corners="normal"] {
-      --toolbar-radius: var(--lx-border-radius-normal);
-    }
-
-    &[data-corners="wide"] {
-      --toolbar-radius: var(--lx-border-radius-wide);
-    }
-
-    &[data-rounded="true"] {
-      border-radius: calc(var(--toolbar-size) / 2);
-    }
-
     &-item {
-      @include sizes.common(var(--toolbar-item-size));
+      @include sizes.common(var(--inset-bar-item-size));
 
-      border-radius: 0;
-    }
-
-    &[data-corners]:not([data-rounded="true"]) &-item {
-      border-radius: max(var(--lx-border-radius-tight), var(--toolbar-radius) - var(--toolbar-inset));
+      border-radius: var(--inset-bar-item-radius);
     }
 
     &-block {

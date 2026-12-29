@@ -41,8 +41,8 @@ export const MobileNavigation = ({
         <Button
           {...props}
           aria-label="Open navigation menu"
+          corners="round"
           icon={<Menu />}
-          rounded
           size="large"
           variant="ghost"
         />
@@ -61,8 +61,8 @@ export const MobileNavigation = ({
               <Button
                 {...props}
                 aria-label="Close navigation menu"
+                corners="round"
                 icon={<X />}
-                rounded
                 size="large"
                 variant="ghost"
               />

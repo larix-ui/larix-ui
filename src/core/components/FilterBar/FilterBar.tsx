@@ -44,21 +44,21 @@ export const FilterBar = ({
   activeVariant = 'shaded',
   border = true,
   className,
-  corners = 'normal',
+  corners,
   filters = [],
   intent = 'secondary',
   onChange,
-  rounded = true,
+  rounded,
   size = 'small',
   sortFields = [],
   value,
   variant = 'ghost',
 }: FilterBarProps): ReactElement => {
+  const defaultCorners = rounded === false ? 'normal' : 'round';
   const buttonProps = {
     border,
-    corners,
+    corners: rounded ? 'round' : corners ?? defaultCorners,
     intent,
-    rounded,
     size,
   };
   const order = value.order ?? 'asc';

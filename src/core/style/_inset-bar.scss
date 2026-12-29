@@ -1,0 +1,38 @@
+@use "./sizes";
+
+/**
+ * A fixed height bar with items set inside its padding. Include it on the bar, which sets
+ * `data-border`, `data-corners` and `data-size`. Items can use `--inset-bar-item-size` as their
+ * height, and `--inset-bar-item-radius` as their border radius, so that their corners stay parallel
+ * to the bar's own.
+ */
+@mixin inset-bar($inset) {
+  --inset-bar-border: 0px;
+  --inset-bar-size: var(--lx-size-normal);
+  --inset-bar-item-size: calc(var(--inset-bar-size) - 2 * #{$inset});
+  --inset-bar-item-radius: 0px;
+
+  box-sizing: border-box;
+  height: var(--inset-bar-size);
+  padding: calc(#{$inset} - var(--inset-bar-border));
+
+  &[data-border="true"] {
+    --inset-bar-border: var(--lx-border-width);
+  }
+
+  @each $size in sizes.$sizes {
+    &[data-size="#{$size}"] {
+      --inset-bar-size: var(--lx-size-#{$size});
+    }
+  }
+
+  @each $corners in "tight", "normal", "wide" {
+    &[data-corners="#{$corners}"] {
+      --inset-bar-item-radius: max(var(--lx-border-radius-tight), var(--lx-border-radius-#{$corners}) - #{$inset});
+    }
+  }
+
+  &[data-corners="round"] {
+    --inset-bar-item-radius: 9999px;
+  }
+}

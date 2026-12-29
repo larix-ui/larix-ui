@@ -77,40 +77,39 @@
     }
 
     &[data-size="small"] {
-      height: 1.25rem;
-      padding: 0 0.375rem;
+      --tag-height: 1.25rem;
 
-      &[data-rounded] {
-        border-radius: calc(1.25rem / 2);
-      }
+      height: var(--tag-height);
+      padding: 0 0.375rem;
     }
 
     &[data-size="normal"] {
-      height: 1.625rem;
+      --tag-height: 1.625rem;
+
+      height: var(--tag-height);
       padding: 0 0.5rem;
 
       .tag-icon svg {
         width: 0.75rem;
         height: 0.75rem;
       }
-
-      &[data-rounded] {
-        border-radius: calc(1.625rem / 2);
-      }
     }
 
     &[data-size="large"] {
-      height: 2rem;
+      --tag-height: 2rem;
+
+      height: var(--tag-height);
       padding: 0 0.75rem;
 
       .tag-icon svg {
         width: 0.875rem;
         height: 0.875rem;
       }
+    }
 
-      &[data-rounded] {
-        border-radius: calc(2rem / 2);
-      }
+    /* Matches the padding of other round elements (see `sizes.common`). */
+    &[data-size][data-corners="round"] {
+      padding-inline: calc(var(--tag-height) / 2 * 0.75);
     }
   }
 }

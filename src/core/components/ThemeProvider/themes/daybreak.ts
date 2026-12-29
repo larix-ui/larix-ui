@@ -27,7 +27,7 @@ export const daybreak: Theme = {
   },
   text: {
     body: brandSecondary(45),
-    header: brandSecondary(25),
+    header: brandSecondary(30),
     ui: brandSecondary(35),
     muted: brandSecondary(60),
     link: brandPrimary(),

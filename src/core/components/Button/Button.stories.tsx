@@ -35,7 +35,7 @@ const meta: Meta<typeof Button> = {
     },
     variant: {
       control: 'select',
-      options: ['primary', 'secondary', 'outlined', 'ghost'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the button.',
       table: { category: 'Appearance' },
     },
@@ -58,7 +58,7 @@ const meta: Meta<typeof Button> = {
     },
     corners: {
       control: 'select',
-      options: ['tight', 'normal', 'wide'],
+      options: ['tight', 'normal', 'wide', 'round'],
       description: 'The corner radius of the button.',
       table: { category: 'Appearance' },
     },

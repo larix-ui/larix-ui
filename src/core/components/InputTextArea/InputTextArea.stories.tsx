@@ -30,7 +30,7 @@ const meta: Meta<typeof InputTextArea> = {
     },
     variant: {
       control: 'select',
-      options: ['solid', 'shaded', 'ghost', 'surface'],
+      options: ['solid', 'shaded', 'ghost', 'surface', 'glass'],
       description: 'The variant of the input.',
       table: { category: 'Appearance' },
     },

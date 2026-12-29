@@ -73,7 +73,6 @@ export interface MarkdownEditorToolbarProps extends Pick<ButtonProps,
   'border' |
   'corners' |
   'intent' |
-  'rounded' |
   'size' |
   'variant'
 > {
@@ -89,7 +88,6 @@ export const MarkdownEditorToolbar = ({
   disabled = false,
   editor,
   intent = 'secondary',
-  rounded = false,
   size = 'normal',
   variant = 'ghost',
 }: MarkdownEditorToolbarProps): ReactElement => {
@@ -116,7 +114,7 @@ export const MarkdownEditorToolbar = ({
   };
 
   // The controls share the bar's size class for their padding; the toolbar's styles set their height
-  const itemStyle = { corners, intent, rounded, size };
+  const itemStyle = { corners, intent, size };
 
   const renderFormat = (format: MarkdownEditorFormat): ReactElement => {
     const pressed = active.includes(format.value);
@@ -149,7 +147,6 @@ export const MarkdownEditorToolbar = ({
       }, styles.markdownEditorToolbar, className)}
       data-border={border}
       data-corners={corners === true ? 'normal' : corners || undefined}
-      data-rounded={rounded}
       data-size={size}
       disabled={disabled || !editor}
     >

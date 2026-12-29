@@ -148,12 +148,26 @@ $sides: "top", "right", "bottom", "left";
     background-color: var(--variant-bg);
   }
 
-  .glass:is(.solid, .shaded, .ghost, .surface) {
-    background-color: color-mix(in srgb, var(--variant-bg) calc(var(--lx-glass-opacity) * 100%), transparent);
-    backdrop-filter: blur(var(--lx-glass-blur));
-  }
+  /* Like a surface, glass has no text color of its own without an intent, so that containers don't
+   * change the color of their content.
+   */
+  .glass {
+    @include common;
+    @include interactive("glass");
 
-  .glass.surface {
-    --variant-bg: var(--lx-color-glass-bg);
+    --variant-bg: var(--lx-color-glass-secondary-bg);
+    --variant-border: var(--lx-color-glass-secondary-border);
+
+    background-color: var(--variant-bg);
+    backdrop-filter: blur(var(--lx-glass-blur));
+
+    @each $intent in $intents {
+      &.#{$intent} {
+        --variant-bg: var(--lx-color-glass-#{$intent}-bg);
+        --variant-border: var(--lx-color-glass-#{$intent}-border);
+
+        color: var(--lx-color-glass-#{$intent}-text);
+      }
+    }
   }
 }
