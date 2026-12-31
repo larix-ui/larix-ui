@@ -15,7 +15,11 @@ export const shift = (color: string, value: number): string => {
   return c.to('srgb').toString({ format: 'hex' }).toUpperCase();
 };
 
-export const alpha = (color: string, value: number): string => {
+/** Sets the opacity of a color, or leaves the color as it is if there is no value. */
+export const alpha = (color: string, value?: number): string => {
+  if (value === undefined) {
+    return color;
+  }
   const c = new Color(color).to('srgb');
   c.alpha = value;
   return c.toString({ format: 'hex' }).toUpperCase();
@@ -40,14 +44,15 @@ export const intentColorMap: Record<ElementIntent, ThemeColor> = {
 
 /** Blends the neutral color into the background of glass, without changing its opacity. */
 const tintGlass = (theme: Theme, value: number): string => {
-  const { bg } = theme.surface.glass;
+  const bg = alpha(theme.surface.glass.bg, theme.surface.glass.bgOpacity);
   const neutral = theme.colors.neutral.bg;
   const offset = (new Color(neutral).to('oklch').coords[0] ?? 0) * 0.2;
   return alpha(mix(alpha(bg, 1), neutral, value + offset), new Color(bg).alpha);
 };
 
 export const buildThemeVars = (theme: Theme): Record<string, string> => {
-  const backdropBg = theme.surface.backdrop.bg;
+  const { ghost, shaded, solid } = theme.variants ?? {};
+  const backdropBg = alpha(theme.surface.backdrop.bg, theme.surface.backdrop.bgOpacity);
   const vars: Record<string, string> = {
     '--lx-color-backdrop-bg-nested': alpha(backdropBg, new Color(backdropBg).alpha * 0.5),
     '--lx-color-glass-bg-hover': tintGlass(theme, 0),
@@ -70,9 +75,9 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
    * `variables.scss`.
    */
   for (const surface of THEME_SURFACES) {
-    const { bg, bgBlur, border } = theme.surface[surface];
+    const { bg, bgBlur, bgOpacity, border } = theme.surface[surface];
     Object.assign(vars, {
-      [`--lx-color-${surface}-bg`]: bg,
+      [`--lx-color-${surface}-bg`]: alpha(bg, bgOpacity),
       [`--lx-color-${surface}-border`]: border ?? 'transparent',
       [`--lx-${surface}-bg-blur`]: bgBlur ? `blur(${bgBlur}px)` : 'none',
     });
@@ -88,15 +93,21 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
   for (const [intent, color] of Object.entries(intentColorMap)) {
     const { bg, text, focus } = theme.colors[color];
 
-    // Make the alpha increases on hover more strong for lighter colors:
+    /* Light colors are hard to see at a low opacity, so they get up to 0.2
+     * extra: 0 for black, 0.2 for white.
+     */
     const offset = (new Color(bg).to('oklch').coords[0] ?? 0) * 0.2;
+
+    const solidBgOpacity = solid?.bgOpacity ?? 1;
+    const shadedBgOpacity = shaded?.bgOpacity ?? (0.10 + offset);
+    const ghostBgOpacity = ghost?.bgOpacity ?? offset;
 
     Object.assign(vars, {
 
       // Solid
-      [`--lx-color-solid-${intent}-bg`]: bg,
-      [`--lx-color-solid-${intent}-bg-hover`]: shift(bg, 0.35),
-      [`--lx-color-solid-${intent}-bg-active`]: shift(bg, 0.60),
+      [`--lx-color-solid-${intent}-bg`]: alpha(bg, solidBgOpacity),
+      [`--lx-color-solid-${intent}-bg-hover`]: alpha(shift(bg, 0.35), solidBgOpacity + 0.15),
+      [`--lx-color-solid-${intent}-bg-active`]: alpha(shift(bg, 0.60), solidBgOpacity + 0.30),
       [`--lx-color-solid-${intent}-text`]: text,
       [`--lx-color-solid-${intent}-text-hover`]: text,
       [`--lx-color-solid-${intent}-text-active`]: text,
@@ -106,9 +117,9 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
       [`--lx-color-solid-${intent}-focus-outline`]: alpha(focus ?? bg, 0.65),
 
       // Shaded
-      [`--lx-color-shaded-${intent}-bg`]: alpha(bg, 0.10 + offset),
-      [`--lx-color-shaded-${intent}-bg-hover`]: alpha(bg, 0.25 + offset),
-      [`--lx-color-shaded-${intent}-bg-active`]: alpha(bg, 0.40 + offset),
+      [`--lx-color-shaded-${intent}-bg`]: alpha(bg, shadedBgOpacity),
+      [`--lx-color-shaded-${intent}-bg-hover`]: alpha(bg, shadedBgOpacity + 0.15),
+      [`--lx-color-shaded-${intent}-bg-active`]: alpha(bg, shadedBgOpacity + 0.30),
       [`--lx-color-shaded-${intent}-text`]: bg,
       [`--lx-color-shaded-${intent}-text-hover`]: bg,
       [`--lx-color-shaded-${intent}-text-active`]: bg,
@@ -119,8 +130,8 @@ export const buildThemeVars = (theme: Theme): Record<string, string> => {
 
       // Ghost
       [`--lx-color-ghost-${intent}-bg`]: 'transparent',
-      [`--lx-color-ghost-${intent}-bg-hover`]: alpha(bg, offset),
-      [`--lx-color-ghost-${intent}-bg-active`]: alpha(bg, 0.05 + offset),
+      [`--lx-color-ghost-${intent}-bg-hover`]: alpha(bg, ghostBgOpacity),
+      [`--lx-color-ghost-${intent}-bg-active`]: alpha(bg, ghostBgOpacity + 0.05),
       [`--lx-color-ghost-${intent}-text`]: bg,
       [`--lx-color-ghost-${intent}-text-hover`]: bg,
       [`--lx-color-ghost-${intent}-text-active`]: bg,

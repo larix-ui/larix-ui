@@ -50,7 +50,7 @@ describe('buildThemeVars', () => {
       ...light,
       surface: {
         ...light.surface,
-        glass: { ...light.surface.glass, bg: '#F0F0F080' },
+        glass: { ...light.surface.glass, bg: '#F0F0F0', bgOpacity: 0.5 },
       },
     });
     expect(vars['--lx-color-glass-bg-hover']).toMatch(/^#[0-9A-F]{6}80$/);
@@ -80,6 +80,38 @@ describe('buildThemeVars', () => {
     });
     expect(vars[`--lx-${surface}-bg-blur`]).toBe('none');
     expect(vars[`--lx-color-${surface}-border`]).toBe('transparent');
+  });
+
+  it.each([
+    ['ghost', { 'bg-hover': 0.5, 'bg-active': 0.55 }],
+    ['shaded', { 'bg': 0.5, 'bg-hover': 0.65, 'bg-active': 0.8 }],
+    ['solid', { 'bg': 0.5, 'bg-hover': 0.65, 'bg-active': 0.8 }],
+  ])('uses the background opacity of the %s variant for its backgrounds only.', (variant, opacities) => {
+    const defaultVars = buildThemeVars(light);
+    const vars = buildThemeVars({ ...light, variants: { [variant]: { bgOpacity: 0.5 } } });
+    const expected = ELEMENT_INTENTS.flatMap((intent) => (
+      Object.entries(opacities).map(([token, opacity]) => ({
+        key: `--lx-color-${variant}-${intent}-${token}`,
+        opacity,
+      }))
+    ));
+    expect(Object.keys(vars).filter((key) => vars[key] !== defaultVars[key])).toEqual(expected.map(({ key }) => key));
+    for (const { key, opacity } of expected) {
+      expect(parseInt(vars[key].slice(7), 16) / 255, key).toBeCloseTo(opacity, 2);
+    }
+  });
+
+  it.each(THEME_SURFACES)('replaces the opacity of the background of the %s surface, if it is set.', (surface) => {
+    const getBg = (bg: string, bgOpacity?: number): string => buildThemeVars({
+      ...light,
+      surface: {
+        ...light.surface,
+        [surface]: { bg, bgOpacity },
+      },
+    })[`--lx-color-${surface}-bg`];
+    expect(getBg('#12AB34', 0.5)).toBe('#12AB3480');
+    expect(getBg('#12AB3480', 0.25)).toBe('#12AB3440');
+    expect(getBg('#12AB3480')).toBe('#12AB3480');
   });
 
   it('gives nested backdrops half the opacity of the backdrop.', () => {

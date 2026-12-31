@@ -7,8 +7,9 @@ export const midnight: Theme = {
   shadowStrength: 0.3,
   surface: {
     glass: {
-      bg: brandSecondary(10, 0.65),
+      bg: brandSecondary(10),
       bgBlur: 15,
+      bgOpacity: 0.65,
       border: brandSecondary(55, 0.15),
     },
     page: {
@@ -19,8 +20,9 @@ export const midnight: Theme = {
       border: brandSecondary(15),
     },
     backdrop: {
-      bg: 'hsl(0, 0%, 0%, 0.65)',
+      bg: 'hsl(0, 0%, 0%)',
       bgBlur: 1.5,
+      bgOpacity: 0.65,
     },
   },
   skeleton: {

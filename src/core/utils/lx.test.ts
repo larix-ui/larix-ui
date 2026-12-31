@@ -6,6 +6,7 @@ import {
 
 import { lx } from './lx';
 
+import borders from '../style/borders.module.scss';
 import sizes from '../style/sizes.module.scss';
 import variants from '../style/variants.module.scss';
 
@@ -20,6 +21,11 @@ describe('lx', () => {
     expect(getClasses({ variant: 'surface', glass: true, border: true })).toEqual(
       getClasses({ variant: 'glass', border: true }),
     );
+  });
+
+  it('gives solid elements a border, so that they are as large as in other variants.', () => {
+    expect(getClasses({ variant: 'solid', border: true })).toContain(borders.border);
+    expect(getClasses({ variant: 'solid' })).not.toContain(borders.border);
   });
 
   it('gives only round corners the rounded size class.', () => {

@@ -7,8 +7,9 @@ export const daybreak: Theme = {
   shadowStrength: 0.05,
   surface: {
     glass: {
-      bg: brandSecondary(100, 0.65),
+      bg: brandSecondary(100),
       bgBlur: 15,
+      bgOpacity: 0.65,
       border: brandSecondary(45, 0.15),
     },
     page: {
@@ -19,8 +20,14 @@ export const daybreak: Theme = {
       border: brandSecondary(90),
     },
     backdrop: {
-      bg: 'hsl(0, 0%, 0%, 0.45)',
+      bg: 'hsl(0, 0%, 0%)',
       bgBlur: 1.5,
+      bgOpacity: 0.45,
+    },
+  },
+  variants: {
+    ghost: {
+      bgOpacity: 0.05,
     },
   },
   skeleton: {
