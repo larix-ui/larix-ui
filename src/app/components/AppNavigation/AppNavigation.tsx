@@ -3,6 +3,7 @@ import {
   ReactElement,
   ReactNode,
   useCallback,
+  useEffect,
   useState,
 } from 'react';
 import { createPortal } from 'react-dom';
@@ -56,6 +57,13 @@ export const AppNavigation = ({
     onNavigate(path);
     setState(null); // Close all navigation accordions, menus, etc.
   }, [onNavigate]);
+
+  // The path can also change without the navigation, such as with the browser's back button
+  const [path] = location.split('?');
+  useEffect(() => {
+    setState(null);
+  }, [path]);
+
   return createPortal((
     <div
       className={lx(glass ? {} : {
