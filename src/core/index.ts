@@ -32,6 +32,7 @@ export * from './components/Pagination';
 export * from './components/Radio';
 export * from './components/RadioCards';
 export * from './components/RatioBar';
+export * from './components/ReadMore';
 export * from './components/ScrollArea';
 export * from './components/SearchPanel';
 export * from './components/Select';
