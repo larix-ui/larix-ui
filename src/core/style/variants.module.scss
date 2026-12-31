@@ -98,7 +98,7 @@ $sides: "top", "right", "bottom", "left";
   @include interactive("solid");
 
   --variant-bg: var(--lx-color-solid-#{$intent}-bg);
-  --variant-border: var(--lx-color-solid-#{$intent}-bg);
+  --variant-border: transparent;
 
   color: var(--lx-color-solid-#{$intent}-text);
   background-color: var(--variant-bg);

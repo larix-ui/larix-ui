@@ -6,8 +6,9 @@ export const light: Theme = {
   shadowStrength: 0.05,
   surface: {
     glass: {
-      bg: '#FFFFFF99',
+      bg: '#FFFFFF',
       bgBlur: 15,
+      bgOpacity: 0.6,
       border: '#20202019',
     },
     page: {
@@ -18,8 +19,9 @@ export const light: Theme = {
       border: '#E8E8E8', // Radix Gray 4
     },
     backdrop: {
-      bg: '#00000073',
+      bg: '#000000',
       bgBlur: 1.5,
+      bgOpacity: 0.45,
     },
   },
   skeleton: {

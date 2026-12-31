@@ -56,7 +56,7 @@ export const lx = (
     }
   }
 
-  if (config.border && !(variant === 'solid')) {
+  if (config.border) {
     if (Array.isArray(config.border)) {
       for (const side of config.border) {
         const key = camelKey(['border', side]) as keyof typeof borders;

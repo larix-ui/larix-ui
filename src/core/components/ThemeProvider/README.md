@@ -82,6 +82,13 @@ registerTheme('branded', {
 });
 ```
 
+Set `bgOpacity` on a surface to make its background see-through.
+It replaces any opacity which the color itself has, and is inherited from the parent like any other value.
+
+Set `bgOpacity` on `variants.solid`, `variants.shaded` or `variants.ghost` to replace the default opacity of their backgrounds.
+The default is `1` for solid elements, and higher for lighter colors for the other two.
+For ghost elements, which have no background until they are hovered, it is the opacity on hover.
+
 Custom themes registered before `getThemeStyleSheet()` is first called are included in the generated stylesheet.
 
 ### SSR / Static Sites (e.g. Astro)

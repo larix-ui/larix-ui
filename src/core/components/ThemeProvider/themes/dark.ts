@@ -6,8 +6,9 @@ export const dark: Theme = {
   shadowStrength: 0.3,
   surface: {
     glass: {
-      bg: '#1E1E1E99',
+      bg: '#1E1E1E',
       bgBlur: 15,
+      bgOpacity: 0.6,
       border: '#EEEEEE3D',
     },
     page: {
@@ -18,8 +19,9 @@ export const dark: Theme = {
       border: '#222222', // Radix Gray 3 Dark
     },
     backdrop: {
-      bg: '#000000A6',
+      bg: '#000000',
       bgBlur: 1.5,
+      bgOpacity: 0.65,
     },
 
     // highlight: {
