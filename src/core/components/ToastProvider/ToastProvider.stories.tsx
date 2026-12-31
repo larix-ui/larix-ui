@@ -24,6 +24,10 @@ const meta: Meta<typeof ToastProvider> = {
       options: ['top-left', 'top-center', 'top-right', 'bottom-left', 'bottom-center', 'bottom-right'],
       description: 'The edge and corner of the screen the toasts are stacked in.',
     },
+    offset: {
+      control: 'object',
+      description: 'Extra space between the toasts and each edge of the screen, such as for an app bar.',
+    },
     dismissible: {
       control: 'boolean',
       description: 'Whether each toast shows a close button.',
