@@ -46,15 +46,16 @@ export const ReadMore = ({
     isOverflowing,
     toggle,
   } = useReadMore(height);
+  const clipStyle: CSSProperties & Record<`--read-more-${'content-height' | 'height'}`, string | undefined> = {
+    '--read-more-content-height': `${contentHeight}px`,
+    '--read-more-height': getCssValue(height),
+  };
   return (
     <div {...props} className={clsx(styles.readMore, className)}>
       <div
         ref={clipRef}
         className={styles.readMoreClip}
-        style={{
-          '--read-more-content-height': `${contentHeight}px`,
-          '--read-more-height': getCssValue(height),
-        } as CSSProperties}
+        style={clipStyle}
         data-expanded={expanded || undefined}
         data-overflowing={isOverflowing || undefined}
         onFocus={handleFocus}

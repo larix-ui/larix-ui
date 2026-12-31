@@ -77,6 +77,15 @@ describe('ReadMore', () => {
     expect(button.textContent).toBe('Read More');
   });
 
+  it('uses custom labels.', () => {
+    mockHeight(80);
+    render(<ReadMore height={60} expandLabel="Lees meer" collapseLabel="Lees minder">Hello</ReadMore>);
+    const button = screen.getByRole('button');
+    expect(button.textContent).toBe('Lees meer');
+    fireEvent.click(button);
+    expect(button.textContent).toBe('Lees minder');
+  });
+
   it.each([
     ['hidden', 70, 'true'],
     ['visible', 50, 'false'],
