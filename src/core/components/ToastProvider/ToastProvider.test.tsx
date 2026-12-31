@@ -75,6 +75,15 @@ describe('ToastProvider', () => {
     });
     expect(root?.isConnected).toBe(false);
   });
+  it('should pass the offset on to the viewport.', () => {
+    const offset = { top: 'var(--lx-app-bar-height)', bottom: 16, left: '2rem', right: 8 };
+    render(<ToastProvider position="top-right" offset={offset}>{null}</ToastProvider>);
+    const viewport = document.querySelector<HTMLElement>('[data-position="top-right"]');
+    expect(viewport?.style.getPropertyValue('--toast-viewport-offset-top')).toBe('var(--lx-app-bar-height)');
+    expect(viewport?.style.getPropertyValue('--toast-viewport-offset-bottom')).toBe('16px');
+    expect(viewport?.style.getPropertyValue('--toast-viewport-offset-left')).toBe('2rem');
+    expect(viewport?.style.getPropertyValue('--toast-viewport-offset-right')).toBe('8px');
+  });
   it('should not show a close button by default.', () => {
     render(<ToastProvider>{null}</ToastProvider>);
     act(() => {

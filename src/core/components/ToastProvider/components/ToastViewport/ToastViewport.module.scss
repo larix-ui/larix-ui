@@ -2,23 +2,30 @@
 
 @layer components {
   .toast-viewport {
+    --toast-viewport-offset-x: calc(var(--toast-viewport-offset-left, 0px) + var(--toast-viewport-offset-right, 0px));
     --toast-viewport-inset-x: calc(var(--lx-page-padding) + env(safe-area-inset-left));
-    --toast-viewport-inset-y: calc(var(--lx-page-padding) + env(safe-area-inset-bottom));
+    --toast-viewport-inset-y:
+      calc(
+        var(--toast-viewport-offset-bottom, 0px) + var(--lx-page-padding) + env(safe-area-inset-bottom)
+      );
 
     pointer-events: none;
 
     position: fixed;
     z-index: 2147483647;
-    right: var(--toast-viewport-inset-x);
+    right: calc(var(--toast-viewport-offset-right, 0px) + var(--toast-viewport-inset-x));
     bottom: var(--toast-viewport-inset-y);
 
-    width: min(24rem, calc(100vw - 2 * var(--lx-page-padding)));
+    width: min(24rem, calc(100vw - var(--toast-viewport-offset-x) - 2 * var(--lx-page-padding)));
     margin: 0 auto;
 
     outline: none;
 
     &[data-position^="top"] {
-      --toast-viewport-inset-y: calc(var(--lx-page-padding) + env(safe-area-inset-top));
+      --toast-viewport-inset-y:
+        calc(
+          var(--toast-viewport-offset-top, 0px) + var(--lx-page-padding) + env(safe-area-inset-top)
+        );
 
       top: var(--toast-viewport-inset-y);
       bottom: auto;
@@ -26,12 +33,12 @@
 
     &[data-position$="left"] {
       right: auto;
-      left: var(--toast-viewport-inset-x);
+      left: calc(var(--toast-viewport-offset-left, 0px) + var(--toast-viewport-inset-x));
     }
 
     &[data-position$="center"] {
-      right: 0;
-      left: 0;
+      right: var(--toast-viewport-offset-right, 0);
+      left: var(--toast-viewport-offset-left, 0);
     }
   }
 }

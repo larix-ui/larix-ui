@@ -327,6 +327,7 @@ toast.custom(({ close }) => (
 ), { timeout: 0 });
 ```
 
+`offset` moves the toasts further from the `top`, `bottom`, `left` or `right` edge, so that they do not cover an app bar: `offset={{ top: 'var(--lx-app-bar-height)' }}`.
 `dismissible` adds a close button to every toast, and `glass` makes their background translucent and blurred.
 
 Toasts stack with the newest in front and older ones peeking out behind it; hovering the stack expands it.
